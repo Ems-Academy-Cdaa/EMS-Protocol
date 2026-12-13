@@ -1,0 +1,18 @@
+{
+  "sections": [
+    {
+      "id": "medical",
+      "title_en": "Medical Section",
+      "title_ar": "قسم الأمراض الباطنية",
+      "icon": "🫁",
+      "protocols": []
+    },
+    {
+      "id": "cardiac",
+      "title_en": "Cardiac Section",
+      "title_ar": "قسم القلب",
+      "icon": "🫀",
+      "protocols": []
+    }
+  ]
+}
