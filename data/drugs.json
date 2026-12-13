@@ -1,0 +1,32 @@
+[
+  {
+    "id": "epinephrine",
+    "generic_name": "Epinephrine (Adrenaline)",
+    "class": "Sympathomimetic / Vasopressor",
+    "indications": ["Cardiac Arrest", "Anaphylaxis", "Severe Asthma"],
+    "adult_dose": "Cardiac Arrest: 1mg IV/IO every 3-5 min (1:10,000). Anaphylaxis: 0.3-0.5mg IM (1:1000).",
+    "pediatric_dose": "Cardiac Arrest: 0.01 mg/kg IV/IO (max 1mg). Anaphylaxis: 0.01 mg/kg IM (max 0.5mg).",
+    "route": "IV, IO, IM",
+    "page_ref": 247
+  },
+  {
+    "id": "amiodarone",
+    "generic_name": "Amiodarone",
+    "class": "Antiarrhythmic",
+    "indications": ["Refractory VF/pVT", "Stable Tachycardia"],
+    "adult_dose": "Cardiac Arrest: 300mg IV/IO bolus. Stable: 150mg IV over 10 min.",
+    "pediatric_dose": "5 mg/kg IV/IO bolus (max 300mg).",
+    "route": "IV, IO",
+    "page_ref": 238
+  },
+  {
+    "id": "salbutamol",
+    "generic_name": "Salbutamol (Albuterol)",
+    "class": "Beta-2 Agonist / Bronchodilator",
+    "indications": ["Asthma", "COPD"],
+    "adult_dose": "2.5mg nebulized. May repeat as needed.",
+    "pediatric_dose": "2.5mg nebulized (or 0.15 mg/kg).",
+    "route": "Inhalation",
+    "page_ref": 263
+  }
+]
