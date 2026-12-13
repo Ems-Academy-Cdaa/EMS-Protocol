@@ -3,77 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CDAA EMS Medical Protocol</title>
+    <title>CDAA EMS Medical Protocol V6</title>
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#005A8C">
     <link rel="stylesheet" href="css/styles.css">
-    <!-- خطوط جوجل الواضحة -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-    <!-- الشريط العلوي -->
     <header class="app-header">
         <div class="logo-container">
-            <!-- شعار وهمي حالياً، سيتم استبداله بصورة CDAA -->
             <div class="logo-text">CDAA EMS</div>
             <div class="version-badge">V6 (2024-2027)</div>
         </div>
-        
         <div class="header-controls">
-            <!-- زر تغيير اللغة -->
             <button id="lang-toggle" class="icon-btn" title="Switch Language">AR</button>
-            <!-- زر الوضع الليلي -->
             <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main class="app-main">
-        <!-- شريط البحث الشامل -->
         <div class="search-container">
             <input type="text" id="global-search" placeholder="Search protocols, drugs, symptoms..." autocomplete="off">
             <span class="search-icon">🔍</span>
             <div id="search-results" class="search-dropdown hidden"></div>
         </div>
 
-        <!-- شبكة الأزرار الرئيسية (Dashboard) -->
         <div class="dashboard-grid">
-            <a href="#protocols" class="grid-card">
+            <a href="#protocols-section" class="grid-card">
                 <div class="card-icon">📋</div>
                 <div class="card-title" data-en="EMS Protocols" data-ar="البروتوكولات الطبية">EMS Protocols</div>
             </a>
-            <a href="#algorithms" class="grid-card">
+            <a href="algorithm.html?id=algo-cardiac-arrest" class="grid-card">
                 <div class="card-icon">🔄</div>
                 <div class="card-title" data-en="Medical Algorithms" data-ar="الخوارزميات الطبية">Medical Algorithms</div>
             </a>
-            <a href="#drugs" class="grid-card">
+            <a href="drugs.html" class="grid-card">
                 <div class="card-icon">💊</div>
                 <div class="card-title" data-en="Drug Reference" data-ar="دليل الأدوية">Drug Reference</div>
             </a>
-            <a href="#calculators" class="grid-card">
+            <a href="calculator.html" class="grid-card">
                 <div class="card-icon">🧮</div>
                 <div class="card-title" data-en="Dose Calculator" data-ar="حاسبة الجرعات">Dose Calculator</div>
             </a>
-            <a href="#procedures" class="grid-card">
-                <div class="card-icon">🩺</div>
-                <div class="card-title" data-en="Procedures" data-ar="الإجراءات الطبية">Procedures</div>
-            </a>
-            <a href="#pediatric" class="grid-card">
+            <a href="pediatric.html" class="grid-card">
                 <div class="card-icon">👶</div>
                 <div class="card-title" data-en="Pediatric Reference" data-ar="دليل الأطفال">Pediatric Reference</div>
             </a>
-            <a href="#favorites" class="grid-card">
+            <a href="#" class="grid-card">
+                <div class="card-icon">🩺</div>
+                <div class="card-title" data-en="Procedures" data-ar="الإجراءات الطبية">Procedures</div>
+            </a>
+            <a href="#" class="grid-card">
                 <div class="card-icon">⭐</div>
                 <div class="card-title" data-en="Favorites" data-ar="المفضلة">Favorites</div>
             </a>
-            <a href="#recent" class="grid-card">
+            <a href="#" class="grid-card">
                 <div class="card-icon">🕒</div>
                 <div class="card-title" data-en="Recently Viewed" data-ar="شوهد حديثاً">Recently Viewed</div>
             </a>
         </div>
+
+        <!-- قسم عرض الأقسام (Sections) للوصول السريع -->
+        <div id="protocols-section" class="sections-container">
+            <h2 class="section-title">Medical Sections</h2>
+            <div id="sections-list" class="sections-list">
+                <!-- سيتم ملؤها بواسطة JS -->
+            </div>
+        </div>
     </main>
 
-    <script src="js/search.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        // سكربت إضافي لعرض الأقسام في الصفحة الرئيسية
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('data/index.json');
+                const data = await res.json();
+                const container = document.getElementById('sections-list');
+                data.sections.forEach(sec => {
+                    const secDiv = document.createElement('div');
+                    secDiv.className = 'section-card';
+                    secDiv.innerHTML = `
+                        <h3>${sec.icon} ${sec.title_en}</h3>
+                        <ul>
+                            ${sec.protocols.map(p => `<li><a href="protocol.html?id=${p.id}">${p.title_en} (Page ${p.page})</a></li>`).join('')}
+                        </ul>
+                    `;
+                    container.appendChild(secDiv);
+                });
+            } catch(e) { console.error(e); }
+        });
+    </script>
 </body>
 </html>
