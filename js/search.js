@@ -1,18 +1,28 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const searchInput = document.getElementById('global-search');
     const searchResults = document.getElementById('search-results');
+    let searchDatabase = [];
 
-    // بيانات تجريبية (ستستبدل بملف JSON ضخم لاحقاً)
-    const mockDatabase = [
-        { title: "Cardiac Arrest (Adult)", type: "Protocol", page: 119 },
-        { title: "Cardiac Arrest (Pediatric)", type: "Protocol", page: 123 },
-        { title: "Asthma / COPD (Adult)", type: "Protocol", page: 47 },
-        { title: "Epinephrine (Adrenaline)", type: "Drug", page: 247 },
-        { title: "Hypoglycemia (Adult)", type: "Protocol", page: 48 },
-        { title: "Hypoglycemia (Pediatric)", type: "Protocol", page: 50 },
-        { title: "Chest Pain / MI", type: "Protocol", page: 143 },
-        { title: "Defibrillation", type: "Skill", page: 307 }
-    ];
+    // جلب الفهرس عند تحميل الصفحة
+    try {
+        const response = await fetch('data/index.json');
+        const data = await response.json();
+        
+        // تحويل هيكل الفهرس إلى قائمة مسطحة لتسهيل البحث
+        data.sections.forEach(section => {
+            section.protocols.forEach(proto => {
+                searchDatabase.push({
+                    id: proto.id,
+                    title: proto.title_en,
+                    title_ar: proto.title_ar,
+                    type: section.title_en,
+                    page: proto.page
+                });
+            });
+        });
+    } catch (error) {
+        console.error("Could not load search index:", error);
+    }
 
     searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase().trim();
@@ -22,13 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const filtered = mockDatabase.filter(item => 
-            item.title.toLowerCase().includes(query)
+        const filtered = searchDatabase.filter(item => 
+            item.title.toLowerCase().includes(query) || 
+            item.title_ar.includes(query)
         );
 
         if (filtered.length > 0) {
             searchResults.innerHTML = filtered.map(item => `
-                <div class="search-item">
+                <div class="search-item" onclick="window.location.href='protocol.html?id=${item.id}'">
                     <strong>${item.title}</strong><br>
                     <small style="color: #888;">${item.type} - Page ${item.page}</small>
                 </div>
@@ -40,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // إخفاء النتائج عند النقر خارجها
     document.addEventListener('click', (e) => {
         if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
             searchResults.classList.add('hidden');
