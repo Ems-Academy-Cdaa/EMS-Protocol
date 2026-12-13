@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "version": "V6",
+    "year": "2024-2027",
+    "lastUpdated": "2024-05-20",
+    "authority": "CDAA"
+  },
+  "sections": [
+    {
+      "id": "medical",
+      "title_en": "Medical Section",
+      "title_ar": "قسم الأمراض الباطنية",
+      "icon": "🫁",
+      "protocols": [
+        { "id": "asthma-copd-adult", "title_en": "Asthma/COPD (Adult)", "title_ar": "الربو (بالغين)", "page": 47 },
+        { "id": "hypoglycemia-adult", "title_en": "Hypoglycemia (Adult)", "title_ar": "نقص السكر (بالغين)", "page": 48 }
+      ]
+    },
+    {
+      "id": "cardiac",
+      "title_en": "Cardiac Section",
+      "title_ar": "قسم القلب",
+      "icon": "🫀",
+      "protocols": [
+        { "id": "cardiac-arrest-adult", "title_en": "Cardiac Arrest (Adult)", "title_ar": "السكتة القلبية (بالغين)", "page": 119 }
+      ]
+    }
+  ]
+}
