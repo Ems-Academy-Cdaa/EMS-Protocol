@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dose Calculator - CDAA EMS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <a href="index.html" class="icon-btn">← Back</a>
+        <div class="logo-text">Dose Calculator</div>
+        <button id="theme-toggle" class="icon-btn">🌙</button>
+    </header>
+    <main class="app-main">
+        <div class="calc-card">
+            <h3>Pediatric Weight-Based Dose</h3>
+            <div class="input-group">
+                <label>Patient Weight (kg):</label>
+                <input type="number" id="calc-weight" placeholder="e.g. 15">
+            </div>
+            <div class="input-group">
+                <label>Select Drug:</label>
+                <select id="calc-drug">
+                    <option value="">-- Select --</option>
+                    <option value="epinephrine">Epinephrine (0.01 mg/kg)</option>
+                    <option value="amiodarone">Amiodarone (5 mg/kg)</option>
+                </select>
+            </div>
+            <button id="calc-btn" class="btn-primary">Calculate</button>
+            <div id="calc-result" class="calc-result hidden"></div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+</html>
