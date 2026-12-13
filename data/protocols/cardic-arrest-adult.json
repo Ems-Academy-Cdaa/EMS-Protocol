@@ -1,0 +1,54 @@
+{
+  "id": "cardiac-arrest-adult",
+  "section": "cardiac",
+  "title_en": "Cardiac Arrest (Adult)",
+  "title_ar": "السكتة القلبية (بالغين)",
+  "provider_level": ["EMT", "AEMT", "Paramedic"],
+  "age_group": "Adult",
+  "source_page": 119,
+  "algorithm_id": "algo-cardiac-arrest",
+  "indications": [
+    "Unresponsive patient",
+    "No normal breathing or only gasping",
+    "No palpable pulse"
+  ],
+  "assessment": [
+    "Check responsiveness and breathing (max 10 seconds).",
+    "Check carotid pulse (max 10 seconds).",
+    "Apply cardiac monitor/defibrillator as soon as available."
+  ],
+  "interventions": {
+    "EMT": [
+      "Start CPR immediately (100-120 compressions/min, depth 5-6 cm).",
+      "Attach AED and follow voice prompts.",
+      "Provide high-quality BVM ventilation with 100% O2 (30:2 ratio).",
+      "Perform 2-minute cycles of CPR before rhythm check."
+    ],
+    "AEMT": [
+      "Establish IV/IO access (preferably IO if IV fails within 2 attempts).",
+      "Administer Epinephrine 1mg IV/IO every 3-5 minutes (1:10,000).",
+      "Consider advanced airway (Supraglottic) if BVM is ineffective."
+    ],
+    "Paramedic": [
+      "Interpret ECG rhythm (Shockable vs Non-Shockable).",
+      "For VF/pVT: Defibrillate (Biphasic 120-200J or Monophasic 360J).",
+      "Administer Amiodarone 300mg IV/IO after 3rd shock (for refractory VF/pVT).",
+      "For Asystole/PEA: Administer Epinephrine 1mg every 3-5 min.",
+      "Consider reversible causes (H's and T's) and treat accordingly.",
+      "Perform Endotracheal Intubation if trained and proficient."
+    ]
+  },
+  "medications": [
+    { "name": "Epinephrine", "dose": "1mg IV/IO every 3-5 min", "drug_id": "epinephrine" },
+    { "name": "Amiodarone", "dose": "300mg IV/IO bolus", "drug_id": "amiodarone" }
+  ],
+  "medical_direction": [
+    "Contact Medical Director for termination of resuscitation if criteria met.",
+    "Consult before administering second dose of Amiodarone (150mg)."
+  ],
+  "notes": [
+    "Minimize interruptions in chest compressions.",
+    "Rotate compressor every 2 minutes to prevent fatigue.",
+    "Do not delay defibrillation for IV access."
+  ]
+}
