@@ -1,0 +1,23 @@
+{
+  "id": "asthma-copd-adult",
+  "section": "medical",
+  "title_en": "Asthma/COPD/RED (Adult)",
+  "title_ar": "الربو (بالغين)",
+  "provider_level": ["EMT", "AEMT", "Paramedic"],
+  "age_group": "Adult",
+  "source_page": 47,
+  "algorithm_id": null,
+  "indications": ["Wheezing, shortness of breath, chest tightness", "History of asthma or COPD", "Use of accessory muscles"],
+  "assessment": ["Assess respiratory rate, effort, and oxygen saturation.", "Auscultate lungs for wheezing.", "Check for signs of severe distress (silent chest, cyanosis, altered mental status)."],
+  "interventions": {
+    "EMT": ["Administer Oxygen to maintain SpO2 > 94%.", "Assist patient with their own prescribed inhaler if available.", "Administer Salbutamol nebulization (if trained)."],
+    "AEMT": ["Administer Ipratropium Bromide nebulization.", "Establish IV access if severe."],
+    "Paramedic": ["Administer Epinephrine 1:1000 0.3-0.5mg IM for severe distress.", "Consider Magnesium Sulfate 2g IV over 10 minutes.", "Consider CPAP if available."]
+  },
+  "medications": [
+    { "name": "Salbutamol", "dose": "2.5mg nebulized", "drug_id": "salbutamol" },
+    { "name": "Ipratropium", "dose": "500mcg nebulized", "drug_id": "ipratropium" }
+  ],
+  "medical_direction": ["Contact Medical Director if patient is not improving after initial treatment."],
+  "notes": ["Do not delay transport.", "Be prepared for respiratory arrest."]
+}
