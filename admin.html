@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CDAA EMS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-container { max-width: 1000px; margin: 20px auto; padding: 20px; background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow); }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--cdaa-gold); padding-bottom: 10px; }
+        .admin-header h1 { color: var(--cdaa-blue); }
+        .btn-export { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        .btn-danger { background: #dc3545; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); }
+        .form-group textarea { height: 80px; }
+        .full-width { grid-column: span 2; }
+        
+        .protocol-list { margin-top: 30px; }
+        .protocol-item { background: var(--bg-color); padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--cdaa-blue); }
+        .protocol-info h4 { margin-bottom: 5px; color: var(--cdaa-blue); }
+        .protocol-info small { color: #888; }
+        
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <a href="index.html" class="icon-btn">← Back to App</a>
+        <div class="logo-text">Admin Dashboard</div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1>Protocol Manager</h1>
+            <button class="btn-export" onclick="exportData()">⬇️ Export protocols.json</button>
+        </div>
+
+        <div class="form-grid">
+            <!-- قسم إدخال البروتوكول -->
+            <div class="form-group">
+                <label>Protocol ID (Unique)</label>
+                <input type="text" id="p-id" placeholder="e.g., cardiac-arrest-adult">
+            </div>
+            <div class="form-group">
+                <label>Section</label>
+                <select id="p-section">
+                    <option value="medical">Medical Section</option>
+                    <option value="cardiac">Cardiac Section</option>
+                    <option value="trauma">Trauma Section</option>
+                    <option value="airway">Airway Section</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Title (English)</label>
+                <input type="text" id="p-title-en" placeholder="Cardiac Arrest (Adult)">
+            </div>
+            <div class="form-group">
+                <label>Title (Arabic)</label>
+                <input type="text" id="p-title-ar" placeholder="السكتة القلبية (بالغين)">
+            </div>
+            <div class="form-group">
+                <label>Age Group</label>
+                <select id="p-age">
+                    <option value="Adult">Adult</option>
+                    <option value="Pediatric">Pediatric</option>
+                    <option value="Adult & Pediatric">Adult & Pediatric</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Source Page</label>
+                <input type="number" id="p-page" placeholder="119">
+            </div>
+            
+            <div class="form-group full-width">
+                <label>Indications (One per line)</label>
+                <textarea id="p-indications" placeholder="Unresponsive patient&#10;No normal breathing"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>EMT Interventions (One per line)</label>
+                <textarea id="p-emt" placeholder="Start CPR immediately&#10;Attach AED"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>AEMT Interventions (One per line)</label>
+                <textarea id="p-aemt" placeholder="Establish IV/IO access&#10;Administer Epinephrine"></textarea>
+            </div>
+            <div class="form-group full-width">
+                <label>Paramedic Interventions (One per line)</label>
+                <textarea id="p-paramedic" placeholder="Interpret ECG rhythm&#10;Perform Endotracheal Intubation"></textarea>
+            </div>
+
+            <div class="full-width">
+                <button class="btn-primary" onclick="addProtocol()">➕ Add Protocol to Database</button>
+            </div>
+        </div>
+
+        <div class="protocol-list" id="protocol-list">
+            <!-- سيتم عرض البروتوكولات المضافة هنا -->
+        </div>
+    </main>
+
+    <script>
+        // تحميل البيانات من الذاكرة أو البدء بهيكل فارغ
+        let database = JSON.parse(localStorage.getItem('cdaa_database')) || { sections: [] };
+        
+        // التأكد من وجود الأقسام الأساسية
+        const defaultSections = [
+            { id: "medical", title_en: "Medical Section", title_ar: "قسم الأمراض الباطنية", icon: "🫁", protocols: [] },
+            { id: "cardiac", title_en: "Cardiac Section", title_ar: "قسم القلب", icon: "🫀", protocols: [] },
+            { id: "trauma", title_en: "Trauma Section", title_ar: "قسم الإصابات", icon: "🩹", protocols: [] },
+            { id: "airway", title_en: "Airway Section", title_ar: "قسم المجرى الهوائي", icon: "🫁", protocols: [] }
+        ];
+
+        defaultSections.forEach(defSec => {
+            if (!database.sections.find(s => s.id === defSec.id)) {
+                database.sections.push(defSec);
+            }
+        });
+
+        renderList();
+
+        function addProtocol() {
+            const id = document.getElementById('p-id').value.trim();
+            const sectionId = document.getElementById('p-section').value;
+            const titleEn = document.getElementById('p-title-en').value.trim();
+            const titleAr = document.getElementById('p-title-ar').value.trim();
+            const age = document.getElementById('p-age').value;
+            const page = parseInt(document.getElementById('p-page').value);
+            
+            const indications = document.getElementById('p-indications').value.split('\n').filter(i => i.trim() !== '');
+            const emt = document.getElementById('p-emt').value.split('\n').filter(i => i.trim() !== '');
+            const aemt = document.getElementById('p-aemt').value.split('\n').filter(i => i.trim() !== '');
+            const paramedic = document.getElementById('p-paramedic').value.split('\n').filter(i => i.trim() !== '');
+
+            if (!id || !titleEn || !page) {
+                alert("Please fill in ID, Title, and Page number.");
+                return;
+            }
+
+            const newProtocol = {
+                id: id,
+                title_en: titleEn,
+                title_ar: titleAr,
+                provider_level: ["EMT", "AEMT", "Paramedic"],
+                age_group: age,
+                source_page: page,
+                indications: indications,
+                assessment: [],
+                interventions: { EMT: emt, AEMT: aemt, Paramedic: paramedic },
+                medications: [],
+                medical_direction: [],
+                notes: []
+            };
+
+            const section = database.sections.find(s => s.id === sectionId);
+            if (section) {
+                if (section.protocols.find(p => p.id === id)) {
+                    alert("Protocol ID already exists!");
+                    return;
+                }
+                section.protocols.push(newProtocol);
+                saveAndRender();
+                clearForm();
+            }
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('cdaa_database', JSON.stringify(database));
+            renderList();
+        }
+
+        function renderList() {
+            const listDiv = document.getElementById('protocol-list');
+            let totalProtocols = database.sections.reduce((acc, sec) => acc + sec.protocols.length, 0);
+            listDiv.innerHTML = `<h3>Current Database (${totalProtocols} Protocols)</h3>`;
+            
+            database.sections.forEach(sec => {
+                if (sec.protocols.length > 0) {
+                    listDiv.innerHTML += `<h4 style="margin-top:15px; color:var(--cdaa-blue);">${sec.title_en}</h4>`;
+                    sec.protocols.forEach((p, index) => {
+                        listDiv.innerHTML += `
+                            <div class="protocol-item">
+                                <div class="protocol-info">
+                                    <h4>${p.title_en} (Page ${p.source_page})</h4>
+                                    <small>ID: ${p.id} | Age: ${p.age_group}</small>
+                                </div>
+                                <button class="btn-danger" onclick="deleteProtocol('${sec.id}', ${index})">Delete</button>
+                            </div>
+                        `;
+                    });
+                }
+            });
+        }
+
+        function deleteProtocol(sectionId, index) {
+            if (confirm("Are you sure you want to delete this protocol?")) {
+                const section = database.sections.find(s => s.id === sectionId);
+                section.protocols.splice(index, 1);
+                saveAndRender();
+            }
+        }
+
+        function clearForm() {
+            document.querySelectorAll('.form-grid input, .form-grid textarea').forEach(el => el.value = '');
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(database, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "protocols.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
