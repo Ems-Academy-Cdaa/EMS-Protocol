@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CDAA EMS Medical Protocol</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- خطوط جوجل الواضحة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header class="app-header">
+        <div class="logo-container">
+            <!-- شعار وهمي حالياً، سيتم استبداله بصورة CDAA -->
+            <div class="logo-text">CDAA EMS</div>
+            <div class="version-badge">V6 (2024-2027)</div>
+        </div>
+        
+        <div class="header-controls">
+            <!-- زر تغيير اللغة -->
+            <button id="lang-toggle" class="icon-btn" title="Switch Language">AR</button>
+            <!-- زر الوضع الليلي -->
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="app-main">
+        <!-- شريط البحث الشامل -->
+        <div class="search-container">
+            <input type="text" id="global-search" placeholder="Search protocols, drugs, symptoms..." autocomplete="off">
+            <span class="search-icon">🔍</span>
+            <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+
+        <!-- شبكة الأزرار الرئيسية (Dashboard) -->
+        <div class="dashboard-grid">
+            <a href="#protocols" class="grid-card">
+                <div class="card-icon">📋</div>
+                <div class="card-title" data-en="EMS Protocols" data-ar="البروتوكولات الطبية">EMS Protocols</div>
+            </a>
+            <a href="#algorithms" class="grid-card">
+                <div class="card-icon">🔄</div>
+                <div class="card-title" data-en="Medical Algorithms" data-ar="الخوارزميات الطبية">Medical Algorithms</div>
+            </a>
+            <a href="#drugs" class="grid-card">
+                <div class="card-icon">💊</div>
+                <div class="card-title" data-en="Drug Reference" data-ar="دليل الأدوية">Drug Reference</div>
+            </a>
+            <a href="#calculators" class="grid-card">
+                <div class="card-icon">🧮</div>
+                <div class="card-title" data-en="Dose Calculator" data-ar="حاسبة الجرعات">Dose Calculator</div>
+            </a>
+            <a href="#procedures" class="grid-card">
+                <div class="card-icon">🩺</div>
+                <div class="card-title" data-en="Procedures" data-ar="الإجراءات الطبية">Procedures</div>
+            </a>
+            <a href="#pediatric" class="grid-card">
+                <div class="card-icon">👶</div>
+                <div class="card-title" data-en="Pediatric Reference" data-ar="دليل الأطفال">Pediatric Reference</div>
+            </a>
+            <a href="#favorites" class="grid-card">
+                <div class="card-icon">⭐</div>
+                <div class="card-title" data-en="Favorites" data-ar="المفضلة">Favorites</div>
+            </a>
+            <a href="#recent" class="grid-card">
+                <div class="card-icon">🕒</div>
+                <div class="card-title" data-en="Recently Viewed" data-ar="شوهد حديثاً">Recently Viewed</div>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
