@@ -6,43 +6,672 @@
       "title_ar": "قسم الأمراض الباطنية",
       "icon": "🫁",
       "protocols": [
-        { "id": "asthma-copd-adult", "title_en": "Asthma/COPD/RED (Adult)", "title_ar": "الربو (بالغين)", "source_page": 47, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hypoglycemia-adult", "title_en": "Hypoglycemia (Adult)", "title_ar": "نقص السكر (بالغين)", "source_page": 48, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hypoglycemia-pediatric", "title_en": "Hypoglycemia (Pediatric)", "title_ar": "نقص السكر (أطفال)", "source_page": 50, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hyperglycemia-adult", "title_en": "Hyperglycemia (Adult)", "title_ar": "فرط السكر (بالغين)", "source_page": 52, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hyperglycemia-pediatric", "title_en": "Hyperglycemia (Pediatric)", "title_ar": "فرط السكر (أطفال)", "source_page": 53, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "stroke", "title_en": "Stroke", "title_ar": "الجلطة الدماغية", "source_page": 54, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "seizure-adult", "title_en": "Seizure (Adult)", "title_ar": "التشنجات (بالغين)", "source_page": 58, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "seizure-pediatric", "title_en": "Seizure (Pediatric)", "title_ar": "التشنجات (أطفال)", "source_page": 59, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "altered-mental-adult", "title_en": "Altered Mental Status (Adult)", "title_ar": "تغير الحالة العقلية (بالغين)", "source_page": 60, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "altered-mental-pediatric", "title_en": "Altered Mental Status (Pediatric)", "title_ar": "تغير الحالة العقلية (أطفال)", "source_page": 62, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "poisoning-adult", "title_en": "Poisoning/Substance Abuse/Overdose (Adult)", "title_ar": "التسمم (بالغين)", "source_page": 63, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "poisoning-pediatric", "title_en": "Poisoning/Substance Abuse/Overdose (Pediatric)", "title_ar": "التسمم (أطفال)", "source_page": 65, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "allergic-adult", "title_en": "Allergic Reaction/Anaphylaxis (Adult)", "title_ar": "الحساسية المفرطة (بالغين)", "source_page": 67, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "allergic-pediatric", "title_en": "Allergic Reaction/Anaphylaxis (Pediatric)", "title_ar": "الحساسية المفرطة (أطفال)", "source_page": 69, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "heat-stroke", "title_en": "Exertional Heat Stroke (EHS)", "title_ar": "ضربة الشمس", "source_page": 70, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hyperthermia", "title_en": "Hyperthermia (Environmental) – (Adult & Pediatric)", "title_ar": "ارتفاع الحرارة (بالغين وأطفال)", "source_page": 72, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hypothermia", "title_en": "Hypothermia (Environmental) – (Adult & Pediatric)", "title_ar": "انخفاض الحرارة (بالغين وأطفال)", "source_page": 74, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "behavioral", "title_en": "Behavioral Emergencies", "title_ar": "الطوارئ السلوكية", "source_page": 77, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "pain-adult", "title_en": "Pain Management (Adult)", "title_ar": "إدارة الألم (بالغين)", "source_page": 78, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "pain-pediatric", "title_en": "Pain Management (Pediatric)", "title_ar": "إدارة الألم (أطفال)", "source_page": 79, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "abdominal-adult", "title_en": "Abdominal Pain (Adult)", "title_ar": "ألم البطن (بالغين)", "source_page": 80, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "abdominal-pediatric", "title_en": "Abdominal Pain (Pediatric)", "title_ar": "ألم البطن (أطفال)", "source_page": 81, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "nausea", "title_en": "Nausea & Vomiting (Adult & Pediatric)", "title_ar": "الغثيان والقيء", "source_page": 82, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "smoke-adult", "title_en": "Smoke Inhalation (Adult)", "title_ar": "استنشاق الدخان (بالغين)", "source_page": 83, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "smoke-pediatric", "title_en": "Smoke Inhalation (Pediatric)", "title_ar": "استنشاق الدخان (أطفال)", "source_page": 85, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "septic-adult", "title_en": "Septic Shock (Adult)", "title_ar": "الصدمة الإنتانية (بالغين)", "source_page": 87, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "septic-pediatric", "title_en": "Septic Shock (Pediatric)", "title_ar": "الصدمة الإنتانية (أطفال)", "source_page": 89, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "shock-adult", "title_en": "Shock (Adult)", "title_ar": "الصدمة (بالغين)", "source_page": 91, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "shock-pediatric", "title_en": "Shock (Pediatric)", "title_ar": "الصدمة (أطفال)", "source_page": 95, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tourniquet", "title_en": "Tourniquet & Hemostatic Agent (Adult & Pediatric)", "title_ar": "العصابة والمادة الموقفة للنزيف", "source_page": 99, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "labor", "title_en": "Normal Labor & Delivery", "title_ar": "الولادة الطبيعية", "source_page": 101, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "obstetrical", "title_en": "Obstetrical Emergencies", "title_ar": "طوارئ التوليد", "source_page": 103, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "preeclampsia", "title_en": "Pre-Eclampsia & Eclampsia", "title_ar": "ما قبل تسمم الحمل وتسمم الحمل", "source_page": 107, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "newborn-care", "title_en": "Newborn Care", "title_ar": "رعاية حديثي الولادة", "source_page": 108, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "newborn-resuscitation", "title_en": "Newborn Resuscitation", "title_ar": "إنعاش حديثي الولادة", "source_page": 110, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "pediatric-dehydration", "title_en": "Pediatric Dehydration", "title_ar": "الجفاف عند الأطفال", "source_page": 112, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "syncope", "title_en": "Syncope (Adult & Pediatric)", "title_ar": "الإغماء", "source_page": 113, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "asthma-copd-adult",
+          "title_en": "Asthma/COPD/RED (Adult)",
+          "title_ar": "الربو (بالغين)",
+          "source_page": 35,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Wheezing, shortness of breath, chest tightness", "History of asthma or COPD"],
+          "assessment": ["Assess respiratory rate, effort, and oxygen saturation", "Auscultate lungs for wheezing"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient in position of comfort (sitting)", "Administer oxygen to maintain 94-98% (88-92% in COPD)", "Albuterol MDI 2-4 puffs, may repeat every 5 minutes", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Albuterol 2.5 mg via nebulizer, may repeat every 5 minutes", "Ipratropium 0.5 mg + Albuterol 2.5 mg (DuoNeb), max 3 doses", "Consider CPAP for impending respiratory failure", "Consider Epinephrine 0.3 mg IM for severe distress"],
+            "Paramedic": ["Methylprednisolone 125 mg IV/IO/IM OR Dexamethasone 10 mg IV/IO/IM/PO", "Magnesium Sulfate 2g in 50mL D5W or 0.9% NaCl IV/IO over 10 minutes", "Consider IV access"]
+          },
+          "medications": [{"name": "Albuterol", "dose": "2.5 mg nebulized"}, {"name": "Ipratropium", "dose": "0.5 mg nebulized"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Beware of 'silent chest' as a sign of severe RAD"]
+        },
+        {
+          "id": "hypoglycemia-adult",
+          "title_en": "Hypoglycemia (Adult)",
+          "title_ar": "نقص السكر (بالغين)",
+          "source_page": 37,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Altered mental status", "Blood glucose < 3.0 mmol/L or 60 mg/dL"],
+          "assessment": ["Check blood glucose", "Assess mental status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "If conscious and can swallow, administer oral glucose 15g", "If unconscious, maintain airway and assist ventilations", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer Dextrose 50% 25g IV/IO slow push", "Recheck blood glucose after 5 minutes"],
+            "Paramedic": ["If IV access fails, administer Glucagon 1mg IM", "Consider continuous infusion of Dextrose if needed"]
+          },
+          "medications": [{"name": "Dextrose 50%", "dose": "25g IV/IO"}, {"name": "Glucagon", "dose": "1mg IM"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Recheck blood glucose frequently"]
+        },
+        {
+          "id": "hypoglycemia-pediatric",
+          "title_en": "Hypoglycemia (Pediatric)",
+          "title_ar": "نقص السكر (أطفال)",
+          "source_page": 39,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Altered mental status", "Blood glucose < 3.0 mmol/L or 60 mg/dL"],
+          "assessment": ["Check blood glucose", "Assess mental status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "If conscious and can swallow, administer oral glucose", "If unconscious, maintain airway and assist ventilations", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer Dextrose based on age (see Pediatric Color Coding)", "Recheck blood glucose after 5 minutes"],
+            "Paramedic": ["If IV access fails, administer Glucagon 0.5mg IM", "Consider continuous infusion of Dextrose if needed"]
+          },
+          "medications": [{"name": "Dextrose", "dose": "See Pediatric Color Coding"}, {"name": "Glucagon", "dose": "0.5mg IM"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Recheck blood glucose frequently"]
+        },
+        {
+          "id": "hyperglycemia-adult",
+          "title_en": "Hyperglycemia (Adult)",
+          "title_ar": "فرط السكر (بالغين)",
+          "source_page": 41,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Blood glucose >= 11.2 mmol/L (202 mg/dL)", "Altered mental status, increased respiratory rate, dehydration"],
+          "assessment": ["Check blood glucose", "Assess for signs of DKA (fruity breath, tachypnea)"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "Administer 1,000 mL bolus of 0.9% NaCl IV/IO", "Reassess lung sounds before additional fluids"],
+            "Paramedic": ["If seizing, administer Diazepam 2.0 mg IV slowly or 2.0 mg IM", "Contact medical control for further orders"]
+          },
+          "medications": [{"name": "Diazepam", "dose": "2.0 mg IV/IM"}],
+          "medical_direction": ["Contact medical control for further orders"],
+          "notes": ["Transport to designated health care facility"]
+        },
+        {
+          "id": "hyperglycemia-pediatric",
+          "title_en": "Hyperglycemia (Pediatric)",
+          "title_ar": "فرط السكر (أطفال)",
+          "source_page": 42,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Blood glucose >= 11.2 mmol/L (202 mg/dL)", "Altered mental status, increased respiratory rate, dehydration"],
+          "assessment": ["Check blood glucose", "Assess for signs of DKA"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "Administer 10 mL/kg bolus of 0.9% NaCl IV/IO", "Reassess lung sounds"],
+            "Paramedic": ["If seizing, administer Diazepam 0.1 mg/kg IV slowly"]
+          },
+          "medications": [{"name": "Diazepam", "dose": "0.1 mg/kg IV"}],
+          "medical_direction": ["Contact medical control for further orders"],
+          "notes": ["Transport to designated health care facility"]
+        },
+        {
+          "id": "stroke",
+          "title_en": "Stroke",
+          "title_ar": "الجلطة الدماغية",
+          "source_page": 43,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Sudden onset of focal neurological deficits", "Facial droop, arm weakness, speech difficulty"],
+          "assessment": ["Perform stroke assessment (FAST)", "Determine time of onset"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Perform stroke assessment", "Determine time of onset", "Minimize scene time", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access (do not delay transport)", "Check blood glucose"],
+            "Paramedic": ["Consider 12-lead ECG", "Notify receiving facility of 'Stroke Alert'"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for any questions"],
+          "notes": ["Time is brain - minimize scene time"]
+        },
+        {
+          "id": "seizure-adult",
+          "title_en": "Seizure (Adult)",
+          "title_ar": "التشنجات (بالغين)",
+          "source_page": 47,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Active seizure", "Status epilepticus (>5 minutes)"],
+          "assessment": ["Check blood glucose", "Protect patient from injury"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "Protect patient from injury", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["If seizure lasting > 5 minutes, administer Midazolam 10 mg IM or intranasal", "May repeat once after 10 minutes (max 20 mg)"],
+            "Paramedic": ["Midazolam 5 mg IV, repeat every 5 minutes (max 20 mg)", "OR Diazepam 5-10 mg IV, then 2.5 mg every 5 minutes (max 20 mg)", "Consider Magnesium Sulfate 4g for eclampsia"]
+          },
+          "medications": [{"name": "Midazolam", "dose": "10 mg IM/IN"}, {"name": "Diazepam", "dose": "5-10 mg IV"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Do not restrain the patient", "Find out what precipitated the seizure"]
+        },
+        {
+          "id": "seizure-pediatric",
+          "title_en": "Seizure (Pediatric)",
+          "title_ar": "التشنجات (أطفال)",
+          "source_page": 49,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Active seizure", "Status epilepticus (>5 minutes)"],
+          "assessment": ["Check blood glucose", "Check temperature for febrile seizure"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Check blood glucose", "Apply 100% oxygen via NRB", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Midazolam 0.2 mg/kg IM or intranasal (max 10 mg)", "May repeat once after 5 minutes"],
+            "Paramedic": ["Midazolam 0.1 mg/kg IV (max 4 mg)", "OR Diazepam 0.1 mg/kg IV (max 10 mg)"]
+          },
+          "medications": [{"name": "Midazolam", "dose": "0.2 mg/kg IM/IN"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Consider febrile seizure"]
+        },
+        {
+          "id": "altered-mental-adult",
+          "title_en": "Altered Mental Status (Adult)",
+          "title_ar": "تغير الحالة العقلية (بالغين)",
+          "source_page": 50,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Abnormal mentation"],
+          "assessment": ["Check blood glucose", "Perform stroke assessment"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Check blood glucose", "If hypoglycemia, see Hypoglycemia Protocol", "If narcotic overdose, administer Naloxone 4mg IV/IM", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Naloxone 0.4-2 mg IV/IM/IO/SQ", "If hyperglycemic, give 500 mL bolus 0.9% NaCl IV/IO"],
+            "Paramedic": ["Advanced airway as indicated", "If hypotensive, administer fluid bolus 500 mL 0.9% NaCl IV/IO"]
+          },
+          "medications": [{"name": "Naloxone", "dose": "4mg IV/IM"}],
+          "medical_direction": ["Contact Medical Director for additional fluid or medication orders"],
+          "notes": ["Consider reversible causes (H's and T's)"]
+        },
+        {
+          "id": "altered-mental-pediatric",
+          "title_en": "Altered Mental Status (Pediatric)",
+          "title_ar": "تغير الحالة العقلية (أطفال)",
+          "source_page": 52,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Abnormal mentation"],
+          "assessment": ["Check blood glucose", "Check temperature"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Check blood glucose", "If hypoglycemia, see Hypoglycemia Protocol", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Naloxone 0.1 mg/kg IV/IO/IM/SQ/IN (max 2 mg)", "If hyperglycemic, 10 mL/kg bolus 0.9% NaCl IV/IO"],
+            "Paramedic": ["Advanced airway as indicated", "If hypotensive, 20 mL/kg bolus 0.9% NaCl IV/IO"]
+          },
+          "medications": [{"name": "Naloxone", "dose": "0.1 mg/kg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for additional orders"],
+          "notes": ["Consider reversible causes"]
+        },
+        {
+          "id": "poisoning-adult",
+          "title_en": "Poisoning/Substance Abuse/Overdose (Adult)",
+          "title_ar": "التسمم (بالغين)",
+          "source_page": 54,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Suspected overdose", "Altered mental status"],
+          "assessment": ["Identify substance if possible", "Check blood glucose"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assist inadequate ventilations with BVM", "If cardiac arrest, start CPR", "If opioid overdose with severe respiratory depression, administer Naloxone", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "Naloxone 0.4-2 mg IV/IM/IO/SQ/IN", "May repeat every 3-5 minutes (max 12 mg)"],
+            "Paramedic": ["For dystonic reaction: Diphenhydramine 25-50 mg IV/IM", "For severe agitation/seizures/hyperthermia: Midazolam 2.5 mg IV/IN or 5 mg IM", "For TCA overdose with wide QRS: Sodium Bicarbonate 1-2 mEq/kg IV"]
+          },
+          "medications": [{"name": "Naloxone", "dose": "0.4-2 mg IV/IM"}, {"name": "Diphenhydramine", "dose": "25-50 mg IV/IM"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Contact Poison Control (24560019) as soon as practical"]
+        },
+        {
+          "id": "poisoning-pediatric",
+          "title_en": "Poisoning/Substance Abuse/Overdose (Pediatric)",
+          "title_ar": "التسمم (أطفال)",
+          "source_page": 57,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Suspected overdose", "Altered mental status"],
+          "assessment": ["Identify substance if possible", "Check blood glucose"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assist inadequate ventilations with BVM", "If cardiac arrest, start CPR", "If opioid overdose, administer Naloxone", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Naloxone 0.1 mg/kg IV/IO/IM/SQ/IN (max 2 mg)", "May repeat every 3-5 minutes (max 12 mg)"],
+            "Paramedic": ["For dystonic reaction: Diphenhydramine 0.5 mg/kg IV/IM (max 50 mg)", "For TCA overdose: Sodium Bicarbonate 1-2 mEq/kg IV"]
+          },
+          "medications": [{"name": "Naloxone", "dose": "0.1 mg/kg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Contact Poison Control (24560019)"]
+        },
+        {
+          "id": "allergic-adult",
+          "title_en": "Allergic Reaction/Anaphylaxis (Adult)",
+          "title_ar": "الحساسية المفرطة (بالغين)",
+          "source_page": 60,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Anaphylaxis (hypotension or respiratory compromise)", "Systemic allergic reaction"],
+          "assessment": ["Assess airway, breathing, circulation", "Look for hives, swelling, wheezing"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer Epinephrine 0.3 mg IM (1:1000)", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["May repeat Epinephrine 0.3 mg IM every 5-15 minutes (max 3 doses)", "Establish IV access, administer 500-1000 mL bolus 0.9% NaCl for SBP < 90", "For bronchospasm: Albuterol 2.5 mg nebulized"],
+            "Paramedic": ["For refractory anaphylaxis: Epinephrine infusion 2-10 mcg/min", "Diphenhydramine 25-50 mg IM/IV/IO", "Methylprednisolone 1 mg/kg IV (max 125 mg) OR Dexamethasone 0.6 mg/kg IV/IO/IM/PO (max 10 mg)"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "0.3 mg IM"}, {"name": "Diphenhydramine", "dose": "25-50 mg IV/IM"}],
+          "medical_direction": ["Contact Medical Direction for additional dosing"],
+          "notes": ["Do not delay epinephrine for second-line medications"]
+        },
+        {
+          "id": "allergic-pediatric",
+          "title_en": "Allergic Reaction/Anaphylaxis (Pediatric)",
+          "title_ar": "الحساسية المفرطة (أطفال)",
+          "source_page": 62,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Anaphylaxis", "Systemic allergic reaction"],
+          "assessment": ["Assess airway, breathing, circulation"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Epinephrine 0.15 mg IM for <25 kg, 0.3 mg IM for >25 kg", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Epinephrine 0.01 mg/kg IM (max 0.3 mg)", "May repeat every 5-15 minutes (max 3 doses)", "Establish IV access, 20 mL/kg bolus 0.9% NaCl if hypotension"],
+            "Paramedic": ["For refractory anaphylaxis: Epinephrine infusion 0.1-1 mcg/kg/min", "Diphenhydramine 1 mg/kg PO/IV/IM/IO (max 50 mg)", "Methylprednisolone 1 mg/kg IV (max 125 mg) OR Dexamethasone 0.6 mg/kg IV/IO/IM/PO (max 10 mg)"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "0.01 mg/kg IM"}],
+          "medical_direction": ["Contact Medical Direction for additional dosing"],
+          "notes": ["Do not delay epinephrine"]
+        },
+        {
+          "id": "heat-stroke",
+          "title_en": "Exertional Heat Stroke (EHS)",
+          "title_ar": "ضربة الشمس",
+          "source_page": 63,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Altered mental status in intensely exercising individual", "Rectal temp >= 40°C (104°F)"],
+          "assessment": ["Perform rapid assessment (<5 minutes)", "Check rectal temperature"],
+          "interventions": {
+            "EMT": ["Perform rapid assessment", "If EHS confirmed, initiate immediate rapid cooling (cold water immersion)", "Discontinue cooling at 39°C (102°F)", "Do not interrupt cooling for diarrhea, emesis, combativeness, or seizures", "Transport to closest facility"],
+            "AEMT": ["Same as EMT", "Consider IV access if needed"],
+            "Paramedic": ["Same as EMT", "IV/IM medications are rarely needed"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Best practice is whole-body cold water immersion"]
+        },
+        {
+          "id": "hyperthermia",
+          "title_en": "Hyperthermia (Environmental) – (Adult & Pediatric)",
+          "title_ar": "ارتفاع الحرارة (بالغين وأطفال)",
+          "source_page": 65,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Temperature >= 40°C (104°F)", "Altered mental status"],
+          "assessment": ["Check temperature", "Assess mental status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Move to cool area", "Remove clothing", "Begin active cooling (mist, ice towels)", "Discontinue cooling at <38.9°C (102°F)", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Same as EMT", "Consider IV access if needed"],
+            "Paramedic": ["Same as EMT", "Consider sedation for shivering"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Elderly patients are less able to withstand sudden shocks"]
+        },
+        {
+          "id": "hypothermia",
+          "title_en": "Hypothermia (Environmental) – (Adult & Pediatric)",
+          "title_ar": "انخفاض الحرارة (بالغين وأطفال)",
+          "source_page": 67,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Core temperature < 35°C (95°F)"],
+          "assessment": ["Check temperature", "Assess mental status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Remove wet clothing", "Apply warm blankets", "Handle patient gently", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Same as EMT", "Consider IV access (warm fluids if available)"],
+            "Paramedic": ["Same as EMT", "Consider warmed IV fluids"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Handle patient gently to avoid arrhythmias"]
+        },
+        {
+          "id": "behavioral",
+          "title_en": "Behavioral Emergencies",
+          "title_ar": "الطوارئ السلوكية",
+          "source_page": 71,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Agitated or violent patient", "Risk to self or others"],
+          "assessment": ["Assess risk to self and others", "Use SAFER model"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Approach using SAFER model", "Observe and record behavior", "Assess for risk to self and others", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["If danger to self or others, contact police and transport", "For Excited/Agitated Delirium, see Restraint Procedure", "Treat hyperthermia", "Monitor cardiac activity"],
+            "Paramedic": ["If physical restraint required, ensure adequate personnel (4 people)", "Treat other injuries and illnesses", "If at risk for suicide or violence, transport to hospital"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director if patient will not be transported"],
+          "notes": ["Avoid leaving patient alone"]
+        },
+        {
+          "id": "pain-adult",
+          "title_en": "Pain Management (Adult)",
+          "title_ar": "إدارة الألم (بالغين)",
+          "source_page": 73,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Moderate to severe pain"],
+          "assessment": ["Have patient rate pain from 0-10"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Non-pharmacological pain control (splinting, cold pack)", "Call for AEMT/Paramedic intercept for moderate to severe pain"],
+            "AEMT": ["Morphine 2-5 mg slow IV/IO/IM, repeat every 10 minutes (max 10 mg) OR Fentanyl 50-100 mcg slow IV/IO", "Reassess pain relief"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [{"name": "Morphine", "dose": "2-5 mg IV/IO/IM"}, {"name": "Fentanyl", "dose": "50-100 mcg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Document pain scale value each time assessed"]
+        },
+        {
+          "id": "pain-pediatric",
+          "title_en": "Pain Management (Pediatric)",
+          "title_ar": "إدارة الألم (أطفال)",
+          "source_page": 74,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Moderate to severe pain"],
+          "assessment": ["Use Wong-Baker FACES scale for ages 4-12"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assess pain severity", "Call for AEMT/Paramedic intercept for moderate to severe pain"],
+            "AEMT": ["Fentanyl 1 mcg/kg IV/IM/IO/IN (max 100 mcg)", "Reassess every 5 minutes", "May repeat at half dose to a total of 3 doses"],
+            "Paramedic": ["Morphine 0.1 mg/kg IV/IO (max 10 mg)", "Same as AEMT"]
+          },
+          "medications": [{"name": "Fentanyl", "dose": "1 mcg/kg IV/IM/IO/IN"}],
+          "medical_direction": ["Contact Medical Director for additional dosing"],
+          "notes": ["Document pain scale value"]
+        },
+        {
+          "id": "abdominal-adult",
+          "title_en": "Abdominal Pain (Adult)",
+          "title_ar": "ألم البطن (بالغين)",
+          "source_page": 75,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Abdominal pain"],
+          "assessment": ["Obtain complete abdominal history", "Palpate for tenderness, distention, rigidity"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Maintain NPO", "Allow position of comfort", "Acquire 12-lead ECG if age >= 40", "Minimize scene time", "Establish IV access", "Call for AEMT/Paramedic intercept if unstable"],
+            "AEMT": ["Establish IV access", "See Nausea/Vomiting Protocol", "If hypotensive, see Shock Protocol", "See Pain Management Protocol"],
+            "Paramedic": ["Assess and monitor cardiac rhythm", "Treat as indicated"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Direction for additional fluid orders"],
+          "notes": ["An acute abdomen is rigid with guarding"]
+        },
+        {
+          "id": "abdominal-pediatric",
+          "title_en": "Abdominal Pain (Pediatric)",
+          "title_ar": "ألم البطن (أطفال)",
+          "source_page": 77,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Abdominal pain"],
+          "assessment": ["Obtain complete abdominal history", "Palpate for tenderness"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Maintain NPO", "Allow position of comfort", "Minimize scene time", "Establish IV access", "Call for AEMT/Paramedic intercept if unstable"],
+            "AEMT": ["Establish IV access", "See Nausea/Vomiting Protocol", "If hypotensive, see Shock Protocol", "See Pain Management Protocol"],
+            "Paramedic": ["Assess and monitor cardiac rhythm"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Direction for additional orders"],
+          "notes": ["Consider other causes of abdominal pain"]
+        },
+        {
+          "id": "nausea",
+          "title_en": "Nausea & Vomiting (Adult & Pediatric)",
+          "title_ar": "الغثيان والقيء",
+          "source_page": 79,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Nausea and vomiting"],
+          "assessment": ["Assess for dehydration", "Consider other causes (cardiac, GI bleed)"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Establish IV access if dehydrated", "Start 500 mL 0.9% NaCl IV fluid bolus for dehydration", "Apply 12-lead ECG", "Call for AEMT/Paramedic intercept if needed"],
+            "AEMT": ["Prochlorperazine 5-10 mg IV or 5 mg IM", "Metoclopramide 5 mg IV", "May repeat once after 10 minutes", "Ondansetron 2 mg PO for 8-15 kg, 4 mg PO for >= 16 kg"],
+            "Paramedic": ["Ondansetron 0.1 mg/kg IV (max 4 mg)", "Consider 20 mL/kg IV fluid bolus for dehydration", "For motion sickness: Diphenhydramine 25 mg PO"]
+          },
+          "medications": [{"name": "Ondansetron", "dose": "4 mg IV/PO"}, {"name": "Prochlorperazine", "dose": "5-10 mg IV/IM"}],
+          "medical_direction": ["Contact Medical Direction for additional orders"],
+          "notes": ["Do not administer Ondansetron if patient has known prolonged QT"]
+        },
+        {
+          "id": "smoke-adult",
+          "title_en": "Smoke Inhalation (Adult)",
+          "title_ar": "استنشاق الدخان (بالغين)",
+          "source_page": 80,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Smoke inhalation", "Suspected CO toxicity or cyanide poisoning"],
+          "assessment": ["Assess airway for soot, singed hair", "Check SpO2"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Apply 100% oxygen via non-rebreather", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Same as EMT", "Consider advanced airway if needed"],
+            "Paramedic": ["Same as EMT", "Consider Hydroxocobalamin for suspected cyanide poisoning"]
+          },
+          "medications": [{"name": "Oxygen", "dose": "100% via NRB"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["CO poisoning is a colorless, odorless gas"]
+        },
+        {
+          "id": "smoke-pediatric",
+          "title_en": "Smoke Inhalation (Pediatric)",
+          "title_ar": "استنشاق الدخان (أطفال)",
+          "source_page": 82,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Smoke inhalation"],
+          "assessment": ["Assess airway", "Check SpO2"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Apply 100% oxygen via non-rebreather", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Same as EMT", "Consider advanced airway if needed"],
+            "Paramedic": ["Same as EMT", "Consider Hydroxocobalamin for suspected cyanide poisoning"]
+          },
+          "medications": [{"name": "Oxygen", "dose": "100% via NRB"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Children are at higher risk"]
+        },
+        {
+          "id": "septic-adult",
+          "title_en": "Septic Shock (Adult)",
+          "title_ar": "الصدمة الإنتانية (بالغين)",
+          "source_page": 84,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Suspected infection + 2 or more sepsis criteria"],
+          "assessment": ["Check temperature, HR, RR, BP, mental status", "Check lactate if available"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Check blood glucose", "Do not delay transport", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer 500 mL normal saline bolus", "Repeat second bolus if SBP < 90-100 mmHg (max 2 liters)", "Consider Dopamine infusion 5-20 mcg/kg/min"],
+            "Paramedic": ["Obtain serum lactate if available", "Same as AEMT", "Consider Epinephrine infusion 2-10 mcg/min"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "500 mL bolus"}, {"name": "Dopamine", "dose": "5-20 mcg/kg/min"}],
+          "medical_direction": ["Notify receiving facility of 'SEPSIS ALERT'"],
+          "notes": ["IV fluid administration and early antibiotics reduce mortality"]
+        },
+        {
+          "id": "septic-pediatric",
+          "title_en": "Septic Shock (Pediatric)",
+          "title_ar": "الصدمة الإنتانية (أطفال)",
+          "source_page": 86,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Suspected infection + abnormal HR + signs of organ dysfunction"],
+          "assessment": ["Check temperature, HR, capillary refill, mental status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Monitor airway and breathing", "Administer oxygen to maintain 94-98%", "Check blood glucose", "Do not delay transport", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer 20 mL/kg bolus 0.9% NaCl", "Reassess after each bolus", "May repeat up to 3 times"],
+            "Paramedic": ["If no response after 3 boluses, consider Norepinephrine 0.1-1 mcg/kg/min OR Epinephrine 0.1-1 mcg/kg/min"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "20 mL/kg bolus"}],
+          "medical_direction": ["Contact Medical Direction for guidance"],
+          "notes": ["Septic shock has high mortality in pediatrics"]
+        },
+        {
+          "id": "shock-adult",
+          "title_en": "Shock (Adult)",
+          "title_ar": "الصدمة (بالغين)",
+          "source_page": 88,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Signs of inadequate tissue perfusion"],
+          "assessment": ["Assess for cause of shock"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Keep patient supine", "Prevent heat loss", "Establish IV line", "Consider ECG"],
+            "AEMT": ["Establish IV/IO access", "Administer 500 mL NS or RL warmed", "Maintain SBP > 90 (max 2000 mL)", "If inadequate response, start Norepinephrine 0.1-0.5 mcg/kg/min OR Epinephrine infusion 2-10 mcg/min OR Dopamine 5-20 mcg/kg/min"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "500 mL bolus"}, {"name": "Norepinephrine", "dose": "0.1-0.5 mcg/kg/min"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Provide advanced notification to hospitals"]
+        },
+        {
+          "id": "shock-pediatric",
+          "title_en": "Shock (Pediatric)",
+          "title_ar": "الصدمة (أطفال)",
+          "source_page": 93,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Signs of inadequate tissue perfusion"],
+          "assessment": ["Assess for cause of shock"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Keep patient supine", "Prevent heat loss", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Hypovolemic: 20 mL/kg bolus NS/LR, repeat as needed", "Cardiogenic: 5-10 mL/kg bolus NS/LR over 10-20 minutes"],
+            "Paramedic": ["Distributive (Septic): Epinephrine infusion 0.1-1 mcg/kg/min OR Norepinephrine 0.05-2 mcg/kg/min", "Anaphylactic: IM Epinephrine 0.3 mg, 20 mL/kg bolus", "Cardiogenic: Epinephrine infusion 0.1-1 mcg/kg/min"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "20 mL/kg bolus"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Provide advanced notification"]
+        },
+        {
+          "id": "tourniquet",
+          "title_en": "Tourniquet & Hemostatic Agent (Adult & Pediatric)",
+          "title_ar": "العصابة والمادة الموقفة للنزيف",
+          "source_page": 98,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Life-threatening extremity bleeding not controlled by direct pressure"],
+          "assessment": ["Assess for uncontrolled bleeding"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Apply direct pressure", "If uncontrolled, apply tourniquet 2-3 inches above wound", "Apply hemostatic agent for junctional wounds", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Same as EMT", "Consider TXA for severe hemorrhage"],
+            "Paramedic": ["Same as EMT", "TXA 1g in 100mL NS over 10 minutes"]
+          },
+          "medications": [{"name": "TXA", "dose": "1g in 100mL NS"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Note time of tourniquet application"]
+        },
+        {
+          "id": "labor",
+          "title_en": "Normal Labor & Delivery",
+          "title_ar": "الولادة الطبيعية",
+          "source_page": 100,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Imminent delivery (crowning)"],
+          "assessment": ["Check for crowning", "Obtain OB history"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Prepare OB kit", "Support head as it delivers", "Check for cord around neck", "Suction mouth then nose", "Dry and warm newborn", "Clamp and cut cord after 1 minute", "See Newborn Care Protocol"],
+            "AEMT": ["Same as EMT", "Monitor for postpartum hemorrhage"],
+            "Paramedic": ["Same as EMT", "Consider TXA for postpartum hemorrhage"]
+          },
+          "medications": [],
+          "medical_direction": ["Notify receiving facility"],
+          "notes": ["Do not pull on umbilical cord"]
+        },
+        {
+          "id": "obstetrical",
+          "title_en": "Obstetrical Emergencies",
+          "title_ar": "طوارئ التوليد",
+          "source_page": 102,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["3rd trimester bleeding", "Preterm labor", "Malpresentation", "Prolapsed cord", "Shoulder dystocia", "Postpartum hemorrhage"],
+          "assessment": ["Determine gestational age", "Assess for complications"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Do not delay transport", "For 3rd trimester bleeding: left lateral position, monitor for shock", "For prolapsed cord: knee-chest position, elevate presenting part", "For shoulder dystocia: McRobert's maneuver"],
+            "AEMT": ["Establish IV access above diaphragm", "For preterm labor: 20 mL/kg 0.9% NaCl, may repeat once", "For postpartum hemorrhage: uterine massage, encourage breastfeeding"],
+            "Paramedic": ["Consider TXA 1g in 100mL NS over 10 minutes for postpartum hemorrhage", "Notify receiving facility"]
+          },
+          "medications": [{"name": "TXA", "dose": "1g in 100mL NS"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Estimate blood loss by number of saturated pads"]
+        },
+        {
+          "id": "preeclampsia",
+          "title_en": "Pre-Eclampsia & Eclampsia",
+          "title_ar": "ما قبل تسمم الحمل وتسمم الحمل",
+          "source_page": 106,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["BP > 160/100", "Severe headache", "Visual disturbances", "Seizures"],
+          "assessment": ["Check BP", "Assess for signs of pre-eclampsia"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Ensure quiet environment", "Place patient in left lateral recumbent position", "Establish vascular access"],
+            "AEMT": ["Magnesium sulfate 4g in 10mL D5W or 0.9% NaCl slow IV push over 5 minutes"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [{"name": "Magnesium Sulfate", "dose": "4g IV over 5 minutes"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Most commonly seen in last 10 weeks of gestation"]
+        },
+        {
+          "id": "newborn-care",
+          "title_en": "Newborn Care",
+          "title_ar": "رعاية حديثي الولادة",
+          "source_page": 107,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Newborn delivery"],
+          "assessment": ["Assess breathing, heart rate, color", "APGAR score"],
+          "interventions": {
+            "EMT": ["Dry, warm, position, stimulate", "Suction only if needed", "Clamp and cut cord after 1 minute", "Prevent heat loss", "Assess breathing and heart rate", "If HR < 100 or apnea, see Newborn Resuscitation Protocol"],
+            "AEMT": ["Same as EMT", "Consider additional warming techniques for premature infants"],
+            "Paramedic": ["Same as EMT", "Consider advanced airway if needed"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Newborns are prone to hypothermia"]
+        },
+        {
+          "id": "newborn-resuscitation",
+          "title_en": "Newborn Resuscitation",
+          "title_ar": "إنعاش حديثي الولادة",
+          "source_page": 109,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Apnea", "HR < 100", "Gasping respirations"],
+          "assessment": ["Assess breathing, heart rate"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Suction if needed", "Positive pressure ventilation at 40-60 breaths/min", "After 30 seconds, assess heart rate", "If HR < 60, start CPR at 3:1 ratio"],
+            "AEMT": ["Same as EMT", "Consider intubation with 3.0-4.0 mm ETT", "Establish IV/IO access"],
+            "Paramedic": ["Same as AEMT", "If hypovolemia, administer 10 mL/kg bolus 0.9% NaCl", "If HR fails to improve, administer Epinephrine 0.01-0.03 mg/kg IV"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "0.01-0.03 mg/kg IV"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Resuscitation should be initiated with room air"]
+        },
+        {
+          "id": "pediatric-dehydration",
+          "title_en": "Pediatric Dehydration",
+          "title_ar": "الجفاف عند الأطفال",
+          "source_page": 111,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Signs of dehydration (decreased urine output, lack of tears, dry mucous membranes)"],
+          "assessment": ["Assess for dehydration"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient in comfortable position", "Connect to cardiac monitor", "Prevent heat loss"],
+            "AEMT": ["If hypotensive (SBP < 70 + 2x age), administer 20 mL/kg bolus 0.9% NaCl, repeat up to 3 times", "Reassess lungs after each bolus"],
+            "Paramedic": ["Consider Dopamine infusion 5-20 mcg/kg/min if fluid-refractory"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "20 mL/kg bolus"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Monitor for fluid overload"]
+        },
+        {
+          "id": "syncope",
+          "title_en": "Syncope (Adult & Pediatric)",
+          "title_ar": "الإغماء",
+          "source_page": 112,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Transient loss of consciousness"],
+          "assessment": ["Determine cause (cardiac, neurological, metabolic)"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient supine", "Check blood glucose", "Obtain 12-lead ECG if available", "Call for AEMT/Paramedic intercept if needed"],
+            "AEMT": ["Establish IV access", "Treat underlying cause"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Consider cardiac cause in older patients"]
+        }
       ]
     },
     {
@@ -51,74 +680,260 @@
       "title_ar": "قسم القلب",
       "icon": "🫀",
       "protocols": [
-        { 
-          "id": "cardiac-arrest-adult", 
-          "title_en": "Cardiac Arrest (Adult)", 
-          "title_ar": "السكتة القلبية (بالغين)", 
-          "source_page": 119, 
-          "provider_level": ["EMT", "AEMT", "Paramedic"], 
-          "age_group": "Adult", 
+        {
+          "id": "cardiac-arrest-adult",
+          "title_en": "Cardiac Arrest (Adult)",
+          "title_ar": "السكتة القلبية (بالغين)",
+          "source_page": 115,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
           "algorithm_id": "algo-cardiac-arrest",
-          "indications": [
-            "Unresponsive patient",
-            "No normal breathing (or only gasping)",
-            "No palpable carotid pulse within 10 seconds"
-          ], 
-          "assessment": [
-            "Check responsiveness and breathing simultaneously (maximum 10 seconds).",
-            "Check carotid pulse (maximum 10 seconds).",
-            "Apply cardiac monitor/defibrillator as soon as available."
-          ], 
+          "indications": ["Unresponsive", "No normal breathing", "No palpable pulse"],
+          "assessment": ["Check responsiveness and breathing (max 10 seconds)", "Check carotid pulse (max 10 seconds)", "Apply cardiac monitor/defibrillator"],
           "interventions": {
-            "EMT": [
-              "Start CPR immediately (100-120 compressions/min, depth 5-6 cm).",
-              "Attach AED and follow voice prompts.",
-              "Provide high-quality BVM ventilation with 100% O2 (30:2 ratio).",
-              "Perform 2-minute cycles of CPR before rhythm check.",
-              "Minimize interruptions in chest compressions."
-            ], 
-            "AEMT": [
-              "Establish IV/IO access (preferably IO if IV fails within 2 attempts).",
-              "Administer Epinephrine 1mg IV/IO every 3-5 minutes (1:10,000).",
-              "Consider advanced airway (Supraglottic) if BVM is ineffective."
-            ], 
-            "Paramedic": [
-              "Interpret ECG rhythm (Shockable vs Non-Shockable).",
-              "For VF/pVT: Defibrillate (Biphasic 120-200J or Monophasic 360J).",
-              "Administer Amiodarone 300mg IV/IO after 3rd shock (for refractory VF/pVT).",
-              "For Asystole/PEA: Administer Epinephrine 1mg every 3-5 min.",
-              "Consider reversible causes (H's and T's) and treat accordingly.",
-              "Perform Endotracheal Intubation if trained and proficient.",
-              "Apply waveform capnography to confirm ETT placement and monitor CPR quality."
-            ]
-          }, 
-          "medications": [
-            { "name": "Epinephrine", "dose": "1mg IV/IO every 3-5 min", "drug_id": "epinephrine" },
-            { "name": "Amiodarone", "dose": "300mg IV/IO bolus", "drug_id": "amiodarone" }
-          ], 
-          "medical_direction": [
-            "Contact Medical Director for termination of resuscitation if criteria met.",
-            "Consult before administering second dose of Amiodarone (150mg)."
-          ], 
-          "notes": [
-            "Rotate compressor every 2 minutes to prevent fatigue.",
-            "Do not delay defibrillation for IV access.",
-            "Ensure complete chest recoil after each compression."
-          ] 
+            "EMT": ["Start CPR immediately (100-120 compressions/min, depth 5-6 cm)", "Attach AED and follow voice prompts", "Provide high-quality BVM ventilation with 100% O2 (30:2 ratio)", "Perform 2-minute cycles of CPR before rhythm check"],
+            "AEMT": ["Establish IV/IO access", "Administer Epinephrine 1mg IV/IO every 3-5 minutes", "Consider advanced airway (Supraglottic) if BVM ineffective"],
+            "Paramedic": ["Interpret ECG rhythm (Shockable vs Non-Shockable)", "For VF/pVT: Defibrillate (Biphasic 120-200J)", "Administer Amiodarone 300mg IV/IO after 3rd shock", "For Asystole/PEA: Epinephrine 1mg every 3-5 min", "Consider reversible causes (H's and T's)"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "1mg IV/IO every 3-5 min"}, {"name": "Amiodarone", "dose": "300mg IV/IO bolus"}],
+          "medical_direction": ["Contact Medical Director for termination of resuscitation"],
+          "notes": ["Minimize interruptions in chest compressions", "Rotate compressor every 2 minutes"]
         },
-        { "id": "cardiac-arrest-pediatric", "title_en": "Cardiac Arrest (Pediatric)", "title_ar": "السكتة القلبية (أطفال)", "source_page": 123, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "bradycardia-adult", "title_en": "Bradycardia (Adult)", "title_ar": "بطء القلب (بالغين)", "source_page": 127, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "bradycardia-pediatric", "title_en": "Bradycardia (Pediatric)", "title_ar": "بطء القلب (أطفال)", "source_page": 129, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tachycardia-adult", "title_en": "Tachycardia (Adult)", "title_ar": "تسارع القلب (بالغين)", "source_page": 131, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tachycardia-pediatric", "title_en": "Tachycardia (Pediatric)", "title_ar": "تسارع القلب (أطفال)", "source_page": 134, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "post-resus-adult", "title_en": "Post Resuscitative Care (Adult)", "title_ar": "الرعاية بعد الإنعاش (بالغين)", "source_page": 136, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "post-resus-pediatric", "title_en": "Post Resuscitative Care (Pediatric)", "title_ar": "الرعاية بعد الإنعاش (أطفال)", "source_page": 138, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "chf", "title_en": "Congestive Heart Failure/ Acute Pulmonary Edema", "title_ar": "قصور القلب الاحتقاني", "source_page": 140, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "nontraumatic-hypotension-adult", "title_en": "Non Traumatic Hypotension (Shock) Adult", "title_ar": "انخفاض ضغط الدم غير الرضي (بالغين)", "source_page": 141, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "nontraumatic-hypotension-pediatric", "title_en": "Non Traumatic Hypotension (Shock) (Pediatric)", "title_ar": "انخفاض ضغط الدم غير الرضي (أطفال)", "source_page": 142, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "acs", "title_en": "Acute Coronary Syndrome (Chest Pain/MI)", "title_ar": "متلازمة الشريان التاجي الحادة", "source_page": 143, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "hypertensive-crisis", "title_en": "Hypertensive Crisis", "title_ar": "أزمة ارتفاع ضغط الدم", "source_page": 145, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "resuscitation-initiation", "title_en": "Resuscitation Initiation & Termination", "title_ar": "بدء وإنهاء الإنعاش", "source_page": 146, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "cardiac-arrest-pediatric",
+          "title_en": "Cardiac Arrest (Pediatric)",
+          "title_ar": "السكتة القلبية (أطفال)",
+          "source_page": 119,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "algorithm_id": "algo-cardiac-arrest-ped",
+          "indications": ["Unresponsive", "No normal breathing", "No palpable pulse"],
+          "assessment": ["Check responsiveness and breathing (max 10 seconds)", "Check pulse (max 10 seconds)", "Apply cardiac monitor/defibrillator"],
+          "interventions": {
+            "EMT": ["Start CPR immediately (100-120 compressions/min, depth 5-6 cm)", "Attach AED and follow voice prompts", "Provide BVM ventilation with 100% O2 (30:2 ratio, 15:2 for 2 rescuers)", "Perform 2-minute cycles of CPR"],
+            "AEMT": ["Establish IV/IO access", "Administer Epinephrine 0.01 mg/kg IV/IO every 3-5 minutes (max 1mg)", "Consider advanced airway"],
+            "Paramedic": ["Interpret ECG rhythm", "For VF/pVT: Defibrillate (2 J/kg, 4 J/kg)", "Administer Amiodarone 5 mg/kg IV/IO", "Consider reversible causes"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "0.01 mg/kg IV/IO"}, {"name": "Amiodarone", "dose": "5 mg/kg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for termination of resuscitation"],
+          "notes": ["Push hard and fast"]
+        },
+        {
+          "id": "bradycardia-adult",
+          "title_en": "Bradycardia (Adult)",
+          "title_ar": "بطء القلب (بالغين)",
+          "source_page": 123,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["HR < 50 bpm with symptoms"],
+          "assessment": ["Assess for signs of poor perfusion", "Obtain 3-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Consider and treat underlying causes", "If serious signs/symptoms, call for Paramedic", "Establish IV access KVO"],
+            "AEMT": ["If hemodynamically unstable: consider TCP", "Consider sedation before pacing: Midazolam 2-5 mg IV or Diazepam 5 mg IV", "Atropine 1 mg IV every 3-5 minutes (max 3 mg)"],
+            "Paramedic": ["If TCP ineffective/not available: Epinephrine infusion 2-10 mcg/min OR Dopamine 5-20 mcg/kg/min", "Acquire 12-lead ECG"]
+          },
+          "medications": [{"name": "Atropine", "dose": "1 mg IV"}, {"name": "Epinephrine", "dose": "2-10 mcg/min infusion"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Never delay TCP in symptomatic patient"]
+        },
+        {
+          "id": "bradycardia-pediatric",
+          "title_en": "Bradycardia (Pediatric)",
+          "title_ar": "بطء القلب (أطفال)",
+          "source_page": 125,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["HR < 60 bpm with signs of poor perfusion"],
+          "assessment": ["Assess for signs of poor perfusion", "Obtain 3-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Begin/continue CPR if HR < 60 with poor perfusion", "Call for Paramedic intercept"],
+            "AEMT": ["Epinephrine 0.01 mg/kg IV/IO every 3-5 minutes", "Consider Atropine 0.02 mg/kg IV/IO (max 0.5 mg)"],
+            "Paramedic": ["Consider transcutaneous pacing", "Identify and treat underlying causes"]
+          },
+          "medications": [{"name": "Epinephrine", "dose": "0.01 mg/kg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Follow PALS guidelines"]
+        },
+        {
+          "id": "tachycardia-adult",
+          "title_en": "Tachycardia (Adult)",
+          "title_ar": "تسارع القلب (بالغين)",
+          "source_page": 127,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["HR > 150 bpm with symptoms"],
+          "assessment": ["Assess for signs of poor perfusion", "Obtain 12-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assess for signs of poor perfusion", "Call for Paramedic intercept"],
+            "AEMT": ["Establish IV access", "If unstable: consider synchronized cardioversion"],
+            "Paramedic": ["For stable SVT: Adenosine 6 mg IV rapid push, may repeat 12 mg", "For unstable: Synchronized cardioversion", "For stable VT: Amiodarone 150 mg IV over 10 minutes"]
+          },
+          "medications": [{"name": "Adenosine", "dose": "6 mg IV rapid push"}, {"name": "Amiodarone", "dose": "150 mg IV over 10 min"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Differentiate between narrow and wide complex tachycardia"]
+        },
+        {
+          "id": "tachycardia-pediatric",
+          "title_en": "Tachycardia (Pediatric)",
+          "title_ar": "تسارع القلب (أطفال)",
+          "source_page": 130,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["HR > 180 bpm with symptoms"],
+          "assessment": ["Assess for signs of poor perfusion", "Obtain 12-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assess for signs of poor perfusion", "Call for Paramedic intercept"],
+            "AEMT": ["Establish IV access", "If unstable: consider synchronized cardioversion"],
+            "Paramedic": ["For SVT: Adenosine 0.1 mg/kg IV rapid push (max 6 mg)", "For unstable: Synchronized cardioversion", "Consider Amiodarone 5 mg/kg IV"]
+          },
+          "medications": [{"name": "Adenosine", "dose": "0.1 mg/kg IV"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Follow PALS guidelines"]
+        },
+        {
+          "id": "post-resus-adult",
+          "title_en": "Post Resuscitative Care (Adult)",
+          "title_ar": "الرعاية بعد الإنعاش (بالغين)",
+          "source_page": 132,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["ROSC after cardiac arrest"],
+          "assessment": ["Assess vital signs", "Obtain 12-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Maintain airway and ventilation", "Administer oxygen to maintain 94-98%", "Monitor cardiac rhythm", "Transport to hospital"],
+            "AEMT": ["Establish IV access", "Treat hypotension with fluids", "Consider vasopressors if needed"],
+            "Paramedic": ["Consider advanced airway", "Target normocapnia (ETCO2 35-45 mmHg)", "Treat arrhythmias"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Avoid hyperoxia and hypocapnia"]
+        },
+        {
+          "id": "post-resus-pediatric",
+          "title_en": "Post Resuscitative Care (Pediatric)",
+          "title_ar": "الرعاية بعد الإنعاش (أطفال)",
+          "source_page": 133,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["ROSC after cardiac arrest"],
+          "assessment": ["Assess vital signs", "Obtain 12-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Maintain airway and ventilation", "Administer oxygen to maintain 94-98%", "Monitor cardiac rhythm", "Transport to hospital"],
+            "AEMT": ["Establish IV access", "Treat hypotension with fluids"],
+            "Paramedic": ["Consider advanced airway", "Target normocapnia"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Follow PALS guidelines"]
+        },
+        {
+          "id": "chf",
+          "title_en": "Congestive Heart Failure/ Acute Pulmonary Edema",
+          "title_ar": "قصور القلب الاحتقاني",
+          "source_page": 136,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Dyspnea", "Crackles", "JVD", "Edema"],
+          "assessment": ["Assess respiratory status", "Auscultate lungs"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient in semi-sitting or full sitting position", "Obtain 3-lead ECG", "Establish IV access KVO", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Acquire and transmit 12-lead ECG", "Nitroglycerin 0.4 mg SL every 3-5 minutes (max 1.2 mg)", "If wheezing, Albuterol 2.5 mg nebulized"],
+            "Paramedic": ["Furosemide 40-80 mg IV/IO", "For cardiogenic shock: Dopamine 5-20 mcg/kg/min", "Consider CPAP"]
+          },
+          "medications": [{"name": "Nitroglycerin", "dose": "0.4 mg SL"}, {"name": "Furosemide", "dose": "40-80 mg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Do not give Nitroglycerin if patient has used Viagra in past 24 hours"]
+        },
+        {
+          "id": "nontraumatic-hypotension-adult",
+          "title_en": "Non Traumatic Hypotension (Shock) Adult",
+          "title_ar": "انخفاض ضغط الدم غير الرضي (بالغين)",
+          "source_page": 137,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["SBP < 90 mmHg"],
+          "assessment": ["Assess for cause of shock", "Check blood glucose"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Keep patient in Trendelenburg's position", "Prevent heat loss", "Check blood glucose", "Establish IV access KVO", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["If hypovolemic: 500 mL bolus 0.9% NaCl, repeat if SBP < 90-100 (max 2 liters)", "If cardiogenic: 250 mL bolus followed by Dopamine 5-20 mcg/kg/min"],
+            "Paramedic": ["If septic: 500 mL bolus, repeat as needed (max 2 liters), consider Dopamine", "If neurogenic: 500 mL bolus, repeat as needed, consider Dopamine"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "500 mL bolus"}, {"name": "Dopamine", "dose": "5-20 mcg/kg/min"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Monitor lung sounds before all fluid boluses"]
+        },
+        {
+          "id": "nontraumatic-hypotension-pediatric",
+          "title_en": "Non Traumatic Hypotension (Shock) (Pediatric)",
+          "title_ar": "انخفاض ضغط الدم غير الرضي (أطفال)",
+          "source_page": 138,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Signs of shock"],
+          "assessment": ["Assess for cause of shock", "Check blood glucose"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Keep patient in Trendelenburg's position", "Prevent heat loss", "Check blood glucose", "Establish IV access KVO", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["20 mL/kg bolus 0.9% NaCl, may repeat", "Consider smaller boluses (10 mL/kg) if poor cardiac function"],
+            "Paramedic": ["For fluid-refractory shock: Epinephrine 0.03-0.2 mcg/kg/min OR Dopamine 5-20 mcg/kg/min OR Norepinephrine 0.03-0.5 mcg/kg/min"]
+          },
+          "medications": [{"name": "Normal Saline", "dose": "20 mL/kg bolus"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Monitor for fluid overload"]
+        },
+        {
+          "id": "acs",
+          "title_en": "Acute Coronary Syndrome (Chest Pain/MI)",
+          "title_ar": "متلازمة الشريان التاجي الحادة",
+          "source_page": 139,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Chest pain", "Jaw/arm discomfort", "Shortness of breath"],
+          "assessment": ["Assess for ACS", "Obtain 12-lead ECG"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient in position of comfort", "Administer oxygen to maintain 94-98%", "Administer Aspirin 324 mg PO (chewable)", "Facilitate Nitroglycerin (patient's own) every 3-5 minutes (max 3 doses)", "Obtain 3-lead ECG", "Establish IV access KVO", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Acquire and transmit 12-lead ECG", "Administer Nitroglycerin 0.4 mg SL every 5 minutes (max 1.2 mg)", "Consider Morphine 2-4 mg IV/IO every 5 minutes (max 10 mg) OR Fentanyl 25-50 mcg IV"],
+            "Paramedic": ["Same as AEMT", "Notify receiving facility of 'STEMI ALERT'", "Treat dysrhythmias"]
+          },
+          "medications": [{"name": "Aspirin", "dose": "324 mg PO"}, {"name": "Nitroglycerin", "dose": "0.4 mg SL"}, {"name": "Morphine", "dose": "2-4 mg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Avoid Nitroglycerin in patients who have used Viagra within 24 hours"]
+        },
+        {
+          "id": "hypertensive-crisis",
+          "title_en": "Hypertensive Crisis",
+          "title_ar": "أزمة ارتفاع ضغط الدم",
+          "source_page": 141,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["SBP > 180 mmHg with symptoms"],
+          "assessment": ["Assess for signs of end-organ damage"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place patient in comfortable position", "Connect to cardiac monitor", "Obtain 3-lead ECG", "Establish IV access KVO", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Acquire and transmit 12-lead ECG", "Elevate head 30 degrees", "Nitroglycerin 0.4 mg SL every 5 minutes (SBP should not drop below 100)", "Consider Furosemide 40-80 mg IV/IO"],
+            "Paramedic": ["Same as AEMT", "If chest pain, follow ACS protocol"]
+          },
+          "medications": [{"name": "Nitroglycerin", "dose": "0.4 mg SL"}, {"name": "Furosemide", "dose": "40-80 mg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Direct treatment at primary problem"]
+        },
+        {
+          "id": "resuscitation-initiation",
+          "title_en": "Resuscitation Initiation & Termination",
+          "title_ar": "بدء وإنهاء الإنعاش",
+          "source_page": 142,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Cardiac arrest"],
+          "assessment": ["Assess for signs of life", "Consider reversible causes"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Initiate CPR immediately", "Apply AED"],
+            "AEMT": ["Establish IV/IO access", "Administer medications per protocol"],
+            "Paramedic": ["Consider termination of resuscitation after 20 minutes of ACLS without ROSC", "Contact Medical Director for guidance"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for termination of resuscitation"],
+          "notes": ["Consider reversible causes (H's and T's)"]
+        }
       ]
     },
     {
@@ -127,18 +942,222 @@
       "title_ar": "قسم الإصابات",
       "icon": "🩹",
       "protocols": [
-        { "id": "burns", "title_en": "Burns/Electrocution/Lightning (Adult & Pediatric)", "title_ar": "الحروق والصعق الكهربائي", "source_page": 155, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "crush", "title_en": "Crush/Suspension Injury (Adult & Pediatric)", "title_ar": "إصابات السحق", "source_page": 159, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "drowning", "title_en": "Drowning/Submersion Injury (Adult & Pediatric)", "title_ar": "الغرق", "source_page": 162, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "eye-injuries", "title_en": "Eye Injuries (Adult & Pediatric)", "title_ar": "إصابات العين", "source_page": 164, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "dental-injuries", "title_en": "Dental Injuries (Adult & Pediatric)", "title_ar": "إصابات الأسنان", "source_page": 165, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "musculoskeletal", "title_en": "Musculoskeletal Injuries (Adult & Pediatric)", "title_ar": "إصابات الجهاز العضلي الهيكلي", "source_page": 166, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "spinal-motion", "title_en": "Spinal Motion Restriction", "title_ar": "تقييد حركة العمود الفقري", "source_page": 168, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "thoracic-abdominal", "title_en": "Thoracic & Abdominal Injuries (Adult & Pediatric)", "title_ar": "إصابات الصدر والبطن", "source_page": 170, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "txa", "title_en": "Tranexamic Acid (TXA) (Adult)", "title_ar": "حمض الترانيكساميك (بالغين)", "source_page": 172, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tbi", "title_en": "Traumatic Brain Injury (Adult & Pediatric)", "title_ar": "إصابة الدماغ الرضحية", "source_page": 174, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tca", "title_en": "Traumatic Cardiac Arrest (TCA) (Adult & Pediatric)", "title_ar": "السكتة القلبية الرضحية", "source_page": 178, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "general-trauma", "title_en": "Traumatic Emergencies Multi-System & General Trauma Guidelines", "title_ar": "إرشادات الصدمات العامة", "source_page": 181, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "burns",
+          "title_en": "Burns/Electrocution/Lightning (Adult & Pediatric)",
+          "title_ar": "الحروق والصعق الكهربائي",
+          "source_page": 148,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Thermal, chemical, electrical burns"],
+          "assessment": ["Determine extent of burn using Rule of Nines", "Assess depth"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Remove patient from hazard", "Stop burning process with water", "Cover burns with sterile dressing", "Keep patient warm", "For chemical burns, flush with water for 10-15 minutes", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "Transport time < 1 hour: 500 mL/hr 0.9% NaCl (adult), 250 mL/hr (pediatric 5-15 years), 125 mL/hr (pediatric 2-5 years), 100 mL/hr (<2 years)", "Transport time > 1 hour: Parkland formula (Burn Area x Weight / 4)"],
+            "Paramedic": ["Refer to Airway Management Protocol", "Refer to Pain Management Protocol"]
+          },
+          "medications": [{"name": "Morphine", "dose": "2-5 mg IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Never administer IM pain injections to a burn patient"]
+        },
+        {
+          "id": "crush",
+          "title_en": "Crush/Suspension Injury (Adult & Pediatric)",
+          "title_ar": "إصابات السحق",
+          "source_page": 152,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Crush injury", "Prolonged entrapment"],
+          "assessment": ["Assess for signs of crush syndrome", "Monitor ECG for hyperkalemia"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Initiate spinal motion restriction if indicated", "Acquire 12-lead ECG", "Rapidly extricate to supine position", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "If entrapped: administer 1,000-2,000 mL 0.9% NaCl prior to extrication", "Assess pain level"],
+            "Paramedic": ["Sodium bicarbonate 1 mEq/kg IV/IO bolus over 5 minutes", "If ECG shows hyperkalemia: Calcium chloride 1g IV/IO over 5 minutes OR Albuterol 10-20 mg nebulized", "Consider sodium bicarbonate infusion"]
+          },
+          "medications": [{"name": "Sodium Bicarbonate", "dose": "1 mEq/kg IV/IO"}, {"name": "Calcium Chloride", "dose": "1g IV/IO"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Maintain high index of suspicion for crush syndrome"]
+        },
+        {
+          "id": "drowning",
+          "title_en": "Drowning/Submersion Injury (Adult & Pediatric)",
+          "title_ar": "الغرق",
+          "source_page": 155,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Submersion injury"],
+          "assessment": ["Assess for hypothermia", "Assess for spinal injury"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Give a few breaths and check for pulse", "Anticipate vomiting", "For cardiac arrest, provide immediate CPR (ABC sequence)", "Begin resuscitation while removing from water", "Remove wet clothes and warm patient", "Call for Paramedic intercept"],
+            "AEMT": ["Consider CPAP", "Establish IV/IO access"],
+            "Paramedic": ["Same as AEMT", "Consider advanced airway"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance on termination of resuscitation"],
+          "notes": ["Do not attempt water rescues unless trained"]
+        },
+        {
+          "id": "eye-injuries",
+          "title_en": "Eye Injuries (Adult & Pediatric)",
+          "title_ar": "إصابات العين",
+          "source_page": 157,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Chemical, thermal, or traumatic eye injury"],
+          "assessment": ["Assess visual acuity", "Assess for foreign body"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Obtain visual history", "For chemical irritants: flush with water or 0.9% NaCl for at least 20 minutes", "For impaled object: immobilize object, patch both eyes, do not apply pressure", "For puncture wound: place rigid protective device over both eyes", "For foreign body: flush with water or 0.9% NaCl, patch both eyes"],
+            "AEMT": ["Same as EMT", "Consider normal saline for irrigation"],
+            "Paramedic": ["Refer to Pain Management Protocol", "Refer to Nausea/Vomiting Protocol"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Position patient with affected eye downward to prevent irrigation into unaffected eye"]
+        },
+        {
+          "id": "dental-injuries",
+          "title_en": "Dental Injuries (Adult & Pediatric)",
+          "title_ar": "إصابات الأسنان",
+          "source_page": 158,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Dental avulsion", "Tooth fracture"],
+          "assessment": ["Assess for avulsed tooth"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Place avulsed tooth in saline-soaked dressing, milk, or cell-culture medium", "Do not place in tap water"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Handle tooth carefully, avoid touching root"]
+        },
+        {
+          "id": "musculoskeletal",
+          "title_en": "Musculoskeletal Injuries (Adult & Pediatric)",
+          "title_ar": "إصابات الجهاز العضلي الهيكلي",
+          "source_page": 159,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Fractures", "Dislocations", "Sprains"],
+          "assessment": ["Assess PMS distal to injury", "Assess for open fracture"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Manually stabilize injury", "For open fractures: control bleeding, irrigate, cover with moist sterile dressing", "For angulated fractures: attempt to reposition to anatomical position (if not near joint)", "Splint extremity", "Traction splinting for femur fractures", "Stabilize suspected pelvic fractures", "Amputations: dress with bulky dressing, place amputated part in plastic bag on ice", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "For significant injury: 500 mL bolus 0.9% NaCl (adult), 20 mL/kg (pediatric)", "Consider pain control"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Do not manipulate pelvis once fracture is suspected"]
+        },
+        {
+          "id": "spinal-motion",
+          "title_en": "Spinal Motion Restriction",
+          "title_ar": "تقييد حركة العمود الفقري",
+          "source_page": 161,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Suspected spinal injury"],
+          "assessment": ["Perform advanced spinal assessment"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Perform advanced spinal assessment", "Maintain manual in-line stabilization", "Apply rigid cervical collar", "Self-extrication by patient is allowable if capable", "Position backboarded patient on stretcher then remove backboard", "Secure patient firmly with all stretcher straps"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Long backboards do not have a role for patients being transported between facilities"]
+        },
+        {
+          "id": "thoracic-abdominal",
+          "title_en": "Thoracic & Abdominal Injuries (Adult & Pediatric)",
+          "title_ar": "إصابات الصدر والبطن",
+          "source_page": 163,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Blunt or penetrating chest/abdominal trauma"],
+          "assessment": ["Assess for signs of tension pneumothorax", "Assess for impaled objects"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "If shock, see Shock Protocol", "For impaled objects: do not remove, stabilize with bulky dressing", "For open chest wound: cover with occlusive dressing", "For flail segment: consider positive-pressure ventilation", "For abdominal penetrating injuries: apply occlusive dressing", "For evisceration: cover organs with saline-soaked sterile dressing, then occlusive dressing", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer fluid bolus 500 mL (20 mL/kg pediatric) 0.9% NaCl", "Consider pain management", "For tension pneumothorax: perform needle decompression", "For massive flail chest: consider endotracheal intubation"],
+            "Paramedic": ["Same as AEMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Signs of tension pneumothorax: increasing respiratory distress, hypotension, absent breath sounds, JVD"]
+        },
+        {
+          "id": "txa",
+          "title_en": "Tranexamic Acid (TXA) (Adult)",
+          "title_ar": "حمض الترانيكساميك (بالغين)",
+          "source_page": 165,
+          "provider_level": ["Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Significant blunt or penetrating trauma", "Evidence of severe hemorrhage", "SBP < 90", "HR > 110", "Injury within past 3 hours"],
+          "assessment": ["Assess for signs of shock"],
+          "interventions": {
+            "EMT": ["Call for Paramedic intercept"],
+            "AEMT": ["Assist Paramedic"],
+            "Paramedic": ["Mix 1g TXA in 100 mL 0.9% NaCl or LR", "Infuse via wide-open IV/IO bolus over approximately 10 minutes", "Notify receiving facility"]
+          },
+          "medications": [{"name": "TXA", "dose": "1g in 100mL NS over 10 min"}],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Greatest benefit when administered within 1 hour of injury"]
+        },
+        {
+          "id": "tbi",
+          "title_en": "Traumatic Brain Injury (Adult & Pediatric)",
+          "title_ar": "إصابة الدماغ الرضحية",
+          "source_page": 167,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Head trauma with altered mental status"],
+          "assessment": ["Assess GCS", "Assess pupils"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Administer oxygen to maintain 94-98%", "Elevate head of stretcher 30 degrees", "Maintain spinal motion restriction", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV access", "Maintain SBP > 90 (adult) or > 70 + 2x age (pediatric)", "Avoid hypotension and hypoxia"],
+            "Paramedic": ["Consider advanced airway", "Target normocapnia (ETCO2 35-45 mmHg)", "Consider hypertonic saline or mannitol if signs of herniation"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Avoid hypoxia and hypotension"]
+        },
+        {
+          "id": "tca",
+          "title_en": "Traumatic Cardiac Arrest (TCA) (Adult & Pediatric)",
+          "title_ar": "السكتة القلبية الرضحية",
+          "source_page": 171,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Cardiac arrest due to trauma"],
+          "assessment": ["Assess for signs of life", "Consider reversible causes (tension pneumothorax, hypovolemia)"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Initiate CPR immediately", "Apply AED", "Control major hemorrhage", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer medications per protocol", "Consider bilateral needle decompression for suspected tension pneumothorax"],
+            "Paramedic": ["Consider termination of resuscitation after 20 minutes of ACLS without ROSC", "Treat reversible causes"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["TCA has low survival rate"]
+        },
+        {
+          "id": "general-trauma",
+          "title_en": "Traumatic Emergencies Multi-System & General Trauma Guidelines",
+          "title_ar": "إرشادات الصدمات العامة",
+          "source_page": 174,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Multi-system trauma"],
+          "assessment": ["Perform primary survey (ABC)", "Perform secondary survey"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Control major hemorrhage", "Maintain airway", "Administer oxygen", "Treat for shock", "Call for AEMT/Paramedic intercept"],
+            "AEMT": ["Establish IV/IO access", "Administer fluids as needed", "Consider pain management"],
+            "Paramedic": ["Consider advanced airway", "Consider TXA for hemorrhage"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Follow trauma triage guidelines"]
+        }
       ]
     },
     {
@@ -147,9 +1166,60 @@
       "title_ar": "قسم المجرى الهوائي",
       "icon": "🫁",
       "protocols": [
-        { "id": "airway-management", "title_en": "Airway Management Protocol", "title_ar": "بروتوكول إدارة المجرى الهوائي", "source_page": 191, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "airway-adult", "title_en": "Airway Management (Adult)", "title_ar": "إدارة المجرى الهوائي (بالغين)", "source_page": 195, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "airway-pediatric", "title_en": "Airway Management (Pediatric)", "title_ar": "إدارة المجرى الهوائي (أطفال)", "source_page": 197, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "airway-management",
+          "title_en": "Airway Management Protocol",
+          "title_ar": "بروتوكول إدارة المجرى الهوائي",
+          "source_page": 181,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Airway compromise", "Respiratory distress"],
+          "assessment": ["Assess airway patency", "Assess ventilatory status", "Assess oxygenation"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Open and maintain airway (chin-lift/jaw-thrust)", "Suction as needed", "Insert OPA/NPA", "Administer oxygen to maintain 94-98%", "Assist ventilations with BVM"],
+            "AEMT": ["Same as EMT", "Consider supraglottic airway in cardiac arrest", "Consider CPAP for severe respiratory distress"],
+            "Paramedic": ["Consider high-flow nasal cannula", "Consider nasotracheal intubation for impending respiratory failure with intact gag reflex", "Consider orotracheal intubation for apnea/respiratory failure", "Consider RSI for severe airway compromise"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Choose the least invasive method that achieves adequate ventilation"]
+        },
+        {
+          "id": "airway-adult",
+          "title_en": "Airway Management (Adult)",
+          "title_ar": "إدارة المجرى الهوائي (بالغين)",
+          "source_page": 185,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Airway compromise", "Respiratory distress"],
+          "assessment": ["Assess airway patency", "Assess ventilatory status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Establish airway patency", "Administer oxygen to maintain 94-98%", "Assist ventilations with BVM"],
+            "AEMT": ["Same as EMT", "Consider supraglottic airway in cardiac arrest"],
+            "Paramedic": ["Consider high-flow nasal cannula", "Consider nasotracheal intubation", "Consider orotracheal intubation", "Consider RSI"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["RSI only by trained and credentialed paramedics"]
+        },
+        {
+          "id": "airway-pediatric",
+          "title_en": "Airway Management (Pediatric)",
+          "title_ar": "إدارة المجرى الهوائي (أطفال)",
+          "source_page": 187,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Pediatric",
+          "indications": ["Airway compromise", "Respiratory distress"],
+          "assessment": ["Assess airway patency", "Assess ventilatory status"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Establish airway patency", "Suction as needed", "Insert OPA/NPA", "Administer oxygen to maintain 94-98%", "Assist ventilations with BVM"],
+            "AEMT": ["Same as EMT", "Consider CPAP", "Consider supraglottic airway in cardiac arrest"],
+            "Paramedic": ["Consider high-flow nasal cannula", "Consider orotracheal intubation", "Place orogastric tube to decompress stomach"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["BVM ventilation is preferred for pediatric population"]
+        }
       ]
     },
     {
@@ -158,10 +1228,78 @@
       "title_ar": "قسم الفرز",
       "icon": "🚑",
       "protocols": [
-        { "id": "bariatric-triage", "title_en": "Bariatric triage, care & Transport", "title_ar": "فرز ورعاية ونقل المرضى البدناء", "source_page": 203, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "field-triage", "title_en": "National Guideline for the Field Triage of Injured Patients", "title_ar": "الدليل الوطني لفرز المصابين ميدانياً", "source_page": 206, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "trauma-triage", "title_en": "Trauma Triage & Transport Decision", "title_ar": "فرز الإصابات وقرار النقل", "source_page": 207, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "mass-casualty", "title_en": "Mass/Multiple casualty Triage", "title_ar": "فرز الإصابات الجماعية", "source_page": 208, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "bariatric-triage",
+          "title_en": "Bariatric triage, care & Transport",
+          "title_ar": "فرز ورعاية ونقل المرضى البدناء",
+          "source_page": 190,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Patient weight > 400 lbs (181 kg)", "Body habitus challenges two-person crew"],
+          "assessment": ["Assess for specialized equipment needs"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Request bariatric ambulance if available", "Request additional personnel", "Use appropriately sized equipment"],
+            "AEMT": ["Same as EMT", "Consider AEMT/Paramedic intercept"],
+            "Paramedic": ["Same as EMT", "Consider extended care protocols"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Pre-notify hospital of bariatric patient"]
+        },
+        {
+          "id": "field-triage",
+          "title_en": "National Guideline for the Field Triage of Injured Patients",
+          "title_ar": "الدليل الوطني لفرز المصابين ميدانياً",
+          "source_page": 193,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Trauma patient"],
+          "assessment": ["Assess RED criteria", "Assess YELLOW criteria"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Assess RED criteria (high risk for serious injury)", "Assess YELLOW criteria (moderate risk)"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Patients meeting RED criteria should be transported to highest-level trauma center"]
+        },
+        {
+          "id": "trauma-triage",
+          "title_en": "Trauma Triage & Transport Decision",
+          "title_ar": "فرز الإصابات وقرار النقل",
+          "source_page": 194,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Trauma patient"],
+          "assessment": ["Measure vital signs and GCS", "Assess anatomy of injury", "Assess mechanism of injury", "Assess special considerations"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Measure vital signs and GCS", "Assess anatomy", "Assess mechanism", "Transport to closest appropriate facility"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for destination determination"],
+          "notes": ["Provide early notification"]
+        },
+        {
+          "id": "mass-casualty",
+          "title_en": "Mass/Multiple casualty Triage",
+          "title_ar": "فرز الإصابات الجماعية",
+          "source_page": 195,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Mass casualty incident"],
+          "assessment": ["Use START triage system"],
+          "interventions": {
+            "EMT": ["Utilize START triage system", "Assign patients to categories (Red, Yellow, Green, Black)", "Tag patients with water-repellent triage tags"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Triage is not treatment"]
+        }
       ]
     },
     {
@@ -170,7 +1308,24 @@
       "title_ar": "المواد الخطرة",
       "icon": "☣️",
       "protocols": [
-        { "id": "hazmat-exposure", "title_en": "Hazardous Materials Exposure", "title_ar": "التعرض للمواد الخطرة", "source_page": 217, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "hazmat-exposure",
+          "title_en": "Hazardous Materials Exposure",
+          "title_ar": "التعرض للمواد الخطرة",
+          "source_page": 202,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Hazardous material exposure"],
+          "assessment": ["Identify material", "Assess for contamination"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Do not enter hot zone", "Maintain safe location upwind and uphill (300 ft)", "Activate CDAA HazMat team (9999)", "For mass decontamination, use large quantities of water", "For technical decontamination, follow HazMat team instructions", "Keep patients warm", "For treatment during decontamination, limit to IM or medi-inhaler", "Delay IV and advanced airway until after gross decontamination"],
+            "AEMT": ["Same as EMT", "Assist with decontamination"],
+            "Paramedic": ["Same as EMT", "Assist with decontamination"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Personal protection is the highest priority"]
+        }
       ]
     },
     {
@@ -179,79 +1334,96 @@
       "title_ar": "ذوو الاحتياجات الخاصة",
       "icon": "♿",
       "protocols": [
-        { "id": "general-special", "title_en": "GENERAL CONSIDERATIONS", "title_ar": "اعتبارات عامة", "source_page": 225, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "tracheostomy", "title_en": "Patient with tracheostomies & ventilators", "title_ar": "مرضى فغر الرغامى والمنفسات", "source_page": 226, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "central-line", "title_en": "Patients with indwelling catheters (Central Line)", "title_ar": "مرضى القساطر الوريدية المركزية", "source_page": 228, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "gastrostomy", "title_en": "Patients with gastrostomy tubes", "title_ar": "مرضى أنابيب المعدة", "source_page": 230, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "bariatric-patients", "title_en": "Bariatric patients", "title_ar": "المرضى البدناء", "source_page": 232, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
-      ]
-    },
-    {
-      "id": "pharmacology",
-      "title_en": "Pharmacology Section",
-      "title_ar": "قسم الأدوية",
-      "icon": "💊",
-      "protocols": [
-        { "id": "adenosine", "title_en": "Adenosine", "title_ar": "أدينوزين", "source_page": 237, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "amiodarone", "title_en": "Amiodarone", "title_ar": "أميودارون", "source_page": 238, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "aspirin", "title_en": "Aspirin", "title_ar": "أسبرين", "source_page": 239, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "atropine", "title_en": "Atropine Sulphate", "title_ar": "كبريتات الأتروبين", "source_page": 240, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "calcium-chloride", "title_en": "Calcium Chloride 10%", "title_ar": "كلوريد الكالسيوم", "source_page": 241, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "dextrose", "title_en": "Dextrose 50%", "title_ar": "دكستروز", "source_page": 242, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "diazepam", "title_en": "Diazepam (Valium)", "title_ar": "ديازيبام", "source_page": 243, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "diphenhydramine", "title_en": "Diphenhydramine (HCL)", "title_ar": "ديفينهيدرامين", "source_page": 244, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "dopamine", "title_en": "Dopamine Hydrochloride", "title_ar": "هيدروكلوريد الدوبامين", "source_page": 245, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "epinephrine", "title_en": "Epinephrin (1:10,000 & 1:1000) (Adrenaline)", "title_ar": "إبينفرين (أدرينالين)", "source_page": 247, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "fentanyl", "title_en": "Fentanyl (Sublimaze)", "title_ar": "فنتانيل", "source_page": 249, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "flumazenil", "title_en": "Flumazenil", "title_ar": "فلومازينيل", "source_page": 251, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "furosemide", "title_en": "Furosemide (Lasix)", "title_ar": "فوروسيميد", "source_page": 252, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "glucagon", "title_en": "Glucagon", "title_ar": "جلوكاجون", "source_page": 253, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "glucose-gel", "title_en": "Glucose Gel", "title_ar": "جل الجلوكوز", "source_page": 254, "provider_level": ["EMT"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "magnesium", "title_en": "Magnesium Sulfate", "title_ar": "كبريتات المغنيسيوم", "source_page": 255, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "haloperidol", "title_en": "Haloperidol", "title_ar": "هالوبيريدول", "source_page": 256, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "methylprednisolone", "title_en": "Methylprednisolone (Solu-Medrol)", "title_ar": "ميثيل بريدنيزولون", "source_page": 257, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "midazolam", "title_en": "Medazolam", "title_ar": "ميدازولام", "source_page": 258, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "morphine", "title_en": "Morphine Sulphate", "title_ar": "كبريتات المورفين", "source_page": 259, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "naloxone", "title_en": "Naloxone", "title_ar": "نالوكسون", "source_page": 260, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "nitroglycerin", "title_en": "Nitroglycerin", "title_ar": "نيتروغليسرين", "source_page": 261, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "oxygen", "title_en": "Oxygen", "title_ar": "أكسجين", "source_page": 262, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "salbutamol", "title_en": "Salbutamol", "title_ar": "سالبوتامول", "source_page": 263, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "sodium-chloride", "title_en": "Sodium Chloride 0.9 (Normal Saline)", "title_ar": "كلوريد الصوديوم (محلول ملحي)", "source_page": 264, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "ondansetron", "title_en": "Ondanetron", "title_ar": "أوندانسيترون", "source_page": 266, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "paracetamol", "title_en": "Paracetamol", "title_ar": "باراسيتامول", "source_page": 267, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "sodium-bicarbonate", "title_en": "Sodium Bicarbonate 8.4%", "title_ar": "بيكربونات الصوديوم", "source_page": 268, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "lactated-ringer", "title_en": "Lactated Ringer's (Hartmann's Soluation)", "title_ar": "محلول رينجر اللاكتاتي", "source_page": 269, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "ipratropium", "title_en": "Ipratropin Bromide (Atrovent) 500mcg/2ml", "title_ar": "بروميد الإبراتروبيوم", "source_page": 271, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
-      ]
-    },
-    {
-      "id": "skills",
-      "title_en": "Skills Section",
-      "title_ar": "قسم المهارات",
-      "icon": "🩺",
-      "protocols": [
-        { "id": "SKILL-01", "title_en": "Oxygen Administration", "title_ar": "إعطاء الأكسجين", "source_page": 275, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Patient with mild, moderate or severe hypoxemia due to any disease process e.g. COPD, asthma, cardiopulmonary or respiratory arrest, angina, trauma…etc."], "assessment": ["Determine the clinical condition and the need for oxygen therapy.", "Maintain Patient Oxygen Saturation > 94%."], "interventions": {"EMT": ["1. Undertake universal precautions.", "2. Perform patient assessment, mechanism of injury.", "3. Place patient in position of comfort.", "4. Connect to cardiac monitor; attach pulse oximetry and BP cuff and analyze rhythm.", "5. Mild hypoxia SPO2 91-94% (mild respiratory discomfort with increased respiratory rate). Nasal cannula 4-6 L/min.", "6. Moderate hypoxia SPO2 87-90% (cyanotic, restless, tachypneac >20 BPM) Non-Rebreather Mask 10-15 L/min.", "7. Severe hypoxia SPO2 < 86% (cardiopulmonary or respiratory arrest, inadequate respiratory effort) Bag mask with oxygen reservoir and flow at 15 L/min with or without ETT / Combitube."], "AEMT": [], "Paramedic": []}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "SKILL-02", "title_en": "Bag Valve Mask (BVM) Ventilation", "title_ar": "التهوية بجهاز الكيس والصمام والقناع", "source_page": 276, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["A. Inadequate respiratory rate: Infant /toddler < 20. Child <16. Adolescent <12. Adult < 8.", "B. Inadequate respiratory effort: Absent or diminished breath sounds. Paradoxical breathing. Cyanosis on 100 % oxygen via NRB mask.", "C. Bradycardia: Infant HR < 80. Child HR < 60. Adult HR < 60.", "D. Cardiac arrest.", "E. Altered mental status, GCS <9."], "assessment": ["A. Identify patient who will benefit from BVM ventilation e.g. in respiratory failure and do not require ETT.", "B. Select the appropriate mask size.", "C. Identify the proper technique of applying BVM."], "interventions": {"EMT": ["1. Undertake universal precautions.", "2. Select the most appropriate mask and bag size for the patient age and size as per chart below.", "3. Have suction device available since vomiting may occur.", "4. Place patient in supine position (unless in severe dyspnea).", "5. For a single provider to achieve an adequate seal and avoid pressure on the soft tissues of the face or neck use the E- C clamp technique.", "6. If the patient does not have adequate chest rise and breath sounds with BVM, consider: Disable pressure pop-off valve. Use a larger bag. Evaluate and treat for gastric distension."], "AEMT": [], "Paramedic": []}, "medications": [], "medical_direction": [], "notes": ["MASK AND BAG SIZES: Premature Infant Neonatal (# 0 - # 00). Newborn to 1 Year Infant (# 1). 1 – 4 Years Toddler (# 2). 4 – 10 Years Pediatric (# 3). 10 – 14 Years Small adult (# 4). Adult Adult (# 5).", "Bag Size: Newborn to 3 Months Neonatal 450 – 500 Ml. Child less than 3kg weight Pediatric 750 Ml. Child over 30kg weight Adult 1000 – 1200 Ml. Adult Adult 1000 – 1200 Ml.", "Complications: Gastric distension. Vomiting. Increased intracranial pressure."] },
-        { "id": "SKILL-03", "title_en": "Foreign Body Obstruction", "title_ar": "انسداد الجسم الغريب", "source_page": 278, "provider_level": ["Paramedic"], "age_group": "Adult & Pediatric", "indications": ["If basic foreign body airway maneuvers fail, consider advanced interventions."], "assessment": [], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["If basic foreign body airway maneuvers fail, consider any of the following:", "- In unresponsive patients, visualize the posterior pharynx with a laryngoscope to potentially identify and remove the foreign-body using Magill forceps.", "- If obstruction is secondary to trauma or edema, or if uncontrollable bleeding into the airway causes life-threatening ventilation impairment, perform endotracheal intubation.", "- Consider forced right mainstem intubation (with pullback) to allow for ventilation of left lung in the extreme event of lower tracheal foreign body obstruction and inability to ventilate.", "- If unable to intubate and the patient cannot be adequately ventilated by other means, perform cricothyrotomy."]}, "medications": [], "medical_direction": [], "notes": ["PEARLS: If air exchange is adequate with a partial airway obstruction, do not interfere; instead, encourage the patient to cough up the obstruction."] },
-        { "id": "SKILL-04", "title_en": "Foreign Body Removal From Obstructed Airway (Direct Laryngoscopy)", "title_ar": "إزالة الجسم الغريب من المجرى الهوائي المسدود (تنظير الحنجرة المباشر)", "source_page": 279, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["A. Upper airway obstruction due to F.B that has not resolved with abdominal thrusts (pediatric chest blows).", "B. Patient must be unconscious.", "C. Patient must be placed supine."], "assessment": ["A. Identify patient with obstructed airway.", "B. Identify failure to remove F.B by standard method of abdominal thrust."], "interventions": {"EMT": [], "AEMT": ["1. Undertake universal precautions.", "2. Check responsiveness, if conscious.", "3. Try Heimlich maneuver (pediatric back blows), if unsuccessful and patient become unconscious.", "4. Place patient in supine position.", "5. Start CPR with C-A-B sequence, 30: 2 5 cycles 2 minutes ventilate with BVM.", "6. If Foreign Body Obstruction is not resolved: Open mouth and insert laryngoscope. Try to remove Foreign Body under direct vision with Magill forceps or suction devices."], "Paramedic": ["If not able to remove Foreign Body and not able to ventilate patient by bag-valve mask, then refer to needle or surgical cricothyroitomy protocols.", "MEDICAL DIRECTOR: Contact medical control as soon as possible."]}, "medications": [], "medical_direction": [], "notes": ["Complications: Trauma to the oral pharynx, vocal cords, esophagus or trachea.", "Precautions: It is important to distinguish between F.B and portions of patient anatomy."] },
-        { "id": "SKILL-05", "title_en": "Supraglottic Airway (LMA) Adult & Pediatric", "title_ar": "المجرى الهوائي فوق المزمار (LMA) للبالغين والأطفال", "source_page": 280, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Cardiac Arrest.", "Inability to adequately ventilate a patient with a bag-valve-mask or longer EMS transports requiring a more definitive airway.", "Back up device for failed endotracheal intubation attempt."], "assessment": [], "interventions": {"EMT": [], "AEMT": ["1. Insertion procedure should follow manufacturer guidelines as each device is unique.", "2. Confirm appropriate placement by symmetrical chest-wall rise, auscultation of equal breath sounds over the chest and a lack of epigastric sounds with bag valve mask ventilation, and waveform capnography, if available.", "3. Secure the device.", "4. Document the time, provider, provider level and success for the procedure.", "5. Reassess placement frequently, especially after patient movement."], "Paramedic": ["POST TUBE PLACEMENT CARE – ADULT AND PEDIATRIC", "Sedation: Fentanyl 50 – 100 mcg (pediatric dose 1 mcg/kg) slow IV/IO push. May repeat every 15 minutes as needed for anesthesia (maximum 300 mcg).", "Midazolam 2.5 – 5 mg IV/IO (pediatric dose 0.1 mg/kg IV/IO) every 5 – 10 minutes as needed for sedation (maximum 20 mg).", "Contact Medical Director for additional dosing.", "Lorazepam 1 – 2 mg IV/IO (pediatric dose 0.1 mg/kg IV/IO) every 15 minutes as needed (maximum 10 mg)."]}, "medications": [], "medical_direction": [], "notes": ["RELATIVE CONTRAINDICATIONS: Severe maxillofacial or oral trauma. For devices inserted into the esophagus: The patient has known esophageal disease. The patient has ingested a caustic substance. The patient has burns involving the airway.", "Note: Double Lumen Devices (e.g., Combitube) are no longer approved."] },
-        { "id": "SKILL-06", "title_en": "Orotracheal Intubation", "title_ar": "التنبيب الفموي الرغامي", "source_page": 282, "provider_level": ["Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Apnea/respiratory failure. Impending respiratory failure. Impaired or absent gag reflex.", "Only after basic procedures are deemed inappropriate or have proven to be inadequate should more advanced methods be used."], "assessment": [], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["1. Undertake universal precautions.", "2. Check responsiveness.", "3. Perform patient assessment, mechanism of injury.", "4. Maintain neutral alignment of head and neck with cervical stabilization when intubating trauma patient.", "5. Maximum 2 attempts should be undertaken.", "6. Limit each attempt to 30 sec.", "7. Prepare all equipment: Endotracheal tube, 10 ml syringe, laryngoscope, blade type and size, stylet, bag-valve mask, suction device, magill forceps, water soluble lubricant, tube holding device or tape and suction device. Have suction and Bougie ready.", "8. Pre-oxygenate the patient with high-concentration oxygen.", "9. Place patient head in sniffing position with head hyperextended and neck flexed, if trauma is suspected keep head and neck in neutral position.", "10. Insert the stylet into the ETT, making sure to keep the distal end of the stylet at least 2 cm proximal to the distal tip of the ETT.", "11. Open the patient’s airway. While holding the laryngoscope in the left hand, insert the blade into the right side of the patient’s mouth, sweeping the tongue to the left. Use video laryngoscopy, if available and trained.", "12. Use the blade to lift the tongue and the epiglottis.", "13. Once the glottic opening is visualized, insert the tube through the vocal cords.", "14. Remove the laryngoscope and then the stylet from the ETT.", "15. Inflate the cuff with 5 – 10 mL of air.", "16. Confirm appropriate proper placement with waveform capnography and also document symmetrical chest-wall rise, auscultation of equal breath sounds.", "17. Secure the ETT with a commercial device.", "18. Ventilate patient according to clinical circumstances.", "19. Immobilize patient head to prevent flexion/extension.", "20. Frequently assess tube placement and patient condition.", "21. Reassess tube placement frequently, especially after movement of the patient.", "22. Ongoing monitoring of ETT placement and ventilation status using waveform capnography is required for all patients.", "23. Document each attempt as a separate procedure."]}, "medications": [], "medical_direction": [], "notes": ["CONTRAINDICATIONS: Epiglottitis. Facial or neck injuries that prohibit visualization of airway anatomy (relative).", "CAUTIONS: Pediatric patients should, at least initially, be managed with BVM/SGA. Patients with CHF should be managed with trial of CPAP, if possible. Avoid intubating patients with severe TBI and asthmatics, if possible."] },
-        { "id": "SKILL-07", "title_en": "Nasotracheal Intubation", "title_ar": "التنبيب الأنفي الرغامي", "source_page": 286, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": ["Impending respiratory failure with intact gag reflex, or jaw is clenched and unable to be opened in spontaneously breathing patient."], "assessment": [], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["1. Pre-medicate nasal mucosa with 2% lidocaine jelly and vasoconstricting decongestant spray such as neo-synephrine, if available.", "2. Pre-oxygenate the patient.", "3. Select the larger and less obstructed nostril and insert a lubricated nasal airway.", "4. Lubricate the ETT with water-based lubricant.", "5. Remove the nasal airway and gently insert the ETT with continuous waveform capnography monitoring, keeping the bevel toward the septum.", "6. Continue to advance the ETT while listening for maximum air movement and watching for capnography waveform.", "7. At the point of maximum air movement, gently and evenly advance the tube through the glottic opening on inspiration.", "8. Upon entering the trachea, the tube may cause the patient to cough, buck, strain, or gag. This is normal. Do not remove the ETT.", "9. Placement depth should be from the nares to the tip of the tube: approximately 28 cm in males and 26 cm in females.", "10. Inflate cuff with 5 – 10 mL of air.", "11. Confirm appropriate placement by waveform capnography, symmetrical chest-wall rise, auscultation of equal breath sounds.", "12. Secure the ETT, consider applying a cervical-collar and securing patient to a long back backboard to protect the placement of the ETT."]}, "medications": [], "medical_direction": [], "notes": ["CONTRAINDICATIONS: Apnea. Nasal obstruction. Suspected basilar skull fracture. Severe facial trauma or suspected facial fractures. Patient fits on a pediatric length-based resuscitation tape."] },
-        { "id": "SKILL-08", "title_en": "Combitube", "title_ar": "الأنبوب المزدوج (Combitube)", "source_page": 288, "provider_level": ["Paramedic"], "age_group": "Adult", "indications": ["Inability to place endotracheal tube in-patient with no gag reflex (including patient who cannot be intubated following the administration of succinylcholine)."], "assessment": ["A. Identify patient with difficult airway, who may fail endotracheal tube intubation and will need Combitube.", "B. Select the appropriate tube size.", "C. Confirm tube placement and continuously monitor tube placement and patient condition."], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["1. Undertake universal precautions.", "2. Place patient in supine position, in patient with suspected cervical spine injury, stabilization of the head and neck should be insured whenever Combitube is to be inserted.", "3. Select appropriate tube size: Combitube SA: patients 4 ft-5 ½ ft tall. Combitube: Patients greater than 5 ft tall.", "4. Test cuffs and lubricate with water-soluble jelly.", "5. Place the patient head in sniffing position with the head hyperextended and the neck flexed.", "6. Assistance of a second rescuer may be necessary to open patients mouth.", "7. Insert Combitube to the indicated depth, do not force.", "8. Inflate the pharyngeal cuff with 100ml of air and the distal cuff with 10-15 ml of air.", "9. Ventilate through primary tube #1 and evaluate lung ventilation.", "10. If lung ventilation is absent, immediately ventilate through secondary tube #2, and re-evaluate ventilation.", "11. If no lung ventilation, then deflate cuff#1, withdraw Combitube 2-3 cm, reinflate cuff and re-evaluate ventilation through tube #1.", "12. Attach Wave form Capnography if available to confirm effective ventilation and oxygenation.", "13. Once effective ventilation is confirmed, continue to monitor oxygen saturation and ventilate to the desired carbon dioxide level.", "14. If unable to ventilate with Combitube, remove device, hyperventilate with BVM for 2 minutes.", "15. Re-insert the device, if still unable to ventilate refer to cricothyoidotomy protocol."]}, "medications": [], "medical_direction": ["Contact medical control as soon as possible."], "notes": ["CONTRINDICATIONS: A. Responsive patient with intact gag reflex. B. Patient under 4 ft tall. C. Patient under 8 years old. D. Known esophageal disease or ingestion of caustic substance."] },
-        { "id": "SKILL-09", "title_en": "Percutaneous Cricothyrotomy", "title_ar": "بضع الغضروف الدرقي عن طريق الجلد", "source_page": 290, "provider_level": ["AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Failed airway: Patient whose airway cannot be successfully managed by any other means.", "All other methods have been exhausted including BVM, blind airway device, and intubation attempts.", "Massive mid-face trauma precluding use of BVM, obstruction, trismus (clenching).", "Inability to control the airway using less invasive measures.", "Last Resort: All other airway management techniques have failed. Unable to ventilate or oxygenate patient."], "assessment": [], "interventions": {"EMT": [], "AEMT": ["1. Can use Rusch QuickTrach or other approved device. Choose appropriate sized device.", "2. Pre-oxygenate patient when possible.", "3. Assemble all available additional personnel.", "4. Locate cricothyroid membrane at the inferior portion of the thyroid cartilage.", "5. Hold skin taut over membrane and locate the midline.", "6. Prep area, preferably with betadine.", "7. Hold the needle bevel up at a 90-degree angle, aimed inferiorly as you approach the skin.", "8. Puncture the skin with the needle and continue with firm, steady pressure while aspirating for air with the syringe.", "9. As soon as air is aspirated freely, stop advancing the needle/airway assembly.", "10. Modify the angle to 60 degrees from the head and advance to level of the stopper.", "11. Remove the stopper while holding the needle/airway assembly firmly in place.", "12. Do not advance the needle further.", "13. Hold the needle and syringe firmly and slide only the plastic cannula along the needle into the trachea until the flange rests on the neck. Carefully remove the needle and syringe.", "14. Secure the cannula with the neck strap.", "15. Apply the EtCO2 detector.", "16. Confirm placement with the use of breath sounds, pulse ox, EtCO2 and waveform capnography.", "17. Ensure 100% FiO2 to BVM via supplemental 02."], "Paramedic": []}, "medications": [], "medical_direction": [], "notes": [] },
-        { "id": "SKILL-10", "title_en": "Suctioning of Inserted Airway", "title_ar": "شفط المجرى الهوائي المُدخل", "source_page": 292, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Obstruction of the airway (secondary to secretions, blood, and/or any other substance) in a patient currently being assisted by an inserted airway such as an endotracheal tube, supraglottic airway or tracheostomy tube."], "assessment": [], "interventions": {"EMT": ["1. Ensure the suction device is operable.", "2. Pre-oxygenate the patient.", "3. While maintaining aseptic technique, attach the suction catheter to the suction unit.", "4. If applicable, remove ventilation device from the airway.", "5. Insert the sterile end of the suction catheter into the tube without suction.", "6. Insert to proper depth so that suction catheter does not extend past the tube/ device.", "7. Once the desired depth is met, apply suction by occluding the port of the suction catheter and slowly remove the catheter from the tube using a twisting motion.", "8. Suctioning duration should not exceed 10 seconds, using lowest pressure that effectively removes secretions.", "9. Apply suction the way out.", "10. Saline flush may be used to help loosen secretions and facilitate suctioning.", "11. Re-attach the ventilation device to the patient."], "AEMT": [], "Paramedic": []}, "medications": [], "medical_direction": [], "notes": ["CONTRAINDICATIONS: None."] },
-        { "id": "SKILL-11", "title_en": "Needle Cricothyroidotomy", "title_ar": "بضع الغضروف الدرقي بالإبرة", "source_page": 293, "provider_level": ["Paramedic"], "age_group": "Adult & Pediatric", "indications": ["A. Severe laryngeal odema,", "B. Trauma to face and upper airway or upper airway obstruction etc. which prohibits the placement of endotracheal tube airway,", "C. Cannot be relieved by using a laryngoscope and Magill forceps, and", "D. Cannot be managed by BVM with an oropharyngeal airway."], "assessment": ["A. Identify patient with a compromised airway, who will require the insertion of needle Cricothyroidotomy.", "B. Provide the necessary and appropriate equipment and personnel.", "C. Confirm proper needle placement, maintain and continuously monitor needle placement and patient condition."], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["Only needle Cricothyroidotomy should be performed for patient less than 10 years of age who require Cricothyroidotomy (surgical Cricothyroidotomy contraindicated).", "1. Undertake universal precautions.", "2. Maintain ABC", "3. Maintain Oxygenation > 94%", "4. Attach Cardiac Moniotr to analyze rhythm, obtain BP and Pulse Oxymeter (SaO2).", "5. Establish IV/IO access", "6. Identify patient who will require needle Cricothyroidotomy.", "7. Place patient in supine position, if trauma patient stabilizes neck and spine (keep in neutral position).", "8. Perform patient assessment, mechanism of injury.", "9. Assemble and prepare all equipment necessary for procedure.", "10. Connect to cardiac monitor, pulse oximetry, and blood pressure cuff.", "11. Extend the neck when possible to ensure best access to the trachea. Swab/cleanse the area.", "12. Immobilize the trachea with your non-dominant thumb and middle finger while palpating the cricothyroid membrane with your non-dominant index finger.", "13. Make a 3 – 5 cm vertical incision over the cricothyroid membrane through the skin and subcutaneous tissues.", "14. Palpate the membrane through the incision to confirm anatomy.", "15. Make a small (1 cm or less) incision horizontally through the cricothyroid membrane.", "16. Insert 14-16 gauges (Adult) and 18-20 gauges (Pediatrics) over the needle catheter through the cricothyroid membrane at 45-degree angle toward the feet.", "17. If Trousseau dilator available, insert into the incision site and spread vertical then rotate 90 degrees until the dilator is parallel with the neck.", "18. Insert the cuffed tracheostomy tube or ETT tube into the incision site.", "19. Carefully remove the dilator (if used), tracheal hook and obturator of the tracheostomy tube.", "20. Inflate the balloon of the tracheostomy tube/ETT.", "21. Ventilate and confirm position by physical exam and ETCO.", "22. Aspiration of air with a syringe indicates tracheal entry or feeling of POP or not to exceed 1 cm in depth as the needle penetrates the membrane.", "23. Hold needle in place and advance catheter, then remove needle.", "24. Attach catheter hub to intermittent jet oxygen insufflator valve.", "25. Confirm tube placement by equal chest rise, lung auscultation and absences of epigestric sounds.", "26. Secure the tube in place.", "27. Dress incision site."]}, "medications": [], "medical_direction": [], "notes": ["MATERIALS/EQUIPMENT: 1. Cuffed tracheostomy tube or 6.0 - 7.0 ETT. 2. Tracheal hook or bougie. 3. Trousseau dilator (if available). 4. Syringe to inflate cuff. 5. Scalpel. 6. Swabs/skin prep."] },
-        { "id": "SKILL-12", "title_en": "Nebulized Salbutamol Administration", "title_ar": "إعطاء السالبوتامول عن طريق البخاخة", "source_page": 296, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Adult or pediatric patient with A. Bronchial asthma. B. Bronchospasm in emphysema, chronic bronchitis, pulmonary edema and congestive heart failure."], "assessment": ["A. Identify patients who will benefit from nebulized albuterol administration.", "B. Identify the proper technique of administering nebulized albuterol.", "C. Identify the dose for adult and pediatric patient."], "interventions": {"EMT": ["1. Undertake universal precautions.", "2. Perform patient assessment", "3. Place patient in position of comfort (sitting).", "4. Connect to cardiac monitor; attach pulse oximetry and BP cuff.", "5. Prepare all equipment.", "6. Check medication dose (adult 2.5 mg in 3 ml saline, pediatric 0.15mg/kg in 3 ml saline) and empty into nebulizer chamber.", "7. Attach tubing to an oxygen outlet flowing at 6 liters /minute.", "8. Administer solution by having patient put lips around mouthpiece and breathe deeply.", "9. For patients with difficulty using the mouthpiece, it is permissible to attach the nebulizer to a simple facemask."], "AEMT": [], "Paramedic": []}, "medications": [{ "name": "Salbutamol", "dose": "Adult: 2.5 mg in 3 ml saline; Pediatric: 0.15mg/kg in 3 ml saline" }], "medical_direction": ["Contact medical director if: 1. Pulse rate increases by 30 or more BPM. 2. Patient develops PVC or ventricular ectopy increases. 3. Respiratory distress increases. 4. There is a need to repeat the procedure."], "notes": ["CONTRAINDICATIONS: 1. Hypersensitivity. 2. Uncontrolled cardiac dysrhythmia.", "COMPLICATIONS: a. Headache. b. Nervousness. c. Palpitation. d. Tachycardia. e. PVC. f. Nausea/vomiting."] },
-        { "id": "SKILL-13", "title_en": "Endotracheal Tube & Suction", "title_ar": "أنبوب القصبة الهوائية والشفط", "source_page": 297, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Adult & Pediatric", "indications": ["Inadequate respiratory rate", "Inadequate respiratory effort", "Bradycardia", "Cardiac arrest", "Altered mental status, GCS <9"], "assessment": [], "interventions": {"EMT": [], "AEMT": [], "Paramedic": ["Refer to the ETT Size and Suction Catheter table.", "Premature: 2.5 – 3.0 Uncuffed, Blade 0, Suction 6F", "Newborn: 3.0 – 3.5 Uncuffed, Blade 0-1, Suction 6F", "3 Month: 3.5 Uncuffed, Blade 1, Suction 6-8F", "6 Month: 3.5 – 4.0 Uncuffed, Blade 1, Suction 8F", "1 Year: 4.0 Uncuffed, Blade 1, Suction 8F", "2 Years: 4.0 – 4.5 Uncuffed, Blade 1-2, Suction 10F", "3 Years: 4.5 Uncuffed, Blade 2, Suction 10F", "4 Years: 4.5 – 5.0 Uncuffed, Blade 2, Suction 10F", "6 Years: 5.0 Uncuffed, Blade 2, Suction 10F", "8 Years: 5.5 – 6.0 Uncuffed, Blade 2, Suction 10-12F", "10 Years: 6.0 – 6.5 Cuffed, Blade 3, Suction 12F"]}, "medications": [], "medical_direction": [], "notes": [] }
-      ]
-    },
-    {
-      "id": "appendix",
-      "title_en": "Appendix",
-      "title_ar": "الملاحق",
-      "icon": "📚",
-      "protocols": [
-        { "id": "pediatric-color-coding", "title_en": "Pediatric Color Coding", "title_ar": "الترميز اللوني للأطفال", "source_page": 343, "provider_level": ["EMT", "AEMT", "Paramedic"], "age_group": "Pediatric", "indications": [], "assessment": [], "interventions": {"EMT":[], "AEMT":[], "Paramedic":[]}, "medications": [], "medical_direction": [], "notes": [] }
+        {
+          "id": "general-special",
+          "title_en": "GENERAL CONSIDERATIONS",
+          "title_ar": "اعتبارات عامة",
+          "source_page": 207,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Patient with special needs"],
+          "assessment": ["Assess for equipment malfunction", "Listen to caregiver"],
+          "interventions": {
+            "EMT": ["Treat ABCs first", "Treat the patient, not the equipment", "Listen to caregiver", "Move patient slowly with two or more people", "Do not straighten contracted extremities"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Children with chronic illnesses may have different baseline vitals"]
+        },
+        {
+          "id": "tracheostomy",
+          "title_en": "Patient with tracheostomies & ventilators",
+          "title_ar": "مرضى فغر الرغامى والمنفسات",
+          "source_page": 208,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Tracheostomy patient in distress"],
+          "assessment": ["Assess for cause of distress"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Examine patient for other causes of distress", "Remove patient from ventilator and ventilate with BVM", "Suction tracheostomy tube", "If no improvement, transport immediately"],
+            "AEMT": ["Same as EMT", "Remove inner cannula if present", "If no improvement, remove tube and attempt BVM ventilation", "Insert new tube if available"],
+            "Paramedic": ["Same as AEMT", "Refer to Airway Management Protocol"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Do not assume problem is with tracheostomy tube"]
+        },
+        {
+          "id": "central-line",
+          "title_en": "Patients with indwelling catheters (Central Line)",
+          "title_ar": "مرضى القساطر الوريدية المركزية",
+          "source_page": 210,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Central line complication"],
+          "assessment": ["Assess for cardiovascular stability"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Do not force blocked catheter open", "For partial/complete removal: apply dressing and pressure until bleeding stops", "For laceration: clamp proximal to laceration with padded clamp", "For sudden deterioration: begin basic resuscitation and transport", "Do not initiate, adjust, or discontinue infusion"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["May use central line for IV access with clearance from Medical Control if properly trained"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Control for any concerns"],
+          "notes": ["Bring removed catheter with patient to hospital"]
+        },
+        {
+          "id": "gastrostomy",
+          "title_en": "Patients with gastrostomy tubes",
+          "title_ar": "مرضى أنابيب المعدة",
+          "source_page": 212,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult & Pediatric",
+          "indications": ["Gastrostomy tube complication"],
+          "assessment": ["Assess for dislodgement", "Assess for regurgitation/aspiration"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Cover site with sterile dressing and control bleeding with direct pressure", "Do not attempt to replace tube", "Transport with head elevated"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Be prepared to suction"]
+        },
+        {
+          "id": "bariatric-patients",
+          "title_en": "Bariatric patients",
+          "title_ar": "المرضى البدناء",
+          "source_page": 214,
+          "provider_level": ["EMT", "AEMT", "Paramedic"],
+          "age_group": "Adult",
+          "indications": ["Bariatric patient"],
+          "assessment": ["Assess for specialized equipment needs"],
+          "interventions": {
+            "EMT": ["Routine Patient Care", "Do not move patient without adequate assistance", "Consider specialized bariatric transfer services", "Remove doors/walls/windows if necessary", "Place patient on adequate transfer device", "Load patient onto cot in lowest position", "Notify hospital well in advance"],
+            "AEMT": ["Same as EMT"],
+            "Paramedic": ["Same as EMT"]
+          },
+          "medications": [],
+          "medical_direction": ["Contact Medical Director for guidance"],
+          "notes": ["Scene safety and patient's life are priorities"]
+        }
       ]
     }
   ]
