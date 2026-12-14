@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CDAA EMS Medical Protocol V6</title>
+    <title>CDAA EMS Medical Protocol</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#005A8C">
     <link rel="stylesheet" href="css/styles.css">
@@ -11,47 +11,62 @@
 </head>
 <body>
     <header class="app-header">
-        <div class="logo-container">
-            <div class="logo-text">CDAA EMS</div>
-            <div class="version-badge">V6 (2024-2027)</div>
+        <div>
+            <div class="logo">CDAA EMS</div>
+            <span class="badge">V6 (2024-2027)</span>
         </div>
-        <div class="header-controls">
+        <div>
             <button id="lang-toggle" class="icon-btn">AR</button>
             <button id="theme-toggle" class="icon-btn">🌙</button>
         </div>
     </header>
 
-    <main class="app-main">
-        <!-- البحث الذكي -->
-        <div class="search-wrapper">
-            <input type="text" id="global-search" class="search-input" placeholder="ابحث عن بروتوكول، دواء، أو مهارة...">
-            <div id="search-results" class="search-results hidden"></div>
-        </div>
+    <div class="search-wrap">
+        <input type="text" id="search" class="search-input" placeholder="ابحث عن بروتوكول، دواء، أو مهارة...">
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+    </div>
 
-        <!-- الأزرار الرئيسية -->
-        <div class="dashboard-grid">
-            <a href="#sections" class="grid-card"><div class="card-icon">📋</div><div class="card-title">EMS Protocols</div></a>
-            <a href="algorithm.html" class="grid-card"><div class="card-icon">🔄</div><div class="card-title">Medical Algorithms</div></a>
-            <a href="drugs.html" class="grid-card"><div class="card-icon">💊</div><div class="card-title">Drug Reference</div></a>
-            <a href="calculator.html" class="grid-card"><div class="card-icon">🧮</div><div class="card-title">Dose Calculator</div></a>
-            <a href="pediatric.html" class="grid-card"><div class="card-icon">👶</div><div class="card-title">Pediatric Reference</div></a>
-            <a href="skills.html" class="grid-card"><div class="card-icon">🩺</div><div class="card-title">Procedures & Skills</div></a>
-        </div>
+    <div class="dashboard">
+        <a href="#sections" class="card"><div class="card-icon">📋</div><div class="card-title">البروتوكولات</div></a>
+        <a href="drugs.html" class="card"><div class="card-icon">💊</div><div class="card-title">دليل الأدوية</div></a>
+        <a href="skills.html" class="card"><div class="card-icon">🩺</div><div class="card-title">المهارات</div></a>
+        <a href="calculator.html" class="card"><div class="card-icon">🧮</div><div class="card-title">الحاسبة</div></a>
+        <a href="pediatric.html" class="card"><div class="card-icon">👶</div><div class="card-title">الأطفال</div></a>
+        <a href="algorithm.html" class="card"><div class="card-icon">🔄</div><div class="card-title">الخوارزميات</div></a>
+    </div>
 
-        <!-- الأقسام الديناميكية (تتملي من ملفات JSON) -->
-        <div id="sections-container"></div>
-    </main>
+    <div id="sections-container"></div>
 
-    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
-        <a href="index.html" class="nav-item active"><span class="nav-icon">🏠</span>Home</a>
-        <a href="protocols.html" class="nav-item"><span class="nav-icon">📋</span>Protocols</a>
-        <a href="drugs.html" class="nav-item"><span class="nav-icon">💊</span>Drugs</a>
-        <a href="skills.html" class="nav-item"><span class="nav-icon">🩺</span>Skills</a>
-        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span>About</a>
+        <a href="index.html" class="nav-item active"><span class="nav-icon">🏠</span>الرئيسية</a>
+        <a href="drugs.html" class="nav-item"><span class="nav-icon">💊</span>الأدوية</a>
+        <a href="skills.html" class="nav-item"><span class="nav-icon">🩺</span>المهارات</a>
+        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span>عن التطبيق</a>
     </nav>
 
     <script src="js/app.js"></script>
-    <script src="js/main-renderer.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        // عرض الأقسام الديناميكية من protocols.json
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('data/protocols.json');
+                const data = await res.json();
+                const container = document.getElementById('sections-container');
+                data.sections.forEach(sec => {
+                    if (sec.protocols.length === 0) return;
+                    const div = document.createElement('div');
+                    div.className = 'section';
+                    div.innerHTML = `
+                        <div class="section-title">${sec.icon} ${sec.title_en}</div>
+                        <ul class="list">
+                            ${sec.protocols.map(p => `<li><a href="protocol.html?id=${p.id}">${p.title_en} <span class="page-no">ص ${p.source_page}</span></a></li>`).join('')}
+                        </ul>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch(e) { console.error(e); }
+        });
+    </script>
 </body>
 </html>
