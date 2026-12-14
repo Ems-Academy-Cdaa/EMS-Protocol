@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // الوضع الليلي
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
         const saved = localStorage.getItem('theme') || 'light';
@@ -9,9 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
             else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeBtn.textContent = '☀️'; }
         });
     }
+
+    // اللغة
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
-        const saved = localStorage.getItem('lang') || 'en';
+        const saved = localStorage.getItem('lang') || 'ar';
         function apply(lang) {
             const isAr = lang === 'ar';
             document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
