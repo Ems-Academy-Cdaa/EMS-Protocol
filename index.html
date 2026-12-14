@@ -10,44 +10,36 @@
 <style>
 :root{
   --primary:#005A8C; --primary-dark:#003d5c; --accent:#C5A059;
-  --bg:#F4F7F9; --surface:#FFFFFF; --text:#1A1A1A; --muted:#6B7280;
+  --bg:#F4F7F9; --surface:#FFF; --text:#1A1A1A; --muted:#6B7280;
   --border:#E5E7EB; --shadow:0 4px 12px rgba(0,0,0,.06); --radius:16px;
-  --emt:#005A8C; --aemt:#C5A059; --paramedic:#DC2626;
 }
 [data-theme="dark"]{
   --bg:#0F172A; --surface:#1E293B; --text:#F1F5F9; --muted:#94A3B8;
   --border:#334155; --shadow:0 4px 12px rgba(0,0,0,.4); --primary:#38BDF8;
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
-html,body{font-size:16px}
 body{
   font-family:'Cairo','Inter',sans-serif; background:var(--bg); color:var(--text);
-  line-height:1.7; min-height:100vh; padding-bottom:80px; transition:.3s;
+  font-size:16px; line-height:1.8; min-height:100vh; padding-bottom:90px; transition:.3s;
 }
 body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
-
-/* Header */
 .app-header{
   background:linear-gradient(135deg,var(--primary),var(--primary-dark));
   color:#fff; padding:16px 20px; display:flex; justify-content:space-between;
   align-items:center; position:sticky; top:0; z-index:100;
 }
-.logo{font-weight:800; font-size:1.35rem; letter-spacing:.5px}
-.badge{background:var(--accent); color:#000; font-size:.75rem; padding:4px 12px; border-radius:20px; font-weight:700; display:inline-block; margin-top:4px}
+.logo{font-weight:800; font-size:1.4rem; letter-spacing:.5px}
+.badge{background:var(--accent); color:#000; font-size:.8rem; padding:4px 12px; border-radius:20px; font-weight:700; display:inline-block; margin-top:4px}
 .icon-btn{
   background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
-  color:#fff; padding:9px 14px; border-radius:10px; cursor:pointer; font-weight:700; font-size:1rem; margin-left:6px;
+  color:#fff; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:1rem; margin-left:6px;
 }
-.icon-btn:active{transform:scale(.95)}
-
-/* Search */
 .search-wrap{margin:18px 20px; position:relative; z-index:50}
 .search-input{
   width:100%; padding:16px 20px; border-radius:var(--radius);
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   font-size:1.05rem; box-shadow:var(--shadow); outline:none;
 }
-.search-input:focus{border-color:var(--primary)}
 .search-dropdown{
   position:absolute; top:110%; left:0; width:100%; background:var(--surface);
   border-radius:var(--radius); box-shadow:0 10px 30px rgba(0,0,0,.18);
@@ -56,157 +48,94 @@ body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
 .search-dropdown.show{display:block}
 .search-item{
   padding:14px 18px; border-bottom:1px solid var(--border);
-  display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:10px;
+  display:flex; justify-content:space-between; align-items:center; cursor:pointer;
 }
-.search-item:hover{background:var(--bg)}
 .search-item-title{font-weight:700; font-size:1rem}
 .search-item-meta{font-size:.8rem; color:var(--muted)}
-.badge-type{background:var(--primary); color:#fff; padding:4px 12px; border-radius:8px; font-size:.75rem; font-weight:700; white-space:nowrap}
+.badge-type{background:var(--primary); color:#fff; padding:4px 12px; border-radius:8px; font-size:.75rem; font-weight:700}
 
-/* Dashboard */
+/* Grid */
 .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding:0 20px 20px}
 .card{
-  background:var(--surface); border-radius:var(--radius); padding:22px 14px;
+  background:var(--surface); border-radius:var(--radius); padding:24px 14px;
   text-align:center; text-decoration:none; color:var(--text);
-  box-shadow:var(--shadow); border:1px solid var(--border);
-  transition:transform .2s; cursor:pointer;
+  box-shadow:var(--shadow); border:1px solid var(--border); cursor:pointer;
 }
-.card:active{transform:scale(.96)}
 .card-icon{font-size:2.6rem; margin-bottom:10px}
 .card-title{font-weight:700; font-size:1rem}
 
 /* Sections */
-.section{
-  background:var(--surface); border-radius:var(--radius); padding:18px 20px;
-  margin:0 20px 18px; box-shadow:var(--shadow); border:1px solid var(--border);
-}
-.section-title{
-  color:var(--primary); font-size:1.15rem; font-weight:800; margin-bottom:14px;
-  padding-bottom:10px; border-bottom:2px solid var(--accent);
-  display:flex; align-items:center; gap:10px;
-}
+.section{background:var(--surface); border-radius:var(--radius); padding:20px; margin:0 20px 18px; box-shadow:var(--shadow); border:1px solid var(--border);}
+.section-title{color:var(--primary); font-size:1.2rem; font-weight:800; margin-bottom:14px; padding-bottom:10px; border-bottom:2px solid var(--accent); display:flex; align-items:center; gap:10px}
 .list{list-style:none}
 .list li{border-bottom:1px solid var(--border)}
-.list li:last-child{border-bottom:none}
-.list a{
-  display:flex; justify-content:space-between; align-items:center;
-  padding:14px 6px; text-decoration:none; color:var(--text);
-  font-weight:600; font-size:1rem;
-}
-.list a:hover{background:var(--bg); border-radius:10px}
-.page-no{color:var(--muted); font-size:.85rem; font-weight:500}
+.list a{display:flex; justify-content:space-between; align-items:center; padding:16px 6px; text-decoration:none; color:var(--text); font-weight:600; font-size:1.05rem}
+.page-no{color:var(--muted); font-size:.85rem}
 
 /* Bottom Nav */
-.bottom-nav{
-  position:fixed; bottom:0; left:0; width:100%; background:var(--surface);
-  border-top:1px solid var(--border); display:flex; justify-content:space-around;
-  padding:10px 0 12px; z-index:300; box-shadow:0 -2px 12px rgba(0,0,0,.08);
-}
-.nav-item{
-  display:flex; flex-direction:column; align-items:center; text-decoration:none;
-  color:var(--muted); font-size:.75rem; font-weight:700; cursor:pointer; flex:1;
-}
+.bottom-nav{position:fixed; bottom:0; left:0; width:100%; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:10px 0 14px; z-index:300; box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+.nav-item{display:flex; flex-direction:column; align-items:center; text-decoration:none; color:var(--muted); font-size:.78rem; font-weight:700; cursor:pointer; flex:1}
 .nav-item.active{color:var(--primary)}
 .nav-icon{font-size:1.5rem; margin-bottom:3px}
 
-/* Protocol View */
-.protocol-header{
-  background:var(--surface); border-radius:var(--radius); padding:20px;
-  margin:16px 20px; box-shadow:var(--shadow); border:1px solid var(--border);
-  text-align:center;
-}
-.protocol-title-ar{font-size:1.5rem; font-weight:800; color:var(--primary); margin-bottom:4px}
-.protocol-title-en{font-size:1.1rem; font-weight:600; color:var(--muted); margin-bottom:10px}
-.protocol-meta{display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:12px}
-.meta-badge{
-  background:var(--bg); color:var(--text); padding:5px 12px; border-radius:20px;
-  font-size:.85rem; font-weight:600; border:1px solid var(--border);
-}
-.provider-badges{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px}
-.provider-badge{
-  padding:8px 16px; border-radius:12px; font-weight:800; font-size:.9rem;
-  display:flex; align-items:center; gap:6px; cursor:pointer; border:2px solid transparent;
-  transition:.2s;
-}
+/* Protocol Header */
+.protocol-header{background:var(--surface); border-radius:var(--radius); padding:22px; margin:16px 20px; box-shadow:var(--shadow); border:1px solid var(--border); text-align:center;}
+.protocol-title-ar{font-size:1.6rem; font-weight:800; color:var(--primary); margin-bottom:6px; line-height:1.4}
+.protocol-title-en{font-size:1.15rem; font-weight:600; color:var(--muted); margin-bottom:12px}
+.protocol-meta{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+.meta-badge{background:var(--bg); color:var(--text); padding:6px 14px; border-radius:20px; font-size:.9rem; font-weight:600; border:1px solid var(--border)}
+.provider-badges{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px}
+.provider-badge{padding:10px 18px; border-radius:12px; font-weight:800; font-size:.95rem; cursor:pointer; border:2px solid transparent; transition:.2s; display:flex; align-items:center; gap:6px}
 .provider-badge.emt{background:#E0F2FE; color:#0369A1}
 .provider-badge.aemt{background:#FEF3C7; color:#92400E}
 .provider-badge.paramedic{background:#FEE2E2; color:#991B1B}
-.provider-badge.active{border-color:var(--primary); transform:scale(1.05); box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.provider-badge.active{border-color:var(--primary); transform:scale(1.05)}
 [data-theme="dark"] .provider-badge.emt{background:#0C4A6E; color:#BAE6FD}
 [data-theme="dark"] .provider-badge.aemt{background:#78350F; color:#FDE68A}
 [data-theme="dark"] .provider-badge.paramedic{background:#7F1D1D; color:#FECACA}
 
-/* Cards */
-.info-card{
-  background:var(--surface); border-radius:var(--radius); padding:16px 18px;
-  margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);
-  cursor:pointer; transition:.2s;
-}
-.info-card:active{transform:scale(.99)}
-.info-card-header{
-  display:flex; justify-content:space-between; align-items:center;
-  font-weight:800; font-size:1.1rem; color:var(--primary);
-}
+/* Info Cards */
+.info-card{background:var(--surface); border-radius:var(--radius); padding:18px 20px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
+.info-card-header{display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:1.15rem; color:var(--accent); cursor:pointer}
 .info-card-header .icon{font-size:1.3rem; margin-left:8px}
-.info-card-header .arrow{font-size:1.3rem; color:var(--accent); font-weight:800}
-.info-card-content{
-  max-height:0; overflow:hidden; transition:max-height .35s ease;
-  margin-top:0;
-}
-.info-card.open .info-card-content{max-height:3000px; margin-top:14px}
-.info-card-content ul{padding:8px 20px 8px 0}
-body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 20px}
-.info-card-content li{margin-bottom:8px; line-height:1.7; font-size:1rem}
-.info-card-content p{margin-bottom:8px; font-size:1rem; line-height:1.7}
-.info-card-content h4{color:var(--primary); margin:14px 0 6px; font-size:1rem}
-.med-item{background:var(--bg); border-radius:10px; padding:10px 14px; margin-bottom:8px}
+.info-card-header .arrow{font-size:1.4rem; font-weight:800; color:var(--primary)}
+.info-card-content{max-height:0; overflow:hidden; transition:max-height .35s ease; margin-top:0}
+.info-card.open .info-card-content{max-height:4000px; margin-top:14px}
+.info-card-content ul{padding:8px 22px 8px 0}
+body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 22px}
+.info-card-content li{margin-bottom:10px; line-height:1.8; font-size:1.05rem; color:var(--text)}
+.info-card-content p{margin-bottom:10px; font-size:1.05rem; line-height:1.8; color:var(--text)}
+.info-card-content h4{color:var(--primary); margin:14px 0 8px; font-size:1.05rem}
+.med-item{background:var(--bg); border-radius:10px; padding:12px 16px; margin-bottom:10px; font-size:1rem}
 .med-item strong{color:var(--primary)}
 
-/* Algorithm */
-.algo-step{
-  background:var(--surface); border-radius:var(--radius); padding:20px;
-  margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);
-}
-.algo-step h4{color:var(--primary); margin-bottom:8px; font-size:1.1rem}
-.algo-step p{font-size:1rem; line-height:1.7; margin-bottom:10px}
+/* Algorithms */
+.algo-step{background:var(--surface); border-radius:var(--radius); padding:22px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
+.algo-step p{font-size:1.08rem; line-height:1.8; margin-bottom:12px}
 .algo-actions{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
-.btn{
-  display:inline-block; padding:12px 22px; border-radius:12px; border:none;
-  cursor:pointer; font-weight:700; font-size:1rem; text-decoration:none;
-}
-.btn:active{transform:scale(.96)}
+.btn{display:inline-block; padding:12px 22px; border-radius:12px; border:none; cursor:pointer; font-weight:700; font-size:1rem}
 .btn-primary{background:var(--primary); color:#fff}
 .btn-gold{background:var(--accent); color:#000}
 .btn-yes{background:#10B981; color:#fff; flex:1}
 .btn-no{background:#DC2626; color:#fff; flex:1}
 .btn-back{background:var(--bg); color:var(--text); margin:16px 20px; display:inline-block}
-.btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9); color:#fff; margin-top:12px; display:block; text-align:center}
+.btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9); color:#fff; margin-top:12px; display:block; text-align:center; text-decoration:none}
 
-/* Drug Card */
-.drug-card{
-  background:var(--surface); border-radius:var(--radius); padding:18px 20px;
-  margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);
-}
-.drug-card h4{color:var(--primary); font-size:1.25rem; margin-bottom:6px}
-.drug-card .class{font-size:.9rem; color:var(--muted); margin-bottom:10px; font-weight:600}
-.drug-card p{font-size:.95rem; margin-bottom:6px; line-height:1.6}
-.drug-card .label{font-weight:700; color:var(--text)}
-.drug-card .route{display:inline-block; background:var(--bg); padding:5px 12px; border-radius:8px; font-size:.85rem; font-weight:700; margin:6px 0}
+/* Drug & Skill */
+.drug-card{background:var(--surface); border-radius:var(--radius); padding:20px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
+.drug-card h4{color:var(--primary); font-size:1.3rem; margin-bottom:6px}
+.drug-card .class{font-size:.95rem; color:var(--muted); margin-bottom:10px; font-weight:600}
+.drug-card p{font-size:1rem; margin-bottom:8px; line-height:1.7}
 
 /* About */
-.about-card{
-  background:var(--surface); border-radius:var(--radius); padding:28px 22px;
-  margin:20px; text-align:center; box-shadow:var(--shadow);
-  border-top:5px solid var(--accent);
-}
+.about-card{background:var(--surface); border-radius:var(--radius); padding:28px 22px; margin:20px; text-align:center; box-shadow:var(--shadow); border-top:5px solid var(--accent);}
 .about-name{font-size:1.5rem; font-weight:800; color:var(--primary); margin:14px 0}
 .message{background:var(--bg); padding:18px; border-radius:12px; margin-top:16px; line-height:2; font-size:1rem}
 
-/* Utility */
+/* Utilities */
 .view{display:none} .view.active{display:block}
 .loading{text-align:center; padding:50px; color:var(--primary); font-weight:700; font-size:1.1rem}
-.note{font-size:.85rem; color:var(--muted); margin-top:8px}
-table.peds{width:100%; border-collapse:collapse; margin:10px 0; font-size:.9rem}
+table.peds{width:100%; border-collapse:collapse; margin:10px 0; font-size:.95rem}
 table.peds th,table.peds td{border:1px solid var(--border); padding:10px 8px; text-align:center}
 table.peds th{background:var(--primary); color:#fff; font-weight:700}
 </style>
@@ -232,12 +161,12 @@ table.peds th{background:var(--primary); color:#fff; font-weight:700}
 <main>
   <div id="view-home" class="view active">
     <div class="grid">
-      <div class="card" onclick="switchView('protocols')"><div class="card-icon">📋</div><div class="card-title">البروتوكولات</div></div>
-      <div class="card" onclick="switchView('drugs')"><div class="card-icon">💊</div><div class="card-title">دليل الأدوية</div></div>
-      <div class="card" onclick="switchView('skills')"><div class="card-icon">🩺</div><div class="card-title">المهارات</div></div>
-      <div class="card" onclick="switchView('algorithms')"><div class="card-icon">🔄</div><div class="card-title">الخوارزميات</div></div>
-      <div class="card" onclick="switchView('pediatric')"><div class="card-icon">👶</div><div class="card-title">الأطفال</div></div>
-      <div class="card" onclick="switchView('about')"><div class="card-icon">ℹ️</div><div class="card-title">عن التطبيق</div></div>
+      <div class="card" onclick="switchView('protocols')"><div class="card-icon">📋</div><div class="card-title" data-i18n="protocols">البروتوكولات</div></div>
+      <div class="card" onclick="switchView('drugs')"><div class="card-icon">💊</div><div class="card-title" data-i18n="drugs">دليل الأدوية</div></div>
+      <div class="card" onclick="switchView('skills')"><div class="card-icon">🩺</div><div class="card-title" data-i18n="skills">المهارات</div></div>
+      <div class="card" onclick="switchView('algorithms')"><div class="card-icon">🔄</div><div class="card-title" data-i18n="algorithms">الخوارزميات</div></div>
+      <div class="card" onclick="switchView('pediatric')"><div class="card-icon">👶</div><div class="card-title" data-i18n="pediatric">الأطفال</div></div>
+      <div class="card" onclick="switchView('about')"><div class="card-icon">ℹ️</div><div class="card-title" data-i18n="about">عن التطبيق</div></div>
     </div>
     <div id="home-sections"></div>
   </div>
@@ -251,8 +180,8 @@ table.peds th{background:var(--primary); color:#fff; font-weight:700}
     <div class="about-card">
       <h2 style="color:var(--primary);">CDAA EMS Medical Protocol</h2>
       <p>الإصدار السادس V6 (2024-2027)</p>
-      <div class="about-name">تطوير: سمير العويسي</div>
-      <p>المرجع: هيئة الدفاع المدني والإسعاف - سلطنة عمان</p>
+      <div class="about-name" id="about-name">تطوير: سمير العويسي</div>
+      <p id="about-authority">المرجع: هيئة الدفاع المدني والإسعاف - سلطنة عمان</p>
       <div class="message" id="about-message"></div>
     </div>
   </div>
@@ -267,37 +196,37 @@ table.peds th{background:var(--primary); color:#fff; font-weight:700}
 </nav>
 
 <script>
-/* ================= i18n ================= */
+/* ===== i18n ===== */
 const I18N = {
   ar: {
-    protocols: 'البروتوكولات', drugs: 'دليل الأدوية', skills: 'المهارات',
-    algorithms: 'الخوارزميات', pediatric: 'الأطفال', about: 'عن التطبيق',
-    home: 'الرئيسية', loading: 'جاري التحميل...',
-    search: 'ابحث عن بروتوكول، دواء، أو مهارة...',
-    search_empty: 'لا توجد نتائج', search_click: 'اضغط للانتقال',
-    back: '⬅ رجوع', algorithm_start: 'ابدأ الخوارزمية',
-    yes: 'نعم', no: 'لا', next: 'التالي',
-    ind: 'المؤشرات', assess: 'التقييم', interv: 'التدخلات',
-    meds: 'الأدوية', notes: 'ملاحظات', algo: 'الخوارزمية', dir: 'التوجيه الطبي',
-    about_message: `<p><strong>إلى زملائي المسعفين،</strong></p>
+    protocols:'البروتوكولات', drugs:'دليل الأدوية', skills:'المهارات', algorithms:'الخوارزميات',
+    pediatric:'الأطفال', about:'عن التطبيق', home:'الرئيسية',
+    loading:'جاري التحميل...', search:'ابحث عن بروتوكول، دواء، أو مهارة...',
+    search_empty:'لا توجد نتائج', search_click:'اضغط للانتقال',
+    back:'⬅ رجوع', algorithm_start:'ابدأ الخوارزمية', yes:'نعم', no:'لا', next:'التالي',
+    ind:'المؤشرات', assess:'التقييم', interv:'التدخلات', meds:'الأدوية',
+    notes:'ملاحظات', algo:'الخوارزمية', dir:'التوجيه الطبي',
+    author_name:'تطوير: سمير العويسي',
+    authority:'المرجع: هيئة الدفاع المدني والإسعاف - سلطنة عمان',
+    about_message:`<p><strong>إلى زملائي المسعفين،</strong></p>
       <p>هذا التطبيق هو ثمرة جهد لتحويل البروتوكول الطبي إلى منصة رقمية سريعة ودقيقة في الميدان. أتمنى أن يكون عوناً لكم في أداء رسالتكم الإنسانية، وأن يسهل عليكم الوصول إلى المعلومة الصحيحة في الوقت المناسب.</p>
       <p>حفظكم الله وسدد خطاكم.</p>
       <p style="font-weight:bold; color:var(--primary); margin-top:10px;">سمير العويسي</p>`
   },
   en: {
-    protocols: 'Protocols', drugs: 'Drug Reference', skills: 'Skills',
-    algorithms: 'Algorithms', pediatric: 'Pediatric', about: 'About',
-    home: 'Home', loading: 'Loading...',
-    search: 'Search protocol, drug, or skill...',
-    search_empty: 'No results', search_click: 'Tap to open',
-    back: '⬅ Back', algorithm_start: 'Start Algorithm',
-    yes: 'Yes', no: 'No', next: 'Next',
-    ind: 'Indications', assess: 'Assessment', interv: 'Interventions',
-    meds: 'Medications', notes: 'Notes', algo: 'Algorithm', dir: 'Medical Direction',
-    about_message: `<p><strong>To my fellow paramedics,</strong></p>
+    protocols:'Protocols', drugs:'Drug Reference', skills:'Skills', algorithms:'Algorithms',
+    pediatric:'Pediatric', about:'About', home:'Home',
+    loading:'Loading...', search:'Search protocol, drug, or skill...',
+    search_empty:'No results', search_click:'Tap to open',
+    back:'⬅ Back', algorithm_start:'Start Algorithm', yes:'Yes', no:'No', next:'Next',
+    ind:'Indications', assess:'Assessment', interv:'Interventions', meds:'Medications',
+    notes:'Notes', algo:'Algorithm', dir:'Medical Direction',
+    author_name:'Developed by: Samir Al-Owaisi',
+    authority:'Reference: Civil Defence and Ambulance Authority - Oman',
+    about_message:`<p><strong>To my fellow paramedics,</strong></p>
       <p>This app is the result of an effort to transform the medical protocol into a fast and accurate digital platform in the field. I hope it helps you in your humanitarian mission and makes it easier to access the right information at the right time.</p>
       <p>May Allah protect you and guide your steps.</p>
-      <p style="font-weight:bold; color:var(--primary); margin-top:10px;">Sameer Al-Awaidi</p>`
+      <p style="font-weight:bold; color:var(--primary); margin-top:10px;">Samir Al-Owaisi</p>`
   }
 };
 let currentLang = localStorage.getItem('lang') || 'ar';
@@ -312,11 +241,13 @@ function applyLang(lang){
     const k = el.getAttribute('data-i18n');
     if(I18N[lang][k]) el.textContent = I18N[lang][k];
   });
+  document.getElementById('about-name').textContent = I18N[lang].author_name;
+  document.getElementById('about-authority').textContent = I18N[lang].authority;
   document.getElementById('about-message').innerHTML = I18N[lang].about_message;
   document.getElementById('lang-toggle').textContent = isAr ? 'EN' : 'AR';
 }
 
-/* ================= DB ================= */
+/* ===== DB ===== */
 const DB = { protocols:{}, drugs:{}, skills:{} };
 async function loadData(){
   try{
@@ -337,7 +268,7 @@ async function loadData(){
   }catch(e){ console.warn('skills', e); }
 }
 
-/* ================= Views ================= */
+/* ===== Views ===== */
 function switchView(view){
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
@@ -351,13 +282,12 @@ function switchView(view){
   if(view==='pediatric') renderPediatric();
 }
 
-/* ================= Helpers ================= */
 function renderList(arr){
-  if(!arr || !arr.length) return '<p class="note">لا توجد معلومات.</p>';
+  if(!arr || !arr.length) return `<p style="color:var(--muted);font-size:1rem;">${currentLang==='ar'?'لا توجد معلومات.':'No data.'}</p>`;
   return `<ul>${arr.map(i => `<li>${typeof i === 'object' ? JSON.stringify(i) : i}</li>`).join('')}</ul>`;
 }
 
-/* ================= Protocols ================= */
+/* ===== Protocols ===== */
 function renderProtocols(){
   const container = document.getElementById('protocols-list');
   const groups = {};
@@ -372,7 +302,7 @@ function renderProtocols(){
       <ul class="list">
         ${data.items.map(p => `<li><a href="#" onclick="openProtocol('${p.id}');return false;">
           <span>${p.title_ar || p.title_en}</span>
-          <span class="page-no">ص ${p.source_page || ''}</span>
+          <span class="page-no">${currentLang==='ar'?'ص':'P'} ${p.source_page || ''}</span>
         </a></li>`).join('')}
       </ul>
     </div>`;
@@ -382,7 +312,6 @@ function renderProtocols(){
 }
 
 let currentProvider = 'EMT';
-
 function openProtocol(id){
   const p = DB.protocols[id];
   if(!p) return;
@@ -402,70 +331,54 @@ function openProtocol(id){
       </div>
     </div>`;
 
-  // Indications
   if(p.indications && p.indications.length){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">🎯</span>${t('ind')}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${renderList(p.indications)}</div>
     </div>`;
   }
-  // Assessment
   if(p.assessment && p.assessment.length){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">🔍</span>${t('assess')}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${renderList(p.assessment)}</div>
     </div>`;
   }
-  // Interventions (filtered by provider)
   if(p.interventions){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">🩺</span>${t('interv')} - ${currentProvider}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${renderList(p.interventions[currentProvider])}</div>
     </div>`;
   }
-  // Medications
   if(p.medications && p.medications.length){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">💊</span>${t('meds')}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${p.medications.map(m => `<div class="med-item"><strong>${m.name}:</strong> ${m.dose}</div>`).join('')}</div>
     </div>`;
   }
-  // Medical direction
   if(p.medical_direction && p.medical_direction.length){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">⚠️</span>${t('dir')}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${renderList(p.medical_direction)}</div>
     </div>`;
   }
-  // Notes
   if(p.notes && p.notes.length){
     html += `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">📝</span>${t('notes')}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${renderList(p.notes)}</div>
     </div>`;
   }
-  // Algorithm
   if(p.algorithm_id){
-    html += `<div class="info-card">
-      <a href="javascript:void(0)" onclick="openAlgoFromProtocol('${p.algorithm_id}')" class="btn btn-algo">🔄 ${t('algo')}</a>
-    </div>`;
+    html += `<div class="info-card"><a href="javascript:void(0)" onclick="startAlgo('${p.algorithm_id}')" class="btn btn-algo">🔄 ${t('algo')}</a></div>`;
   }
-
   container.innerHTML = html;
 }
+function setProvider(level, id){ currentProvider = level; openProtocol(id); }
+function toggleCard(el){ el.classList.toggle('open'); }
 
-function setProvider(level, id){
-  currentProvider = level;
-  openProtocol(id);
-}
-function toggleCard(el){
-  el.classList.toggle('open');
-}
-
-/* ================= Algorithms ================= */
+/* ===== Algorithms ===== */
 const ALGOS = {
   'algo-cardiac-arrest': {
-    title: { ar: 'خوارزمية السكتة القلبية (بالغين)', en: 'Adult Cardiac Arrest Algorithm' },
+    title:{ar:'خوارزمية السكتة القلبية (بالغين)', en:'Adult Cardiac Arrest Algorithm'},
     steps: {
       start: { text:{ar:'المريض غير مستجيب ولا يتنفس بشكل طبيعي؟',en:'Unresponsive and not breathing normally?'}, yes:'pulse', no:'end-not-arrest' },
       pulse: { text:{ar:'هل يوجد نبض سباتي خلال 10 ثوانٍ؟',en:'Palpable carotid pulse within 10 seconds?'}, yes:'end-not-arrest', no:'cpr' },
@@ -477,6 +390,21 @@ const ALGOS = {
       amio: { text:{ar:'أميودارون 300mg IV/IO بعد الصدمة الثالثة.',en:'Amiodarone 300mg IV/IO after 3rd shock.'}, next:'end' },
       end: { text:{ar:'استمر في ACLS وانقل المريض بأسرع وقت.',en:'Continue ACLS and transport rapidly.'} },
       'end-not-arrest': { text:{ar:'المريض لديه نبض. تابع الرعاية بعد الإنعاش.',en:'Patient has a pulse. Continue post-resuscitation care.'} }
+    }
+  },
+  'algo-post-resus': {
+    title:{ar:'خوارزمية الرعاية بعد الإنعاش (بالغين)', en:'Adult Post-Resuscitative Care Algorithm'},
+    steps: {
+      start: { text:{ar:'تم استعادة الدورة الدموية (ROSC). أدر المجرى الهوائي وأنشئ تنبيباً رغامياً مبكراً.',en:'ROSC obtained. Manage airway and place ETT early.'}, next:'vent' },
+      vent: { text:{ar:'ابدأ 10 أنفاس/دقيقة، حافظ على SpO2 92-98% و PaCO2 35-45 mmHg.',en:'Start 10 breaths/min, maintain SpO2 92-98% and PaCO2 35-45 mmHg.'}, next:'hemo' },
+      hemo: { text:{ar:'حافظ على SBP > 90 mmHg و MAP > 65 mmHg.',en:'Maintain SBP > 90 mmHg and MAP > 65 mmHg.'}, next:'ecg' },
+      ecg: { text:{ar:'احصل على 12-lead ECG.',en:'Obtain 12-lead ECG.'}, next:'stemi' },
+      stemi: { text:{ar:'هل يوجد STEMI أو صدمة قلبية أو حاجة لدعم ميكانيكي؟',en:'STEMI, cardiogenic shock, or need for mechanical support?'}, yes:'cath', no:'command' },
+      cath: { text:{ar:'فكر في تدخل قلبي طارئ (PCI) - نقل فوري.',en:'Consider emergent cardiac intervention (PCI) - immediate transport.'}, next:'command' },
+      command: { text:{ar:'هل المريض يستجيب للأوامر؟',en:'Does patient follow commands?'}, yes:'awake', no:'comatose' },
+      comatose: { text:{ar:'ابدأ إدارة حرارة مستهدفة TTM (32-36°C لمدة 24 ساعة)، مراقبة EEG، وتقييم دماغي.',en:'Start targeted temperature management (32-36°C for 24h), EEG monitoring, brain CT.'}, next:'reversible' },
+      awake: { text:{ar:'رعاية حرجة أخرى (مراقبة، سوائل، تهوية).',en:'Other critical care management (monitoring, fluids, ventilation).'}, next:'reversible' },
+      reversible: { text:{ar:'قيّم وعالج الأسباب القابلة للعكس (H\'s and T\'s): نقص الحجم، نقص الأكسجة، الحماض، فرط/نقص البوتاسيوم، انخفاض الحرارة، استرواح الصدر الضاغط، دك التامور، السموم، الانصمام الرئوي/الإكليلي.',en:'Evaluate and treat reversible causes (H\'s and T\'s): hypovolemia, hypoxia, acidosis, hypo/hyperkalemia, hypothermia, tension pneumothorax, tamponade, toxins, thrombosis.'} }
     }
   }
 };
@@ -490,10 +418,6 @@ function renderAlgorithms(){
 }
 let algoState = null;
 function startAlgo(k){ algoState={key:k, step:'start', history:[]}; switchView('algorithms'); renderAlgoStep(); }
-function openAlgoFromProtocol(k){
-  switchView('algorithms');
-  startAlgo(k);
-}
 function renderAlgoStep(){
   const a = ALGOS[algoState.key], step = a.steps[algoState.step];
   const c = document.getElementById('algorithms-list');
@@ -507,7 +431,7 @@ function renderAlgoStep(){
 }
 function nextAlgo(n){ algoState.history.push(algoState.step); algoState.step = n; renderAlgoStep(); }
 
-/* ================= Drugs ================= */
+/* ===== Drugs ===== */
 function renderDrugs(){
   const container = document.getElementById('drugs-list');
   const list = Object.values(DB.drugs);
@@ -527,13 +451,13 @@ function renderDrugs(){
       <h4>${d.generic_name}</h4>
       <div class="class">${d.class||''}</div>
       ${details}
-      <p class="note">صفحة ${d.page_ref||''}</p>
+      <p class="note">${currentLang==='ar'?'صفحة':'Page'} ${d.page_ref||''}</p>
     </div>`;
   }).join('');
   container.dataset.loaded = '1';
 }
 
-/* ================= Skills ================= */
+/* ===== Skills ===== */
 function renderSkills(){
   const container = document.getElementById('skills-list');
   const list = Object.values(DB.skills);
@@ -550,13 +474,13 @@ function renderSkills(){
     });
     return `<div class="info-card" onclick="toggleCard(this)">
       <div class="info-card-header"><span><span class="icon">🩺</span>${s.title_ar||s.title_en}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${details}<p class="note">صفحة ${s.source_page||''}</p></div>
+      <div class="info-card-content">${details}<p class="note">${currentLang==='ar'?'صفحة':'Page'} ${s.source_page||''}</p></div>
     </div>`;
   }).join('');
   container.dataset.loaded = '1';
 }
 
-/* ================= Pediatric ================= */
+/* ===== Pediatric ===== */
 function renderPediatric(){
   const isAr = currentLang === 'ar';
   document.getElementById('pediatric-list').innerHTML = `
@@ -576,7 +500,7 @@ function renderPediatric(){
     </div>`;
 }
 
-/* ================= Search ================= */
+/* ===== Search ===== */
 function setupSearch(){
   const input = document.getElementById('search');
   const dropdown = document.getElementById('search-dropdown');
@@ -615,12 +539,11 @@ function setupSearch(){
   });
 }
 
-/* ================= Init ================= */
+/* ===== Init ===== */
 document.addEventListener('DOMContentLoaded', async () => {
   await loadData();
   setupSearch();
 
-  // Home: dynamic sections
   const home = document.getElementById('home-sections');
   const groups = {};
   Object.values(DB.protocols).forEach(p => {
@@ -633,12 +556,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       <ul class="list">
         ${data.items.map(p => `<li><a href="#" onclick="openProtocol('${p.id}');switchView('protocols');return false;">
           <span>${p.title_ar||p.title_en}</span>
-          <span class="page-no">ص ${p.source_page||''}</span>
+          <span class="page-no">${currentLang==='ar'?'ص':'P'} ${p.source_page||''}</span>
         </a></li>`).join('')}
       </ul>
     </div>`).join('');
 
-  // Theme
   const themeBtn = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme') || 'light';
   if(savedTheme==='dark'){ document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent='☀️'; }
@@ -648,11 +570,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); themeBtn.textContent='☀️'; }
   });
 
-  // Lang
   applyLang(currentLang);
   document.getElementById('lang-toggle').addEventListener('click', () => {
     applyLang(currentLang === 'ar' ? 'en' : 'ar');
-    // refresh current active view
     const activeView = document.querySelector('.view.active').id.replace('view-','');
     if(activeView === 'home') location.reload();
     else switchView(activeView);
