@@ -16,100 +16,42 @@
             <div class="version-badge">V6 (2024-2027)</div>
         </div>
         <div class="header-controls">
-            <button id="lang-toggle" class="icon-btn" title="Switch Language">AR</button>
-            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
+            <button id="lang-toggle" class="icon-btn">AR</button>
+            <button id="theme-toggle" class="icon-btn">🌙</button>
         </div>
     </header>
 
     <main class="app-main">
-        <div class="search-container">
-            <input type="text" id="global-search" placeholder="Search protocols, drugs, symptoms..." autocomplete="off">
-            <span class="search-icon">🔍</span>
-            <div id="search-results" class="search-dropdown hidden"></div>
+        <!-- البحث الذكي -->
+        <div class="search-wrapper">
+            <input type="text" id="global-search" class="search-input" placeholder="ابحث عن بروتوكول، دواء، أو مهارة...">
+            <div id="search-results" class="search-results hidden"></div>
         </div>
 
+        <!-- الأزرار الرئيسية -->
         <div class="dashboard-grid">
-            <a href="#protocols-section" class="grid-card">
-                <div class="card-icon">📋</div>
-                <div class="card-title" data-en="EMS Protocols" data-ar="البروتوكولات الطبية">EMS Protocols</div>
-            </a>
-            <a href="algorithm.html?id=algo-cardiac-arrest" class="grid-card">
-                <div class="card-icon">🔄</div>
-                <div class="card-title" data-en="Medical Algorithms" data-ar="الخوارزميات الطبية">Medical Algorithms</div>
-            </a>
-            <a href="drugs.html" class="grid-card">
-                <div class="card-icon">💊</div>
-                <div class="card-title" data-en="Drug Reference" data-ar="دليل الأدوية">Drug Reference</div>
-            </a>
-            <a href="calculator.html" class="grid-card">
-                <div class="card-icon">🧮</div>
-                <div class="card-title" data-en="Dose Calculator" data-ar="حاسبة الجرعات">Dose Calculator</div>
-            </a>
-            <a href="pediatric.html" class="grid-card">
-                <div class="card-icon">👶</div>
-                <div class="card-title" data-en="Pediatric Reference" data-ar="دليل الأطفال">Pediatric Reference</div>
-            </a>
-            <a href="#" class="grid-card">
-                <div class="card-icon">🩺</div>
-                <div class="card-title" data-en="Procedures" data-ar="الإجراءات الطبية">Procedures</div>
-            </a>
-            <a href="#" class="grid-card">
-                <div class="card-icon">⭐</div>
-                <div class="card-title" data-en="Favorites" data-ar="المفضلة">Favorites</div>
-            </a>
-            <a href="#" class="grid-card">
-                <div class="card-icon">🕒</div>
-                <div class="card-title" data-en="Recently Viewed" data-ar="شوهد حديثاً">Recently Viewed</div>
-            </a>
+            <a href="#sections" class="grid-card"><div class="card-icon">📋</div><div class="card-title">EMS Protocols</div></a>
+            <a href="algorithm.html" class="grid-card"><div class="card-icon">🔄</div><div class="card-title">Medical Algorithms</div></a>
+            <a href="drugs.html" class="grid-card"><div class="card-icon">💊</div><div class="card-title">Drug Reference</div></a>
+            <a href="calculator.html" class="grid-card"><div class="card-icon">🧮</div><div class="card-title">Dose Calculator</div></a>
+            <a href="pediatric.html" class="grid-card"><div class="card-icon">👶</div><div class="card-title">Pediatric Reference</div></a>
+            <a href="skills.html" class="grid-card"><div class="card-icon">🩺</div><div class="card-title">Procedures & Skills</div></a>
         </div>
 
-        <!-- قسم عرض الأقسام (Sections) للوصول السريع -->
-        <div id="protocols-section" class="sections-container">
-            <h2 class="section-title">Medical Sections</h2>
-            <div id="sections-list" class="sections-list">
-                <!-- سيتم ملؤها بواسطة JS -->
-                <div class="loading-spinner">Loading Sections...</div>
-            </div>
-        </div>
+        <!-- الأقسام الديناميكية (تتملي من ملفات JSON) -->
+        <div id="sections-container"></div>
     </main>
 
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active"><span class="nav-icon">🏠</span>Home</a>
+        <a href="protocols.html" class="nav-item"><span class="nav-icon">📋</span>Protocols</a>
+        <a href="drugs.html" class="nav-item"><span class="nav-icon">💊</span>Drugs</a>
+        <a href="skills.html" class="nav-item"><span class="nav-icon">🩺</span>Skills</a>
+        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span>About</a>
+    </nav>
+
     <script src="js/app.js"></script>
-    <script src="js/search.js"></script>
-    <script>
-        // سكربت ديناميكي لعرض الأقسام والبروتوكولات من ملف protocols.json
-        document.addEventListener('DOMContentLoaded', async () => {
-            try {
-                const res = await fetch('data/protocols.json');
-                const data = await res.json();
-                const container = document.getElementById('sections-list');
-                
-                // مسح المحتوى القديم
-                container.innerHTML = '';
-
-                // المرور على كل الأقسام (Medical, Cardiac, Skills...)
-                data.sections.forEach(sec => {
-                    // لا تعرض القسم إذا كان فارغاً (ليس فيه بروتوكولات)
-                    if (sec.protocols.length === 0) return; 
-
-                    const secDiv = document.createElement('div');
-                    secDiv.className = 'section-card';
-                    
-                    // بناء قائمة البروتوكولات داخل القسم
-                    let protocolsHtml = sec.protocols.map(p => 
-                        `<li><a href="protocol.html?id=${p.id}">${p.title_en} (Page ${p.source_page})</a></li>`
-                    ).join('');
-
-                    secDiv.innerHTML = `
-                        <h3>${sec.icon} ${sec.title_en}</h3>
-                        <ul>${protocolsHtml}</ul>
-                    `;
-                    container.appendChild(secDiv);
-                });
-            } catch(e) { 
-                console.error("Error loading sections:", e); 
-                document.getElementById('sections-list').innerHTML = '<p style="color:red;">Error loading data. Please check data/protocols.json</p>';
-            }
-        });
-    </script>
+    <script src="js/main-renderer.js"></script>
 </body>
 </html>
