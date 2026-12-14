@@ -19,16 +19,16 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
-  font-family:'Cairo','Inter',sans-serif; background:var(--bg); color:var(--text);
-  font-size:16px; line-height:1.8; min-height:100vh; padding-bottom:90px; transition:.3s;
+  font-family:'Cairo','Inter',sans-serif;background:var(--bg);color:var(--text);
+  font-size:16px;line-height:1.8;min-height:100vh;padding-bottom:90px;transition:.3s;
 }
 body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
 .app-header{
   background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-  color:#fff; padding:16px 20px; display:flex; justify-content:space-between;
-  align-items:center; position:sticky; top:0; z-index:100;
+  color:#fff;padding:16px 20px;display:flex;justify-content:space-between;
+  align-items:center;position:sticky;top:0;z-index:100;
 }
-.logo{font-weight:800;font-size:1.4rem;letter-spacing:.5px}
+.logo{font-weight:800;font-size:1.4rem}
 .badge{background:var(--accent);color:#000;font-size:.8rem;padding:4px 12px;border-radius:20px;font-weight:700;display:inline-block;margin-top:4px}
 .icon-btn{
   background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
@@ -43,7 +43,7 @@ body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
 .search-dropdown{
   position:absolute;top:110%;left:0;width:100%;background:var(--surface);
   border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.18);
-  max-height:400px;overflow-y:auto;border:1px solid var(--border);display:none;
+  max-height:400px;overflow-y:auto;border:1px solid var(--border);display:none;z-index:60;
 }
 .search-dropdown.show{display:block}
 .search-item{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
@@ -110,10 +110,10 @@ body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 22px}
 .btn-no{background:#DC2626;color:#fff;flex:1}
 .btn-back{background:var(--bg);color:var(--text);margin:16px 20px;display:inline-block}
 .btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;margin-top:12px;display:block;text-align:center;text-decoration:none}
-.drug-card{background:var(--surface);border-radius:var(--radius);padding:20px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
-.drug-card h4{color:var(--primary);font-size:1.3rem;margin-bottom:6px}
-.drug-card .class{font-size:.95rem;color:var(--muted);margin-bottom:10px;font-weight:600}
-.drug-card p{font-size:1rem;margin-bottom:8px;line-height:1.7}
+.drug-list-item{background:var(--surface);border-radius:12px;padding:16px 20px;margin:0 20px 10px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.drug-list-item:active{background:var(--bg)}
+.drug-list-item h4{color:var(--primary);font-size:1.1rem;margin-bottom:2px}
+.drug-list-item .class{font-size:.85rem;color:var(--muted)}
 .about-card{background:var(--surface);border-radius:var(--radius);padding:28px 22px;margin:20px;text-align:center;box-shadow:var(--shadow);border-top:5px solid var(--accent);}
 .about-name{font-size:1.5rem;font-weight:800;color:var(--primary);margin:14px 0}
 .message{background:var(--bg);padding:18px;border-radius:12px;margin-top:16px;line-height:2;font-size:1rem}
@@ -122,6 +122,10 @@ body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 22px}
 table.peds{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
 table.peds th,table.peds td{border:1px solid var(--border);padding:10px 8px;text-align:center}
 table.peds th{background:var(--primary);color:#fff;font-weight:700}
+.calc-wrap{margin:0 20px 20px;background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.calc-wrap label{display:block;font-weight:700;margin:10px 0 4px;color:var(--primary)}
+.calc-wrap input,.calc-wrap select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem}
+.calc-result{margin-top:16px;padding:16px;background:var(--bg);border-radius:12px;border-right:4px solid var(--accent);font-size:1.05rem;line-height:1.8}
 </style>
 </head>
 <body>
@@ -149,7 +153,7 @@ table.peds th{background:var(--primary);color:#fff;font-weight:700}
       <div class="card" onclick="switchView('drugs')"><div class="card-icon">💊</div><div class="card-title" data-i18n="drugs">دليل الأدوية</div></div>
       <div class="card" onclick="switchView('skills')"><div class="card-icon">🩺</div><div class="card-title" data-i18n="skills">المهارات</div></div>
       <div class="card" onclick="switchView('algorithms')"><div class="card-icon">🔄</div><div class="card-title" data-i18n="algorithms">الخوارزميات</div></div>
-      <div class="card" onclick="switchView('pediatric')"><div class="card-icon">👶</div><div class="card-title" data-i18n="pediatric">الأطفال</div></div>
+      <div class="card" onclick="switchView('calculator')"><div class="card-icon">🧮</div><div class="card-title" data-i18n="calculator">حاسبة الجرعات</div></div>
       <div class="card" onclick="switchView('about')"><div class="card-icon">ℹ️</div><div class="card-title" data-i18n="about">عن التطبيق</div></div>
     </div>
   </div>
@@ -158,7 +162,7 @@ table.peds th{background:var(--primary);color:#fff;font-weight:700}
   <div id="view-drugs" class="view"><div id="drugs-list" class="loading">جاري التحميل...</div></div>
   <div id="view-skills" class="view"><div id="skills-list" class="loading">جاري التحميل...</div></div>
   <div id="view-algorithms" class="view"><div id="algorithms-list"></div></div>
-  <div id="view-pediatric" class="view"><div id="pediatric-list"></div></div>
+  <div id="view-calculator" class="view"><div id="calculator-container"></div></div>
   <div id="view-about" class="view">
     <div class="about-card">
       <h2 style="color:var(--primary);">CDAA EMS Medical Protocol</h2>
@@ -183,7 +187,7 @@ table.peds th{background:var(--primary);color:#fff;font-weight:700}
 const I18N = {
   ar: {
     protocols:'البروتوكولات', drugs:'دليل الأدوية', skills:'المهارات', algorithms:'الخوارزميات',
-    pediatric:'الأطفال', about:'عن التطبيق', home:'الرئيسية',
+    calculator:'حاسبة الجرعات', about:'عن التطبيق', home:'الرئيسية',
     loading:'جاري التحميل...', search:'ابحث عن بروتوكول، دواء، أو مهارة...',
     search_empty:'لا توجد نتائج', search_click:'اضغط للانتقال',
     back:'⬅ رجوع', algorithm_start:'ابدأ الخوارزمية', yes:'نعم', no:'لا', next:'التالي',
@@ -198,7 +202,7 @@ const I18N = {
   },
   en: {
     protocols:'Protocols', drugs:'Drug Reference', skills:'Skills', algorithms:'Algorithms',
-    pediatric:'Pediatric', about:'About', home:'Home',
+    calculator:'Dose Calculator', about:'About', home:'Home',
     loading:'Loading...', search:'Search protocol, drug, or skill...',
     search_empty:'No results', search_click:'Tap to open',
     back:'⬅ Back', algorithm_start:'Start Algorithm', yes:'Yes', no:'No', next:'Next',
@@ -261,10 +265,10 @@ function switchView(view){
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
   window.scrollTo(0,0);
   if(view==='protocols' && !document.getElementById('protocols-list').dataset.loaded) renderProtocols();
-  if(view==='drugs' && !document.getElementById('drugs-list').dataset.loaded) renderDrugs();
+  if(view==='drugs' && !document.getElementById('drugs-list').dataset.loaded) renderDrugsList();
   if(view==='skills' && !document.getElementById('skills-list').dataset.loaded) renderSkills();
   if(view==='algorithms') renderAlgorithms();
-  if(view==='pediatric') renderPediatric();
+  if(view==='calculator') renderCalculator();
 }
 
 function renderList(arr){
@@ -420,30 +424,53 @@ function renderAlgoStep(){
 }
 function nextAlgo(n){ algoState.history.push(algoState.step); algoState.step = n; renderAlgoStep(); }
 
-/* ===== Drugs ===== */
-function renderDrugs(){
+/* ===== Drugs (Dynamic List + Details) ===== */
+function renderDrugsList(){
   const container = document.getElementById('drugs-list');
   const list = Object.values(DB.drugs);
   if(!list.length){ container.innerHTML = `<p class="loading">${t('loading')}</p>`; return; }
-  container.innerHTML = list.map(d => {
-    const skip = ['id','generic_name','class','page_ref'];
-    let details = '';
-    Object.keys(d).forEach(k => {
-      if(skip.includes(k)) return;
-      let val = d[k];
-      if(!val || (Array.isArray(val) && !val.length)) return;
-      if(Array.isArray(val)) details += `<p><span class="label">${k.replace(/_/g,' ')}:</span> ${val.join(', ')}</p>`;
-      else if(typeof val === 'object') details += `<p><span class="label">${k.replace(/_/g,' ')}:</span> ${JSON.stringify(val)}</p>`;
-      else details += `<p><span class="label">${k.replace(/_/g,' ')}:</span> ${val}</p>`;
-    });
-    return `<div class="drug-card">
-      <h4>${d.generic_name}</h4>
-      <div class="class">${d.class||''}</div>
-      ${details}
-      <p class="note">${currentLang==='ar'?'صفحة':'Page'} ${d.page_ref||''}</p>
-    </div>`;
-  }).join('');
+  container.innerHTML = list.map(d => `
+    <div class="drug-list-item" onclick="openDrug('${d.id}')">
+      <div>
+        <h4>${d.generic_name}</h4>
+        <div class="class">${d.class||''}</div>
+      </div>
+      <span class="page-no">${currentLang==='ar'?'ص':'P'} ${d.page_ref||''}</span>
+    </div>
+  `).join('');
   container.dataset.loaded = '1';
+}
+
+function openDrug(id){
+  const d = DB.drugs[id];
+  if(!d) return;
+  const container = document.getElementById('drugs-list');
+  const skip = ['id','generic_name','class','page_ref'];
+  let sections = '';
+  Object.keys(d).forEach(k => {
+    if(skip.includes(k)) return;
+    let val = d[k];
+    if(!val || (Array.isArray(val) && !val.length)) return;
+    let content;
+    if(Array.isArray(val)) content = `<ul>${val.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    else if(typeof val === 'object') content = `<pre style="white-space:pre-wrap;font-size:.95rem;">${JSON.stringify(val,null,2)}</pre>`;
+    else content = `<p>${val}</p>`;
+    sections += `<div class="info-card" onclick="toggleCard(this)">
+      <div class="info-card-header"><span>${k.replace(/_/g,' ')}</span><span class="arrow">+</span></div>
+      <div class="info-card-content">${content}</div>
+    </div>`;
+  });
+  container.innerHTML = `
+    <button class="btn btn-back" onclick="renderDrugsList()">${t('back')}</button>
+    <div class="protocol-header">
+      <div class="protocol-title-ar">${d.generic_name}</div>
+      <div class="protocol-title-en">${d.class||''}</div>
+      <div class="protocol-meta">
+        <span class="meta-badge">📄 ${currentLang==='ar'?'صفحة':'Page'} ${d.page_ref||''}</span>
+      </div>
+    </div>
+    ${sections}
+  `;
 }
 
 /* ===== Skills ===== */
@@ -470,24 +497,38 @@ function renderSkills(){
   container.dataset.loaded = '1';
 }
 
-/* ===== Pediatric ===== */
-function renderPediatric(){
-  const isAr = currentLang === 'ar';
-  document.getElementById('pediatric-list').innerHTML = `
-    <div class="section">
-      <div class="section-title">👶 ${isAr?'جداول الأطفال (Color Coding)':'Pediatric Color Coding'}</div>
-      <p class="note">${isAr?'الجرعات تعتمد على الوزن - راجع الجداول الكاملة في البروتوكول.':'Weight-based doses - see full tables in protocol.'}</p>
-      <table class="peds">
-        <tr><th>${isAr?'اللون':'Color'}</th><th>${isAr?'الوزن':'Weight'}</th><th>ETT</th><th>Adrenaline</th></tr>
-        <tr><td>${isAr?'رمادي':'Gray'}</td><td>3-5 kg</td><td>2.5-3.5</td><td>0.04 mg</td></tr>
-        <tr><td>${isAr?'وردي':'Pink'}</td><td>6-7 kg</td><td>3.5</td><td>0.065 mg</td></tr>
-        <tr><td>${isAr?'أحمر':'Red'}</td><td>8-9 kg</td><td>3.5-4.0</td><td>0.085 mg</td></tr>
-        <tr><td>${isAr?'أرجواني':'Purple'}</td><td>10-11 kg</td><td>4</td><td>0.105 mg</td></tr>
-        <tr><td>${isAr?'أصفر':'Yellow'}</td><td>12-14 kg</td><td>4.5</td><td>0.13 mg</td></tr>
-        <tr><td>${isAr?'أبيض':'White'}</td><td>15-18 kg</td><td>5</td><td>0.165 mg</td></tr>
-        <tr><td>${isAr?'أخضر':'Green'}</td><td>19-22 kg</td><td>5.5</td><td>0.2 mg</td></tr>
-      </table>
-    </div>`;
+/* ===== Calculator ===== */
+function renderCalculator(){
+  const c = document.getElementById('calculator-container');
+  const drugs = Object.values(DB.drugs);
+  c.innerHTML = `
+    <div class="section-title" style="margin:20px 20px 0;">🧮 ${t('calculator')}</div>
+    <div class="calc-wrap">
+      <label for="calc-drug">${currentLang==='ar'?'اختر الدواء':'Select Drug'}</label>
+      <select id="calc-drug">
+        ${drugs.map(d=>`<option value="${d.id}">${d.generic_name}</option>`).join('')}
+      </select>
+      <label for="calc-weight">${currentLang==='ar'?'وزن المريض (كجم)':'Patient Weight (kg)'}</label>
+      <input type="number" id="calc-weight" placeholder="e.g. 20">
+      <button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="doCalc()">${currentLang==='ar'?'احسب الجرعة':'Calculate Dose'}</button>
+      <div id="calc-result" class="calc-result" style="display:none;"></div>
+    </div>
+  `;
+}
+function doCalc(){
+  const drugId = document.getElementById('calc-drug').value;
+  const weight = parseFloat(document.getElementById('calc-weight').value);
+  const result = document.getElementById('calc-result');
+  const d = DB.drugs[drugId];
+  if(!d){ result.style.display='none'; return; }
+  result.style.display='block';
+  result.innerHTML = `
+    <p><strong>${d.generic_name}</strong></p>
+    <p><strong>${currentLang==='ar'?'جرعة البالغين':'Adult Dose'}:</strong> ${d.adult_dose||'-'}</p>
+    <p><strong>${currentLang==='ar'?'جرعة الأطفال':'Pediatric Dose'}:</strong> ${d.pediatric_dose||'-'}</p>
+    <p><strong>${currentLang==='ar'?'الطريق':'Route'}:</strong> ${d.route||'-'}</p>
+    <p class="note">${currentLang==='ar'?'المرجع: صفحة':'Reference: Page'} ${d.page_ref||''}</p>
+  `;
 }
 
 /* ===== Search ===== */
@@ -505,7 +546,7 @@ function setupSearch(){
     });
     Object.values(DB.drugs).forEach(d => {
       if((d.generic_name||'').toLowerCase().includes(q))
-        results.push({title:d.generic_name, type: currentLang==='ar'?'دواء':'Drug', action:()=>switchView('drugs')});
+        results.push({title:d.generic_name, type: currentLang==='ar'?'دواء':'Drug', action:()=>{switchView('drugs'); openDrug(d.id);}});
     });
     Object.values(DB.skills).forEach(s => {
       const title = currentLang==='ar' ? (s.title_ar||s.title_en) : s.title_en;
@@ -550,10 +591,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     applyLang(currentLang === 'ar' ? 'en' : 'ar');
     const activeView = document.querySelector('.view.active').id.replace('view-','');
     if(activeView === 'protocols'){ document.getElementById('protocols-list').dataset.loaded=''; renderProtocols(); }
-    else if(activeView === 'drugs'){ renderDrugs(); }
+    else if(activeView === 'drugs'){ renderDrugsList(); }
     else if(activeView === 'skills'){ renderSkills(); }
     else if(activeView === 'algorithms'){ renderAlgorithms(); }
-    else if(activeView === 'pediatric'){ renderPediatric(); }
+    else if(activeView === 'calculator'){ renderCalculator(); }
   });
 });
 </script>
