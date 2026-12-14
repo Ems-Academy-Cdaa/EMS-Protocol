@@ -1,601 +1,694 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>CDAA EMS Medical Protocol V6</title>
-<meta name="theme-color" content="#005A8C">
-<link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --primary:#005A8C; --primary-dark:#003d5c; --accent:#C5A059;
-  --bg:#F4F7F9; --surface:#FFFFFF; --text:#1A1A1A; --muted:#6B7280;
-  --border:#E5E7EB; --shadow:0 4px 12px rgba(0,0,0,.06); --radius:16px;
-}
-[data-theme="dark"]{
-  --bg:#0F172A; --surface:#1E293B; --text:#F1F5F9; --muted:#94A3B8;
-  --border:#334155; --shadow:0 4px 12px rgba(0,0,0,.4); --primary:#38BDF8;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{
-  font-family:'Cairo','Inter',sans-serif;background:var(--bg);color:var(--text);
-  font-size:16px;line-height:1.8;min-height:100vh;padding-bottom:90px;transition:.3s;
-}
-body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
-.app-header{
-  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-  color:#fff;padding:16px 20px;display:flex;justify-content:space-between;
-  align-items:center;position:sticky;top:0;z-index:100;
-}
-.logo{font-weight:800;font-size:1.4rem}
-.badge{background:var(--accent);color:#000;font-size:.8rem;padding:4px 12px;border-radius:20px;font-weight:700;display:inline-block;margin-top:4px}
-.icon-btn{
-  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
-  color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;margin-left:6px;
-}
-.search-wrap{margin:18px 20px;position:relative;z-index:50}
-.search-input{
-  width:100%;padding:16px 20px;border-radius:var(--radius);
-  border:1px solid var(--border);background:var(--surface);color:var(--text);
-  font-size:1.05rem;box-shadow:var(--shadow);outline:none;
-}
-.search-dropdown{
-  position:absolute;top:110%;left:0;width:100%;background:var(--surface);
-  border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.18);
-  max-height:400px;overflow-y:auto;border:1px solid var(--border);display:none;z-index:60;
-}
-.search-dropdown.show{display:block}
-.search-item{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
-.search-item-title{font-weight:700;font-size:1rem}
-.search-item-meta{font-size:.8rem;color:var(--muted)}
-.badge-type{background:var(--primary);color:#fff;padding:4px 12px;border-radius:8px;font-size:.75rem;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 20px 20px}
-.card{
-  background:var(--surface);border-radius:var(--radius);padding:24px 14px;
-  text-align:center;text-decoration:none;color:var(--text);
-  box-shadow:var(--shadow);border:1px solid var(--border);cursor:pointer;
-}
-.card:active{transform:scale(.96)}
-.card-icon{font-size:2.6rem;margin-bottom:10px}
-.card-title{font-weight:700;font-size:1rem}
-.section{background:var(--surface);border-radius:var(--radius);padding:20px;margin:0 20px 18px;box-shadow:var(--shadow);border:1px solid var(--border);}
-.section-title{color:var(--primary);font-size:1.2rem;font-weight:800;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:10px}
-.list{list-style:none}
-.list li{border-bottom:1px solid var(--border)}
-.list a{display:flex;justify-content:space-between;align-items:center;padding:16px 6px;text-decoration:none;color:var(--text);font-weight:600;font-size:1.05rem}
-.page-no{color:var(--muted);font-size:.85rem}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;width:100%;background:var(--surface);
-  border-top:1px solid var(--border);display:flex;justify-content:space-around;
-  padding:10px 0 14px;z-index:300;box-shadow:0 -2px 12px rgba(0,0,0,.08);
-}
-.nav-item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;flex:1}
-.nav-item.active{color:var(--primary)}
-.nav-icon{font-size:1.5rem;margin-bottom:3px}
-.protocol-header{background:var(--surface);border-radius:var(--radius);padding:22px;margin:16px 20px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center;}
-.protocol-title-ar{font-size:1.6rem;font-weight:800;color:var(--primary);margin-bottom:6px;line-height:1.4}
-.protocol-title-en{font-size:1.15rem;font-weight:600;color:var(--muted);margin-bottom:12px}
-.protocol-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.meta-badge{background:var(--bg);color:var(--text);padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:600;border:1px solid var(--border)}
-.provider-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-.provider-badge{padding:10px 18px;border-radius:12px;font-weight:800;font-size:.95rem;cursor:pointer;border:2px solid transparent;transition:.2s;display:flex;align-items:center;gap:6px}
-.provider-badge.emt{background:#E0F2FE;color:#0369A1}
-.provider-badge.aemt{background:#FEF3C7;color:#92400E}
-.provider-badge.paramedic{background:#FEE2E2;color:#991B1B}
-.provider-badge.active{border-color:var(--primary);transform:scale(1.05)}
-[data-theme="dark"] .provider-badge.emt{background:#0C4A6E;color:#BAE6FD}
-[data-theme="dark"] .provider-badge.aemt{background:#78350F;color:#FDE68A}
-[data-theme="dark"] .provider-badge.paramedic{background:#7F1D1D;color:#FECACA}
-.info-card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
-.info-card-header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.15rem;color:var(--accent);cursor:pointer}
-.info-card-header .icon{font-size:1.3rem;margin-left:8px}
-.info-card-header .arrow{font-size:1.4rem;font-weight:800;color:var(--primary)}
-.info-card-content{max-height:0;overflow:hidden;transition:max-height .3s ease;margin-top:0}
-.info-card.open .info-card-content{max-height:4000px;margin-top:14px}
-.info-card-content ul{padding:8px 22px 8px 0}
-body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 22px}
-.info-card-content li{margin-bottom:10px;line-height:1.8;font-size:1.05rem;color:var(--text)}
-.info-card-content p{margin-bottom:10px;font-size:1.05rem;line-height:1.8;color:var(--text)}
-.info-card-content h4{color:var(--primary);margin:14px 0 8px;font-size:1.05rem}
-.med-item{background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-size:1rem}
-.med-item strong{color:var(--primary)}
-.algo-step{background:var(--surface);border-radius:var(--radius);padding:22px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
-.algo-step p{font-size:1.08rem;line-height:1.8;margin-bottom:12px}
-.algo-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:1rem}
-.btn-primary{background:var(--primary);color:#fff}
-.btn-gold{background:var(--accent);color:#000}
-.btn-yes{background:#10B981;color:#fff;flex:1}
-.btn-no{background:#DC2626;color:#fff;flex:1}
-.btn-back{background:var(--bg);color:var(--text);margin:16px 20px;display:inline-block}
-.btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;margin-top:12px;display:block;text-align:center;text-decoration:none}
-.drug-list-item{background:var(--surface);border-radius:12px;padding:16px 20px;margin:0 20px 10px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
-.drug-list-item:active{background:var(--bg)}
-.drug-list-item h4{color:var(--primary);font-size:1.1rem;margin-bottom:2px}
-.drug-list-item .class{font-size:.85rem;color:var(--muted)}
-.about-card{background:var(--surface);border-radius:var(--radius);padding:28px 22px;margin:20px;text-align:center;box-shadow:var(--shadow);border-top:5px solid var(--accent);}
-.about-name{font-size:1.5rem;font-weight:800;color:var(--primary);margin:14px 0}
-.message{background:var(--bg);padding:18px;border-radius:12px;margin-top:16px;line-height:2;font-size:1rem}
-.view{display:none} .view.active{display:block}
-.loading{text-align:center;padding:50px;color:var(--primary);font-weight:700;font-size:1.1rem}
-table.peds{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
-table.peds th,table.peds td{border:1px solid var(--border);padding:10px 8px;text-align:center}
-table.peds th{background:var(--primary);color:#fff;font-weight:700}
-.calc-wrap{margin:0 20px 20px;background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
-.calc-wrap label{display:block;font-weight:700;margin:10px 0 4px;color:var(--primary)}
-.calc-wrap input,.calc-wrap select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem}
-.calc-result{margin-top:16px;padding:16px;background:var(--bg);border-radius:12px;border-right:4px solid var(--accent);font-size:1.05rem;line-height:1.8}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123B5D">
+  <meta name="description" content="CDAA EMS - Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©">
+  <title>CDAA EMS | Ø§Ù„Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø·Ø¨ÙŠ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light;
+      --navy:#123B5D;--navy-2:#0D2E49;--teal:#087E8B;--teal-soft:#E8F5F5;
+      --gold:#D5AE67;--bg:#F4F7FA;--surface:#FFFFFF;--surface-2:#F8FAFC;
+      --text:#172B3A;--muted:#647587;--border:#E2E9EF;--danger:#B84242;
+      --success:#18845B;--shadow:0 10px 30px rgba(18,59,93,.08);
+      --radius:18px;--header-height:76px;
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;--navy:#0B263B;--navy-2:#071D2D;--teal:#40B7BE;--teal-soft:#173A40;
+      --gold:#D5AE67;--bg:#0C1822;--surface:#142532;--surface-2:#1A303F;
+      --text:#EAF1F5;--muted:#A7B7C4;--border:#29404E;--danger:#F07A7A;
+      --success:#58C99A;--shadow:0 10px 30px rgba(0,0,0,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-serif;line-height:1.65;min-height:100vh}
+    body[dir="ltr"]{font-family:"Inter","Cairo",sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .app-header{position:sticky;top:0;z-index:50;background:linear-gradient(115deg,var(--navy-2),var(--navy));color:#fff;box-shadow:0 5px 22px rgba(8,35,55,.18)}
+    .header-inner{max-width:1180px;margin:auto;min-height:var(--header-height);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-mark{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:23px;flex:none}
+    .brand-name{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:.3px}
+    .brand-sub{font-size:11px;color:rgba(255,255,255,.72);margin-top:4px}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .header-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}
+    .header-btn:hover{background:rgba(255,255,255,.19)}
+    .version{font-size:11px;color:#F3D9A8;border:1px solid rgba(213,174,103,.45);padding:5px 9px;border-radius:30px;white-space:nowrap}
+    .page-shell{max-width:1180px;margin:0 auto;padding:24px 22px 110px}
+    .welcome{position:relative;overflow:hidden;border-radius:24px;padding:27px 30px;background:linear-gradient(120deg,#123B5D,#17627A);color:#fff;box-shadow:var(--shadow);margin-bottom:22px}
+    .welcome:after{content:"âœš";position:absolute;font-size:180px;line-height:1;opacity:.055;inset-inline-end:35px;top:-35px}
+    .welcome h1{font-size:clamp(22px,3vw,30px);margin:0 0 5px;font-weight:800;position:relative}
+    .welcome p{margin:0;color:rgba(255,255,255,.78);font-size:14px;position:relative}
+    .search-wrap{position:relative;margin:20px 0 26px}
+    .search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 16px;box-shadow:var(--shadow)}
+    .search-icon{font-size:19px;color:var(--teal)}
+    .search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:13px 0;font-size:15px}
+    .search-results{position:absolute;z-index:30;top:calc(100% + 8px);inset-inline:0;background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);max-height:360px;overflow:auto;display:none}
+    .search-results.show{display:block}
+    .search-result{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer}
+    .search-result:last-child{border-bottom:0}
+    .search-result:hover{background:var(--surface-2)}
+    .result-title{font-weight:700;font-size:14px}
+    .result-meta{font-size:11px;color:var(--muted)}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}
+    .section-heading h2{font-size:18px;margin:0;font-weight:800}
+    .section-heading span{font-size:12px;color:var(--muted)}
+    .home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .home-card{position:relative;text-align:start;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:19px;min-height:148px;box-shadow:0 4px 15px rgba(18,59,93,.035);transition:.2s;overflow:hidden;color:var(--text)}
+    .home-card:hover{transform:translateY(-3px);border-color:rgba(8,126,139,.45);box-shadow:var(--shadow)}
+    .home-card .card-icon{width:43px;height:43px;border-radius:13px;background:var(--teal-soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+    .home-card h3{font-size:15px;margin:0 0 4px;font-weight:800}
+    .home-card p{font-size:12px;color:var(--muted);margin:0}
+    .home-card .arrow{position:absolute;inset-inline-end:17px;top:20px;color:var(--muted);font-size:18px}
+    .quick-strip{display:flex;flex-wrap:wrap;gap:9px}
+    .quick-chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700}
+    .quick-chip:hover{border-color:var(--teal);color:var(--teal)}
+    .view{display:none;animation:fadeIn .2s ease}
+    .view.active{display:block}
+    @keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .view-top{display:flex;align-items:center;gap:12px;margin:4px 0 20px}
+    .back-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:8px 13px;font-weight:700}
+    .view-top h1{font-size:22px;margin:0;font-weight:800}
+    .view-top p{font-size:12px;color:var(--muted);margin:2px 0 0}
+    .list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .list-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:13px}
+    .list-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+    .list-icon{width:42px;height:42px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;font-size:20px;flex:none}
+    .list-main{min-width:0;flex:1}
+    .list-main strong{display:block;font-size:14px}
+    .list-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .list-arrow{color:var(--muted);font-size:18px}
+    .group-title{font-size:15px;font-weight:800;margin:24px 0 11px;display:flex;align-items:center;gap:9px}
+    .group-title:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--gold)}
+    .detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+    .detail-title{font-size:22px;font-weight:800;margin:0 0 12px}
+    .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .meta-pill{background:var(--surface-2);border:1px solid var(--border);padding:5px 10px;border-radius:30px;font-size:11px;color:var(--muted)}
+    .provider-wrap{padding:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:15px;margin:15px 0}
+    .provider-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:9px}
+    .provider-buttons{display:flex;flex-wrap:wrap;gap:8px}
+    .provider-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:700}
+    .provider-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .content-section{border:1px solid var(--border);border-radius:14px;margin:12px 0;overflow:hidden;background:var(--surface)}
+    .content-section summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2)}
+    .content-section summary::-webkit-details-marker{display:none}
+    .content-section summary:after{content:"ï¼‹";color:var(--teal);font-size:18px}
+    .content-section[open] summary:after{content:"âˆ’"}
+    .section-content{padding:15px 17px;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+    .section-content p{margin:0 0 9px}
+    .section-content ul{padding-inline-start:22px;margin:4px 0}
+    .section-content li{margin:4px 0}
+    .field-label{font-weight:800;color:var(--teal);display:block;margin:10px 0 3px}
+    .data-value{white-space:pre-wrap}
+    .empty-state,.loading-state,.error-state{padding:30px;text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:13px}
+    .error-state{color:var(--danger)}
+    .calculator-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:720px;box-shadow:var(--shadow)}
+    .form-row{margin:0 0 15px}
+    .form-row label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+    .form-control{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);outline:none}
+    .form-control:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,126,139,.12)}
+    .primary-btn{border:0;background:var(--teal);color:white;border-radius:12px;padding:11px 18px;font-weight:800}
+    .primary-btn:hover{filter:brightness(.95)}
+    .result-box{display:none;margin-top:17px;padding:16px;background:var(--teal-soft);border:1px solid rgba(8,126,139,.2);border-radius:14px}
+    .result-box.show{display:block}
+    .result-box h3{margin:0 0 10px;font-size:15px}
+    .result-line{padding:6px 0;border-bottom:1px solid rgba(8,126,139,.15);font-size:13px}
+    .result-line:last-child{border-bottom:0}
+    .algorithm-step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:12px 0}
+    .step-count{font-size:11px;color:var(--teal);font-weight:800}
+    .step-question{font-size:18px;font-weight:800;margin:8px 0 16px}
+    .step-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .step-actions button{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:11px;padding:9px 16px;font-weight:700}
+    .step-actions button.primary{background:var(--teal);border-color:var(--teal);color:white}
+    .algorithm-note{padding:12px 14px;background:var(--teal-soft);border-radius:12px;margin-top:12px;font-size:13px}
+    .about-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
+    .about-mark{width:64px;height:64px;background:var(--teal-soft);border-radius:18px;display:grid;place-items:center;font-size:30px;margin-bottom:14px}
+    .about-card h2{margin:0 0 8px;font-size:20px}
+    .about-card p{color:var(--muted);font-size:13px}
+    .bottom-nav{position:fixed;z-index:40;bottom:0;inset-inline:0;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -5px 20px rgba(18,59,93,.06);padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .nav-inner{width:100%;max-width:700px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+    .nav-item{border:0;background:transparent;color:var(--muted);padding:5px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700}
+    .nav-item .nav-icon{font-size:19px;line-height:1.4}
+    .nav-item.active{color:var(--teal);background:var(--teal-soft)}
+    .footer-note{text-align:center;color:var(--muted);font-size:10px;margin:25px 0 0}
+    .hidden{display:none!important}
+    @media(max-width:760px){
+      .header-inner{padding:10px 14px}.brand-name{font-size:16px}.brand-sub{font-size:10px}
+      .version{display:none}.page-shell{padding:17px 14px 105px}
+      .welcome{padding:22px 20px;border-radius:19px}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .home-card{padding:15px;min-height:140px}.home-card .card-icon{width:39px;height:39px}
+      .list-grid{grid-template-columns:1fr}.detail-panel{padding:16px}.detail-title{font-size:19px}
+    }
+    @media(max-width:390px){
+      .header-btn{padding:7px 9px;font-size:11px}.brand-mark{width:40px;height:40px}
+      .home-card h3{font-size:13px}.home-card p{font-size:11px}
+    }
+  </style>
 </head>
-<body>
-
-<header class="app-header">
-  <div>
-    <div class="logo">CDAA EMS</div>
-    <span class="badge">V6 (2024-2027)</span>
-  </div>
-  <div>
-    <button id="lang-toggle" class="icon-btn">EN</button>
-    <button id="theme-toggle" class="icon-btn">🌙</button>
-  </div>
-</header>
-
-<div class="search-wrap">
-  <input type="text" id="search" class="search-input" placeholder="ابحث عن بروتوكول، دواء، أو مهارة..." autocomplete="off">
-  <div id="search-dropdown" class="search-dropdown"></div>
-</div>
-
-<main>
-  <div id="view-home" class="view active">
-    <div class="grid">
-      <div class="card" onclick="switchView('protocols')"><div class="card-icon">📋</div><div class="card-title" data-i18n="protocols">البروتوكولات</div></div>
-      <div class="card" onclick="switchView('drugs')"><div class="card-icon">💊</div><div class="card-title" data-i18n="drugs">دليل الأدوية</div></div>
-      <div class="card" onclick="switchView('skills')"><div class="card-icon">🩺</div><div class="card-title" data-i18n="skills">المهارات</div></div>
-      <div class="card" onclick="switchView('algorithms')"><div class="card-icon">🔄</div><div class="card-title" data-i18n="algorithms">الخوارزميات</div></div>
-      <div class="card" onclick="switchView('calculator')"><div class="card-icon">🧮</div><div class="card-title" data-i18n="calculator">حاسبة الجرعات</div></div>
-      <div class="card" onclick="switchView('about')"><div class="card-icon">ℹ️</div><div class="card-title" data-i18n="about">عن التطبيق</div></div>
+<body dir="rtl">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">âœš</div>
+        <div>
+          <div class="brand-name">CDAA EMS</div>
+          <div class="brand-sub" data-i18n="subtitle">Ø§Ù„Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø·Ø¨ÙŠ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="version">V6 Â· 2024â€“2027</span>
+        <button class="header-btn" id="langToggle" type="button" aria-label="Change language">EN</button>
+        <button class="header-btn" id="themeToggle" type="button" aria-label="Toggle theme">â˜¾</button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div id="view-protocols" class="view"><div id="protocols-list" class="loading">جاري التحميل...</div></div>
-  <div id="view-drugs" class="view"><div id="drugs-list" class="loading">جاري التحميل...</div></div>
-  <div id="view-skills" class="view"><div id="skills-list" class="loading">جاري التحميل...</div></div>
-  <div id="view-algorithms" class="view"><div id="algorithms-list"></div></div>
-  <div id="view-calculator" class="view"><div id="calculator-container"></div></div>
-  <div id="view-about" class="view">
-    <div class="about-card">
-      <h2 style="color:var(--primary);">CDAA EMS Medical Protocol</h2>
-      <p>الإصدار السادس V6 (2024-2027)</p>
-      <div class="about-name" id="about-name">تطوير: سمير العويسي</div>
-      <p id="about-authority">المرجع: هيئة الدفاع المدني والإسعاف - سلطنة عمان</p>
-      <div class="message" id="about-message"></div>
+  <main class="page-shell">
+    <section id="view-home" class="view active">
+      <div class="welcome">
+        <h1 data-i18n="welcomeTitle">Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ CDAA EMS</h1>
+        <p data-i18n="welcomeText">Ù…Ø±Ø¬Ø¹Ùƒ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ Ù„Ù„ÙˆØµÙˆÙ„ Ø§Ù„Ø³Ø±ÙŠØ¹ Ø¥Ù„Ù‰ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª.</p>
+      </div>
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">âŒ•</span>
+          <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Ø§Ø¨Ø­Ø« Ø¹Ù† Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø£Ùˆ Ø¯ÙˆØ§Ø¡ Ø£Ùˆ Ù…Ù‡Ø§Ø±Ø©...">
+        </div>
+        <div id="searchResults" class="search-results" role="listbox"></div>
+      </div>
+      <div class="section-heading">
+        <h2 data-i18n="quickAccess">Ø§Ù„ÙˆØµÙˆÙ„ Ø§Ù„Ø³Ø±ÙŠØ¹</h2>
+        <span data-i18n="chooseSection">Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨</span>
+      </div>
+      <div class="home-grid">
+        <button class="home-card" type="button" onclick="switchView('protocols')">
+          <span class="arrow">â€¹</span><div class="card-icon">ðŸ“‹</div>
+          <h3 data-i18n="protocols">Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª</h3><p data-i18n="protocolsDesc">Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª ÙˆØ§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ©</p>
+        </button>
+        <button class="home-card" type="button" onclick="switchView('drugs')">
+          <span class="arrow">â€¹</span><div class="card-icon">ðŸ’Š</div>
+          <h3 data-i18n="drugs">Ø§Ù„Ø£Ø¯ÙˆÙŠØ©</h3><p data-i18n="drugsDesc">Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠØ©</p>
+        </button>
+        <button class="home-card" type="button" onclick="switchView('skills')">
+          <span class="arrow">â€¹</span><div class="card-icon">ðŸ©º</div>
+          <h3 data-i18n="skills">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª</h3><p data-i18n="skillsDesc">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©</p>
+        </button>
+        <button class="home-card" type="button" onclick="switchView('algorithms')">
+          <span class="arrow">â€¹</span><div class="card-icon">ðŸ”€</div>
+          <h3 data-i18n="algorithms">Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª</h3><p data-i18n="algorithmsDesc">Ù…Ø³Ø§Ø±Ø§Øª ØªÙØ§Ø¹Ù„ÙŠØ© Ù„Ø§ØªØ®Ø§Ø° Ø§Ù„Ù‚Ø±Ø§Ø±</p>
+        </button>
+        <button class="home-card" type="button" onclick="switchView('calculator')">
+          <span class="arrow">â€¹</span><div class="card-icon">ðŸ§®</div>
+          <h3 data-i18n="calculator">Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¬Ø±Ø¹Ø§Øª</h3><p data-i18n="calculatorDesc">Ø¹Ø±Ø¶ Ø§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠØ© Ø­Ø³Ø¨ Ø§Ù„Ø¯ÙˆØ§Ø¡</p>
+        </button>
+        <button class="home-card" type="button" onclick="switchView('about')">
+          <span class="arrow">â€¹</span><div class="card-icon">â„¹ï¸</div>
+          <h3 data-i18n="about">Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</h3><p data-i18n="aboutDesc">Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø¹Ù† Ø§Ù„Ù…Ø±Ø¬Ø¹</p>
+        </button>
+      </div>
+      <div class="section-heading"><h2 data-i18n="browseBy">ØªØµÙØ­ Ø§Ù„Ø£Ù‚Ø³Ø§Ù…</h2></div>
+      <div class="quick-strip">
+        <button class="quick-chip" onclick="switchView('protocols')" data-i18n="protocols">Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª</button>
+        <button class="quick-chip" onclick="switchView('drugs')" data-i18n="drugs">Ø§Ù„Ø£Ø¯ÙˆÙŠØ©</button>
+        <button class="quick-chip" onclick="switchView('skills')" data-i18n="skills">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª</button>
+        <button class="quick-chip" onclick="switchView('algorithms')" data-i18n="algorithms">Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª</button>
+      </div>
+      <p class="footer-note" data-i18n="footer">CDAA EMS Â· Ù…Ø±Ø¬Ø¹ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ù„Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ù…Ù‡Ù†ÙŠ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø©.</p>
+    </section>
+
+    <section id="view-protocols" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="protocols">Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª</h1><p data-i18n="protocolsIntro">Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø«Ù… Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨.</p></div></div>
+      <div id="protocolsList" class="loading-state" data-i18n="loading">Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª...</div>
+      <div id="protocolDetail"></div>
+    </section>
+
+    <section id="view-drugs" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="drugs">Ø§Ù„Ø£Ø¯ÙˆÙŠØ©</h1><p data-i18n="drugsIntro">Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø£Ø¯ÙˆÙŠØ© ÙƒÙ…Ø§ ÙˆØ±Ø¯Øª ÙÙŠ Ù…Ù„Ù Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª.</p></div></div>
+      <div id="drugsList" class="loading-state" data-i18n="loading">Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª...</div>
+      <div id="drugDetail"></div>
+    </section>
+
+    <section id="view-skills" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="skills">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª</h1><p data-i18n="skillsIntro">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©.</p></div></div>
+      <div id="skillsList" class="loading-state" data-i18n="loading">Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª...</div>
+      <div id="skillDetail"></div>
+    </section>
+
+    <section id="view-algorithms" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="algorithms">Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª</h1><p data-i18n="algorithmsIntro">Ø§Ø®ØªØ± Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ù„Ø¹Ø±Ø¶ Ø®Ø·ÙˆØ§ØªÙ‡Ø§ Ø§Ù„ØªÙØ§Ø¹Ù„ÙŠØ©.</p></div></div>
+      <div id="algorithmsList"></div>
+      <div id="algorithmPlayer"></div>
+    </section>
+
+    <section id="view-calculator" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="calculator">Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¬Ø±Ø¹Ø§Øª</h1><p data-i18n="calculatorIntro">Ø¹Ø±Ø¶ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…ÙˆØ¬ÙˆØ¯Ø© ÙÙŠ Ù…Ù„Ù Ø§Ù„Ø£Ø¯ÙˆÙŠØ©.</p></div></div>
+      <div id="calculatorContent"></div>
+    </section>
+
+    <section id="view-about" class="view">
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">Ø±Ø¬ÙˆØ¹</button><div><h1 data-i18n="about">Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</h1></div></div>
+      <div class="about-card">
+        <div class="about-mark">âœš</div>
+        <h2>CDAA EMS</h2>
+        <p data-i18n="aboutText">Ù…Ø±Ø¬Ø¹ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ù„Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ© ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©.</p>
+        <p data-i18n="medicalDisclaimer">ÙŠØ¬Ø¨ Ø§Ù„Ø±Ø¬ÙˆØ¹ Ø¯Ø§Ø¦Ù…Ø§Ù‹ Ø¥Ù„Ù‰ Ø§Ù„Ù†Ø³Ø®Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ© Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø© Ù…Ù† Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§ØªØ¨Ø§Ø¹ Ø§Ù„Ø³ÙŠØ§Ø³Ø§Øª ÙˆØ§Ù„ØªÙˆØ¬ÙŠÙ‡Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ© Ø§Ù„Ù…Ø¹Ù…ÙˆÙ„ Ø¨Ù‡Ø§. Ù„Ø§ ÙŠÙØ¹Ø¯ Ù‡Ø°Ø§ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø¨Ø¯ÙŠÙ„Ø§Ù‹ Ø¹Ù† Ø§Ù„ØªÙ‚ÙŠÙŠÙ… Ø§Ù„Ø³Ø±ÙŠØ±ÙŠ Ø£Ùˆ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ.</p>
+        <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024â€“2027</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">âŒ‚</span><span data-i18n="home">Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</span></button>
+      <button class="nav-item" data-view="protocols" onclick="switchView('protocols')"><span class="nav-icon">â–¤</span><span data-i18n="protocols">Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª</span></button>
+      <button class="nav-item" data-view="drugs" onclick="switchView('drugs')"><span class="nav-icon">âœš</span><span data-i18n="drugs">Ø§Ù„Ø£Ø¯ÙˆÙŠØ©</span></button>
+      <button class="nav-item" data-view="skills" onclick="switchView('skills')"><span class="nav-icon">â™§</span><span data-i18n="skills">Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª</span></button>
+      <button class="nav-item" data-view="about" onclick="switchView('about')"><span class="nav-icon">â“˜</span><span data-i18n="about">Ø­ÙˆÙ„</span></button>
     </div>
-  </div>
-</main>
-
-<nav class="bottom-nav">
-  <a class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">🏠</span><span data-i18n="home">الرئيسية</span></a>
-  <a class="nav-item" data-view="protocols" onclick="switchView('protocols')"><span class="nav-icon">📋</span><span data-i18n="protocols">البروتوكولات</span></a>
-  <a class="nav-item" data-view="drugs" onclick="switchView('drugs')"><span class="nav-icon">💊</span><span data-i18n="drugs">الأدوية</span></a>
-  <a class="nav-item" data-view="skills" onclick="switchView('skills')"><span class="nav-icon">🩺</span><span data-i18n="skills">المهارات</span></a>
-  <a class="nav-item" data-view="about" onclick="switchView('about')"><span class="nav-icon">ℹ️</span><span data-i18n="about">عن التطبيق</span></a>
-</nav>
+  </nav>
 
 <script>
-/* ===== i18n ===== */
+'use strict';
+
+const DB = { protocols: {}, drugs: {}, skills: {}, sections: [] };
+let currentLang = localStorage.getItem('lang') || 'ar';
+let currentTheme = localStorage.getItem('theme') || 'light';
+let currentProvider = 'Paramedic';
+let currentProtocolId = null;
+let currentDrugId = null;
+let currentSkillId = null;
+let currentAlgorithmId = null;
+let currentAlgorithmStep = 0;
+let activeView = 'home';
+
 const I18N = {
   ar: {
-    protocols:'البروتوكولات', drugs:'دليل الأدوية', skills:'المهارات', algorithms:'الخوارزميات',
-    calculator:'حاسبة الجرعات', about:'عن التطبيق', home:'الرئيسية',
-    loading:'جاري التحميل...', search:'ابحث عن بروتوكول، دواء، أو مهارة...',
-    search_empty:'لا توجد نتائج', search_click:'اضغط للانتقال',
-    back:'⬅ رجوع', algorithm_start:'ابدأ الخوارزمية', yes:'نعم', no:'لا', next:'التالي',
-    ind:'المؤشرات', assess:'التقييم', interv:'التدخلات', meds:'الأدوية',
-    notes:'ملاحظات', algo:'الخوارزمية', dir:'التوجيه الطبي',
-    author_name:'تطوير: سمير العويسي',
-    authority:'المرجع: هيئة الدفاع المدني والإسعاف - سلطنة عمان',
-    about_message:`<p><strong>إلى زملائي المسعفين،</strong></p>
-      <p>هذا التطبيق هو ثمرة جهد لتحويل البروتوكول الطبي إلى منصة رقمية سريعة ودقيقة في الميدان. أتمنى أن يكون عوناً لكم في أداء رسالتكم الإنسانية، وأن يسهل عليكم الوصول إلى المعلومة الصحيحة في الوقت المناسب.</p>
-      <p>حفظكم الله وسدد خطاكم.</p>
-      <p style="font-weight:bold; color:var(--primary); margin-top:10px;">سمير العويسي</p>`
+    subtitle:'Ø§Ù„Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø·Ø¨ÙŠ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ',welcomeTitle:'Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ CDAA EMS',
+    welcomeText:'Ù…Ø±Ø¬Ø¹Ùƒ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ Ù„Ù„ÙˆØµÙˆÙ„ Ø§Ù„Ø³Ø±ÙŠØ¹ Ø¥Ù„Ù‰ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª.',
+    searchPlaceholder:'Ø§Ø¨Ø­Ø« Ø¹Ù† Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø£Ùˆ Ø¯ÙˆØ§Ø¡ Ø£Ùˆ Ù…Ù‡Ø§Ø±Ø©...',quickAccess:'Ø§Ù„ÙˆØµÙˆÙ„ Ø§Ù„Ø³Ø±ÙŠØ¹',
+    chooseSection:'Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨',protocols:'Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª',drugs:'Ø§Ù„Ø£Ø¯ÙˆÙŠØ©',
+    skills:'Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª',algorithms:'Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª',calculator:'Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¬Ø±Ø¹Ø§Øª',about:'Ø­ÙˆÙ„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚',
+    protocolsDesc:'Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª ÙˆØ§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ©',drugsDesc:'Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠØ©',
+    skillsDesc:'Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©',algorithmsDesc:'Ù…Ø³Ø§Ø±Ø§Øª ØªÙØ§Ø¹Ù„ÙŠØ© Ù„Ø§ØªØ®Ø§Ø° Ø§Ù„Ù‚Ø±Ø§Ø±',
+    calculatorDesc:'Ø¹Ø±Ø¶ Ø§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠØ© Ø­Ø³Ø¨ Ø§Ù„Ø¯ÙˆØ§Ø¡',aboutDesc:'Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø¹Ù† Ø§Ù„Ù…Ø±Ø¬Ø¹',
+    browseBy:'ØªØµÙØ­ Ø§Ù„Ø£Ù‚Ø³Ø§Ù…',back:'Ø±Ø¬ÙˆØ¹',loading:'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª...',
+    protocolsIntro:'Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø«Ù… Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨.',drugsIntro:'Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø£Ø¯ÙˆÙŠØ© ÙƒÙ…Ø§ ÙˆØ±Ø¯Øª ÙÙŠ Ù…Ù„Ù Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª.',
+    skillsIntro:'Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©.',algorithmsIntro:'Ø§Ø®ØªØ± Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ù„Ø¹Ø±Ø¶ Ø®Ø·ÙˆØ§ØªÙ‡Ø§ Ø§Ù„ØªÙØ§Ø¹Ù„ÙŠØ©.',
+    calculatorIntro:'Ø¹Ø±Ø¶ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø±Ø¹Ø§Øª Ø§Ù„Ù…ÙˆØ¬ÙˆØ¯Ø© ÙÙŠ Ù…Ù„Ù Ø§Ù„Ø£Ø¯ÙˆÙŠØ©.',
+    aboutText:'Ù…Ø±Ø¬Ø¹ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ù„Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ© ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ§Øª Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©.',
+    medicalDisclaimer:'ÙŠØ¬Ø¨ Ø§Ù„Ø±Ø¬ÙˆØ¹ Ø¯Ø§Ø¦Ù…Ø§Ù‹ Ø¥Ù„Ù‰ Ø§Ù„Ù†Ø³Ø®Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ© Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø© Ù…Ù† Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§ØªØ¨Ø§Ø¹ Ø§Ù„Ø³ÙŠØ§Ø³Ø§Øª ÙˆØ§Ù„ØªÙˆØ¬ÙŠÙ‡Ø§Øª Ø§Ù„Ø·Ø¨ÙŠØ© Ø§Ù„Ù…Ø¹Ù…ÙˆÙ„ Ø¨Ù‡Ø§. Ù„Ø§ ÙŠÙØ¹Ø¯ Ù‡Ø°Ø§ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø¨Ø¯ÙŠÙ„Ø§Ù‹ Ø¹Ù† Ø§Ù„ØªÙ‚ÙŠÙŠÙ… Ø§Ù„Ø³Ø±ÙŠØ±ÙŠ Ø£Ùˆ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ.',
+    footer:'CDAA EMS Â· Ù…Ø±Ø¬Ø¹ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ù„Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ù…Ù‡Ù†ÙŠ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø©.',
+    home:'Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©',noData:'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª Ù…ØªØ§Ø­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹.',loadError:'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª. ØªØ­Ù‚Ù‚ Ù…Ù† Ù…Ù„ÙØ§Øª Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØ§ØªØµØ§Ù„ Ø§Ù„ØªØ·Ø¨ÙŠÙ‚.',
+    page:'Ø§Ù„ØµÙØ­Ø©',age:'Ø§Ù„ÙØ¦Ø© Ø§Ù„Ø¹Ù…Ø±ÙŠØ©',provider:'Ù…Ø³ØªÙˆÙ‰ Ù…Ù‚Ø¯Ù… Ø§Ù„Ø±Ø¹Ø§ÙŠØ©',
+    EMT:'Ù…Ø³Ø¹Ù',AEMT:'Ù…Ø³Ø¹Ù Ù…ØªÙ‚Ø¯Ù…',Paramedic:'Ù…Ø³Ø¹Ù',indications:'Ø¯ÙˆØ§Ø¹ÙŠ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…',
+    assessment:'Ø§Ù„ØªÙ‚ÙŠÙŠÙ…',interventions:'Ø§Ù„ØªØ¯Ø®Ù„Ø§Øª',medications:'Ø§Ù„Ø£Ø¯ÙˆÙŠØ©',
+    medical_direction:'Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ',notes:'Ù…Ù„Ø§Ø­Ø¸Ø§Øª',algorithm:'Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ø§Ù„Ù…Ø±ØªØ¨Ø·Ø©',
+    generic_name:'Ø§Ù„Ø§Ø³Ù… Ø§Ù„Ø¹Ù„Ù…ÙŠ',class:'Ø§Ù„ØªØµÙ†ÙŠÙ',dose:'Ø§Ù„Ø¬Ø±Ø¹Ø©',route:'Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¥Ø¹Ø·Ø§Ø¡',
+    selectDrug:'Ø§Ø®ØªØ± Ø§Ù„Ø¯ÙˆØ§Ø¡',showDose:'Ø¹Ø±Ø¶ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø±Ø¹Ø©',referenceOnly:'Ø¹Ø±Ø¶ Ù…Ø±Ø¬Ø¹ÙŠ ÙÙ‚Ø·Ø› Ù„Ø§ ÙŠØªÙ… Ø¥Ø¬Ø±Ø§Ø¡ Ø¹Ù…Ù„ÙŠØ© Ø­Ø³Ø§Ø¨ Ø¬Ø±Ø¹Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ©.',
+    chooseDrug:'ÙŠØ±Ø¬Ù‰ Ø§Ø®ØªÙŠØ§Ø± Ø¯ÙˆØ§Ø¡.',noSearch:'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù†ØªØ§Ø¦Ø¬ Ù…Ø·Ø§Ø¨Ù‚Ø©.',protocol:'Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„',
+    skill:'Ù…Ù‡Ø§Ø±Ø©',drug:'Ø¯ÙˆØ§Ø¡',next:'Ø§Ù„ØªØ§Ù„ÙŠ',yes:'Ù†Ø¹Ù…',no:'Ù„Ø§',restart:'Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø¨Ø¯Ø¡',
+    finish:'Ø§Ù†ØªÙ‡Øª Ø§Ù„Ø®Ø·ÙˆØ§Øª Ø§Ù„Ù…ØªØ§Ø­Ø© ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ©.',noIntervention:'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª ØªØ¯Ø®Ù„Ø§Øª Ù„Ù‡Ø°Ø§ Ø§Ù„Ù…Ø³ØªÙˆÙ‰ ÙÙŠ Ù…Ù„Ù Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª.',
+    open:'ÙØªØ­',search:'Ø¨Ø­Ø«',unknown:'ØºÙŠØ± Ù…Ø­Ø¯Ø¯'
   },
   en: {
-    protocols:'Protocols', drugs:'Drug Reference', skills:'Skills', algorithms:'Algorithms',
-    calculator:'Dose Calculator', about:'About', home:'Home',
-    loading:'Loading...', search:'Search protocol, drug, or skill...',
-    search_empty:'No results', search_click:'Tap to open',
-    back:'⬅ Back', algorithm_start:'Start Algorithm', yes:'Yes', no:'No', next:'Next',
-    ind:'Indications', assess:'Assessment', interv:'Interventions', meds:'Medications',
-    notes:'Notes', algo:'Algorithm', dir:'Medical Direction',
-    author_name:'Developed by: Samir Al-Owaisi',
-    authority:'Reference: Civil Defence and Ambulance Authority - Oman',
-    about_message:`<p><strong>To my fellow paramedics,</strong></p>
-      <p>This app is the result of an effort to transform the medical protocol into a fast and accurate digital platform in the field. I hope it helps you in your humanitarian mission and makes it easier to access the right information at the right time.</p>
-      <p>May Allah protect you and guide your steps.</p>
-      <p style="font-weight:bold; color:var(--primary); margin-top:10px;">Samir Al-Owaisi</p>`
+    subtitle:'Emergency Medical Reference',welcomeTitle:'Welcome to CDAA EMS',
+    welcomeText:'Your emergency reference for quick access to protocols, drugs and skills.',
+    searchPlaceholder:'Search protocols, drugs or skills...',quickAccess:'Quick access',
+    chooseSection:'Choose a section',protocols:'Protocols',drugs:'Drugs',skills:'Skills',
+    algorithms:'Algorithms',calculator:'Dose reference',about:'About',
+    protocolsDesc:'Clinical procedures and protocols',drugsDesc:'Drug information and reference doses',
+    skillsDesc:'Prehospital skills and procedures',algorithmsDesc:'Interactive decision pathways',
+    calculatorDesc:'View reference dose information by drug',aboutDesc:'About this reference',
+    browseBy:'Browse sections',back:'Back',loading:'Loading data...',
+    protocolsIntro:'Choose a category and then a protocol.',drugsIntro:'Drug information from the supplied data file.',
+    skillsIntro:'Prehospital skills and procedures.',algorithmsIntro:'Choose an algorithm to view its interactive steps.',
+    calculatorIntro:'View dose information stored in the drug data file.',
+    aboutText:'An electronic reference for emergency medical protocols, drugs, skills and algorithms.',
+    medicalDisclaimer:'Always refer to the approved official protocol and follow applicable medical policies and directions. This application is not a substitute for clinical assessment or medical direction.',
+    footer:'CDAA EMS Â· Professional reference based on approved protocols.',
+    home:'Home',noData:'No data is currently available.',loadError:'Unable to load data. Check the data files and app connection.',
+    page:'Page',age:'Age group',provider:'Provider level',EMT:'EMT',AEMT:'AEMT',
+    Paramedic:'Paramedic',indications:'Indications',assessment:'Assessment',
+    interventions:'Interventions',medications:'Medications',medical_direction:'Medical direction',
+    notes:'Notes',algorithm:'Related algorithm',generic_name:'Generic name',class:'Class',
+    dose:'Dose',route:'Route',selectDrug:'Select a drug',showDose:'Show dose information',
+    referenceOnly:'Reference display only; no automatic dose calculation is performed.',
+    chooseDrug:'Please select a drug.',noSearch:'No matching results.',protocol:'Protocol',
+    skill:'Skill',drug:'Drug',next:'Next',yes:'Yes',no:'No',restart:'Restart',
+    finish:'The available steps in this algorithm are complete.',noIntervention:'No intervention data is available for this provider level.',
+    open:'Open',search:'Search',unknown:'Not specified'
   }
 };
-let currentLang = localStorage.getItem('lang') || 'ar';
-function t(k){ return I18N[currentLang][k] || k; }
-function applyLang(lang){
-  currentLang = lang;
-  localStorage.setItem('lang', lang);
-  const isAr = lang === 'ar';
-  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
-  document.documentElement.setAttribute('lang', lang);
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if(I18N[lang][k]) el.textContent = I18N[lang][k];
-  });
-  document.getElementById('search').placeholder = t('search');
-  document.getElementById('about-name').textContent = I18N[lang].author_name;
-  document.getElementById('about-authority').textContent = I18N[lang].authority;
-  document.getElementById('about-message').innerHTML = I18N[lang].about_message;
-  document.getElementById('lang-toggle').textContent = isAr ? 'EN' : 'AR';
-}
 
-/* ===== DB ===== */
-const DB = { protocols:{}, drugs:{}, skills:{} };
+function t(key){ return I18N[currentLang][key] || key; }
+function isRTL(){ return currentLang === 'ar'; }
+function textOf(obj, arKey, enKey, fallback=''){
+  if(!obj) return fallback;
+  const preferred = currentLang === 'ar' ? arKey : enKey;
+  const alternate = currentLang === 'ar' ? enKey : arKey;
+  return obj[preferred] ?? obj[alternate] ?? fallback;
+}
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[ch]);
+}
+function displayValue(value){
+  if(value === null || value === undefined || value === '') return '';
+  if(Array.isArray(value)) return '<ul>' + value.map(v => '<li>'+displayValue(v)+'</li>').join('') + '</ul>';
+  if(typeof value === 'object'){
+    return Object.entries(value).map(([k,v]) =>
+      '<div><span class="field-label">'+esc(prettyKey(k))+'</span><div class="data-value">'+displayValue(v)+'</div></div>'
+    ).join('');
+  }
+  return '<div class="data-value">'+esc(value).replace(/\n/g,'<br>')+'</div>';
+}
+function prettyKey(key){
+  const known = I18N[currentLang][key];
+  if(known) return known;
+  return String(key).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+}
+function fieldSection(title, value){
+  if(value === undefined || value === null || value === '') return '';
+  return `<details class="content-section" open><summary>${esc(title)}</summary><div class="section-content">${displayValue(value)}</div></details>`;
+}
+function applyLanguage(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = isRTL() ? 'rtl' : 'ltr';
+  document.body.dir = isRTL() ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(I18N[currentLang][key]) el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'Ø¹Ø±Ø¨ÙŠ';
+  document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? 'â˜€' : 'â˜¾';
+  renderActiveView();
+}
+function applyTheme(){
+  document.documentElement.dataset.theme = currentTheme;
+  localStorage.setItem('theme', currentTheme);
+  document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? 'â˜€' : 'â˜¾';
+}
+function switchView(view){
+  activeView = view;
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('active',el.id === 'view-'+view));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active',el.dataset.view === view));
+  renderActiveView();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderActiveView(){
+  if(activeView === 'protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
+  if(activeView === 'drugs') currentDrugId ? renderDrugDetail(currentDrugId) : renderDrugsList();
+  if(activeView === 'skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
+  if(activeView === 'algorithms') renderAlgorithms();
+  if(activeView === 'calculator') renderCalculator();
+}
+async function fetchJSON(path){
+  const response = await fetch(path,{cache:'no-cache'});
+  if(!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.json();
+}
 async function loadData(){
   try{
-    const pr = await (await fetch('data/protocols.json')).json();
-    pr.sections.forEach(sec => sec.protocols.forEach(p => {
-      p.section_ar = sec.title_ar || sec.title_en;
-      p.section_en = sec.title_en;
-      p.section_icon = sec.icon;
-      DB.protocols[p.id] = p;
-    }));
-  }catch(e){ console.warn('protocols', e); }
-  try{
-    const dr = await (await fetch('data/drugs.json')).json();
-    dr.forEach(d => DB.drugs[d.id] = d);
-  }catch(e){ console.warn('drugs', e); }
-  try{
-    const sk = await (await fetch('data/skills.json')).json();
-    sk.forEach(s => DB.skills[s.id] = s);
-  }catch(e){ console.warn('skills', e); }
-}
-
-/* ===== Views ===== */
-function switchView(view){
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const target = document.getElementById('view-' + view);
-  if(target) target.classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
-  window.scrollTo(0,0);
-  if(view==='protocols' && !document.getElementById('protocols-list').dataset.loaded) renderProtocols();
-  if(view==='drugs' && !document.getElementById('drugs-list').dataset.loaded) renderDrugsList();
-  if(view==='skills' && !document.getElementById('skills-list').dataset.loaded) renderSkills();
-  if(view==='algorithms') renderAlgorithms();
-  if(view==='calculator') renderCalculator();
-}
-
-function renderList(arr){
-  if(!arr || !arr.length) return `<p style="color:var(--muted);font-size:1rem;">${currentLang==='ar'?'لا توجد معلومات.':'No data.'}</p>`;
-  return `<ul>${arr.map(i => `<li>${typeof i === 'object' ? JSON.stringify(i) : i}</li>`).join('')}</ul>`;
-}
-
-/* ===== Protocols ===== */
-function renderProtocols(){
-  const container = document.getElementById('protocols-list');
-  const groups = {};
-  Object.values(DB.protocols).forEach(p => {
-    const secKey = currentLang === 'ar' ? p.section_ar : p.section_en;
-    if(!groups[secKey]) groups[secKey] = { icon: p.section_icon || '📌', items: [] };
-    groups[secKey].items.push(p);
-  });
-  let html = '';
-  Object.entries(groups).forEach(([sec,data]) => {
-    html += `<div class="section">
-      <div class="section-title">${data.icon} ${sec}</div>
-      <ul class="list">
-        ${data.items.map(p => `<li><a href="#" onclick="openProtocol('${p.id}');return false;">
-          <span>${currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en}</span>
-          <span class="page-no">${currentLang==='ar'?'ص':'P'} ${p.source_page || ''}</span>
-        </a></li>`).join('')}
-      </ul>
-    </div>`;
-  });
-  container.innerHTML = html;
-  container.dataset.loaded = '1';
-}
-
-let currentProvider = 'EMT';
-function openProtocol(id){
-  const p = DB.protocols[id];
-  if(!p) return;
-  const container = document.getElementById('protocols-list');
-  const title = currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en;
-  const subtitle = currentLang==='ar' && p.title_en && p.title_ar ? `<div class="protocol-title-en">${p.title_en}</div>` : '';
-
-  let html = `<button class="btn btn-back" onclick="renderProtocols()">${t('back')}</button>
-    <div class="protocol-header">
-      <div class="protocol-title-ar">${title}</div>
-      ${subtitle}
-      <div class="protocol-meta">
-        <span class="meta-badge">📄 ${currentLang==='ar'?'صفحة':'Page'} ${p.source_page||''}</span>
-        <span class="meta-badge">${p.age_group||''}</span>
-      </div>
-      <div class="provider-badges">
-        <div class="provider-badge emt ${currentProvider==='EMT'?'active':''}" onclick="setProvider('EMT','${p.id}')">🚑 EMT</div>
-        <div class="provider-badge aemt ${currentProvider==='AEMT'?'active':''}" onclick="setProvider('AEMT','${p.id}')">🟨 AEMT</div>
-        <div class="provider-badge paramedic ${currentProvider==='Paramedic'?'active':''}" onclick="setProvider('Paramedic','${p.id}')">🟥 Paramedic</div>
-      </div>
-    </div>`;
-
-  if(p.indications && p.indications.length){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">🎯</span>${t('ind')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${renderList(p.indications)}</div>
-    </div>`;
-  }
-  if(p.assessment && p.assessment.length){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">🔍</span>${t('assess')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${renderList(p.assessment)}</div>
-    </div>`;
-  }
-  if(p.interventions){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">🩺</span>${t('interv')} - ${currentProvider}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${renderList(p.interventions[currentProvider])}</div>
-    </div>`;
-  }
-  if(p.medications && p.medications.length){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">💊</span>${t('meds')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${p.medications.map(m => `<div class="med-item"><strong>${m.name}:</strong> ${m.dose}</div>`).join('')}</div>
-    </div>`;
-  }
-  if(p.medical_direction && p.medical_direction.length){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">⚠️</span>${t('dir')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${renderList(p.medical_direction)}</div>
-    </div>`;
-  }
-  if(p.notes && p.notes.length){
-    html += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">📝</span>${t('notes')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${renderList(p.notes)}</div>
-    </div>`;
-  }
-  if(p.algorithm_id){
-    html += `<div class="info-card"><a href="javascript:void(0)" onclick="startAlgo('${p.algorithm_id}')" class="btn btn-algo">🔄 ${t('algo')}</a></div>`;
-  }
-  container.innerHTML = html;
-}
-function setProvider(level, id){ currentProvider = level; openProtocol(id); }
-function toggleCard(el){ el.classList.toggle('open'); }
-
-/* ===== Algorithms ===== */
-const ALGOS = {
-  'algo-cardiac-arrest': {
-    title:{ar:'خوارزمية السكتة القلبية (بالغين)', en:'Adult Cardiac Arrest Algorithm'},
-    steps: {
-      start: { text:{ar:'المريض غير مستجيب ولا يتنفس بشكل طبيعي؟',en:'Unresponsive and not breathing normally?'}, yes:'pulse', no:'end-not-arrest' },
-      pulse: { text:{ar:'هل يوجد نبض سباتي خلال 10 ثوانٍ؟',en:'Palpable carotid pulse within 10 seconds?'}, yes:'end-not-arrest', no:'cpr' },
-      cpr: { text:{ar:'ابدأ CPR (30:2) واستخدم AED فوراً.',en:'Start CPR (30:2) and use AED immediately.'}, next:'rhythm' },
-      rhythm: { text:{ar:'هل الإيقاع قابل للصدم (VF/pVT)؟',en:'Shockable rhythm (VF/pVT)?'}, yes:'shock', no:'epi' },
-      shock: { text:{ar:'أعطِ صدمة 200J ثم تابع CPR دقيقتين.',en:'Deliver 200J shock, then CPR for 2 minutes.'}, next:'rhythm2' },
-      rhythm2: { text:{ar:'هل الإيقاع لا يزال قابلاً للصدم؟',en:'Still shockable?'}, yes:'epi', no:'epi' },
-      epi: { text:{ar:'أدرينالين 1mg IV/IO كل 3-5 دقائق. استمر بالـ CPR.',en:'Epinephrine 1mg IV/IO every 3-5 min. Continue CPR.'}, next:'amio' },
-      amio: { text:{ar:'أميودارون 300mg IV/IO بعد الصدمة الثالثة.',en:'Amiodarone 300mg IV/IO after 3rd shock.'}, next:'end' },
-      end: { text:{ar:'استمر في ACLS وانقل المريض بأسرع وقت.',en:'Continue ACLS and transport rapidly.'} },
-      'end-not-arrest': { text:{ar:'المريض لديه نبض. تابع الرعاية بعد الإنعاش.',en:'Patient has a pulse. Continue post-resuscitation care.'} }
-    }
-  },
-  'algo-post-resus': {
-    title:{ar:'خوارزمية الرعاية بعد الإنعاش (بالغين)', en:'Adult Post-Resuscitative Care Algorithm'},
-    steps: {
-      start: { text:{ar:'تم استعادة الدورة الدموية (ROSC). أدر المجرى الهوائي وأنشئ تنبيباً رغامياً مبكراً.',en:'ROSC obtained. Manage airway and place ETT early.'}, next:'vent' },
-      vent: { text:{ar:'ابدأ 10 أنفاس/دقيقة، حافظ على SpO2 92-98% و PaCO2 35-45 mmHg.',en:'Start 10 breaths/min, maintain SpO2 92-98% and PaCO2 35-45 mmHg.'}, next:'hemo' },
-      hemo: { text:{ar:'حافظ على SBP > 90 mmHg و MAP > 65 mmHg.',en:'Maintain SBP > 90 mmHg and MAP > 65 mmHg.'}, next:'ecg' },
-      ecg: { text:{ar:'احصل على 12-lead ECG.',en:'Obtain 12-lead ECG.'}, next:'stemi' },
-      stemi: { text:{ar:'هل يوجد STEMI أو صدمة قلبية أو حاجة لدعم ميكانيكي؟',en:'STEMI, cardiogenic shock, or need for mechanical support?'}, yes:'cath', no:'command' },
-      cath: { text:{ar:'فكر في تدخل قلبي طارئ (PCI) - نقل فوري.',en:'Consider emergent cardiac intervention (PCI) - immediate transport.'}, next:'command' },
-      command: { text:{ar:'هل المريض يستجيب للأوامر؟',en:'Does patient follow commands?'}, yes:'awake', no:'comatose' },
-      comatose: { text:{ar:'ابدأ إدارة حرارة مستهدفة TTM (32-36°C لمدة 24 ساعة)، مراقبة EEG، وتقييم دماغي.',en:'Start targeted temperature management (32-36°C for 24h), EEG monitoring, brain CT.'}, next:'reversible' },
-      awake: { text:{ar:'رعاية حرجة أخرى (مراقبة، سوائل، تهوية).',en:'Other critical care management (monitoring, fluids, ventilation).'}, next:'reversible' },
-      reversible: { text:{ar:'قيّم وعالج الأسباب القابلة للعكس (H\'s and T\'s): نقص الحجم، نقص الأكسجة، الحماض، فرط/نقص البوتاسيوم، انخفاض الحرارة، استرواح الصدر الضاغط، دك التامور، السموم، الانصمام الرئوي/الإكليلي.',en:'Evaluate and treat reversible causes (H\'s and T\'s): hypovolemia, hypoxia, acidosis, hypo/hyperkalemia, hypothermia, tension pneumothorax, tamponade, toxins, thrombosis.'} }
-    }
-  }
-};
-function renderAlgorithms(){
-  document.getElementById('algorithms-list').innerHTML = Object.entries(ALGOS).map(([k,a]) =>
-    `<div class="section">
-      <div class="section-title">🔄 ${a.title[currentLang]}</div>
-      <button class="btn btn-primary" onclick="startAlgo('${k}')">${t('algorithm_start')}</button>
-    </div>`
-  ).join('');
-}
-let algoState = null;
-function startAlgo(k){ algoState={key:k, step:'start', history:[]}; switchView('algorithms'); renderAlgoStep(); }
-function renderAlgoStep(){
-  const a = ALGOS[algoState.key], step = a.steps[algoState.step];
-  const c = document.getElementById('algorithms-list');
-  let h = `<button class="btn btn-back" onclick="renderAlgorithms()">${t('back')}</button>
-    <div class="algo-step"><p>${step.text[currentLang]}</p><div class="algo-actions">`;
-  if(step.yes) h += `<button class="btn btn-yes" onclick="nextAlgo('${step.yes}')">${t('yes')}</button>`;
-  if(step.no) h += `<button class="btn btn-no" onclick="nextAlgo('${step.no}')">${t('no')}</button>`;
-  if(step.next) h += `<button class="btn btn-primary" onclick="nextAlgo('${step.next}')">${t('next')}</button>`;
-  h += `</div></div>`;
-  c.innerHTML = h;
-}
-function nextAlgo(n){ algoState.history.push(algoState.step); algoState.step = n; renderAlgoStep(); }
-
-/* ===== Drugs (Dynamic List + Details) ===== */
-function renderDrugsList(){
-  const container = document.getElementById('drugs-list');
-  const list = Object.values(DB.drugs);
-  if(!list.length){ container.innerHTML = `<p class="loading">${t('loading')}</p>`; return; }
-  container.innerHTML = list.map(d => `
-    <div class="drug-list-item" onclick="openDrug('${d.id}')">
-      <div>
-        <h4>${d.generic_name}</h4>
-        <div class="class">${d.class||''}</div>
-      </div>
-      <span class="page-no">${currentLang==='ar'?'ص':'P'} ${d.page_ref||''}</span>
-    </div>
-  `).join('');
-  container.dataset.loaded = '1';
-}
-
-function openDrug(id){
-  const d = DB.drugs[id];
-  if(!d) return;
-  const container = document.getElementById('drugs-list');
-  const skip = ['id','generic_name','class','page_ref'];
-  let sections = '';
-  Object.keys(d).forEach(k => {
-    if(skip.includes(k)) return;
-    let val = d[k];
-    if(!val || (Array.isArray(val) && !val.length)) return;
-    let content;
-    if(Array.isArray(val)) content = `<ul>${val.map(i=>`<li>${i}</li>`).join('')}</ul>`;
-    else if(typeof val === 'object') content = `<pre style="white-space:pre-wrap;font-size:.95rem;">${JSON.stringify(val,null,2)}</pre>`;
-    else content = `<p>${val}</p>`;
-    sections += `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span>${k.replace(/_/g,' ')}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${content}</div>
-    </div>`;
-  });
-  container.innerHTML = `
-    <button class="btn btn-back" onclick="renderDrugsList()">${t('back')}</button>
-    <div class="protocol-header">
-      <div class="protocol-title-ar">${d.generic_name}</div>
-      <div class="protocol-title-en">${d.class||''}</div>
-      <div class="protocol-meta">
-        <span class="meta-badge">📄 ${currentLang==='ar'?'صفحة':'Page'} ${d.page_ref||''}</span>
-      </div>
-    </div>
-    ${sections}
-  `;
-}
-
-/* ===== Skills ===== */
-function renderSkills(){
-  const container = document.getElementById('skills-list');
-  const list = Object.values(DB.skills);
-  if(!list.length){ container.innerHTML = `<p class="loading">${t('loading')}</p>`; return; }
-  container.innerHTML = list.map(s => {
-    const skip = ['id','title_en','title_ar','source_page'];
-    let details = '';
-    Object.keys(s).forEach(k => {
-      if(skip.includes(k)) return;
-      let val = s[k];
-      if(!val || (Array.isArray(val) && !val.length)) return;
-      if(Array.isArray(val)) details += `<h4>${k.replace(/_/g,' ')}</h4><ul>${val.map(i=>`<li>${i}</li>`).join('')}</ul>`;
-      else details += `<h4>${k.replace(/_/g,' ')}</h4><p>${val}</p>`;
-    });
-    const title = currentLang==='ar' ? (s.title_ar||s.title_en) : s.title_en;
-    return `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">🩺</span>${title}</span><span class="arrow">+</span></div>
-      <div class="info-card-content">${details}<p class="note">${currentLang==='ar'?'صفحة':'Page'} ${s.source_page||''}</p></div>
-    </div>`;
-  }).join('');
-  container.dataset.loaded = '1';
-}
-
-/* ===== Calculator ===== */
-function renderCalculator(){
-  const c = document.getElementById('calculator-container');
-  const drugs = Object.values(DB.drugs);
-  c.innerHTML = `
-    <div class="section-title" style="margin:20px 20px 0;">🧮 ${t('calculator')}</div>
-    <div class="calc-wrap">
-      <label for="calc-drug">${currentLang==='ar'?'اختر الدواء':'Select Drug'}</label>
-      <select id="calc-drug">
-        ${drugs.map(d=>`<option value="${d.id}">${d.generic_name}</option>`).join('')}
-      </select>
-      <label for="calc-weight">${currentLang==='ar'?'وزن المريض (كجم)':'Patient Weight (kg)'}</label>
-      <input type="number" id="calc-weight" placeholder="e.g. 20">
-      <button class="btn btn-primary" style="margin-top:16px;width:100%" onclick="doCalc()">${currentLang==='ar'?'احسب الجرعة':'Calculate Dose'}</button>
-      <div id="calc-result" class="calc-result" style="display:none;"></div>
-    </div>
-  `;
-}
-function doCalc(){
-  const drugId = document.getElementById('calc-drug').value;
-  const weight = parseFloat(document.getElementById('calc-weight').value);
-  const result = document.getElementById('calc-result');
-  const d = DB.drugs[drugId];
-  if(!d){ result.style.display='none'; return; }
-  result.style.display='block';
-  result.innerHTML = `
-    <p><strong>${d.generic_name}</strong></p>
-    <p><strong>${currentLang==='ar'?'جرعة البالغين':'Adult Dose'}:</strong> ${d.adult_dose||'-'}</p>
-    <p><strong>${currentLang==='ar'?'جرعة الأطفال':'Pediatric Dose'}:</strong> ${d.pediatric_dose||'-'}</p>
-    <p><strong>${currentLang==='ar'?'الطريق':'Route'}:</strong> ${d.route||'-'}</p>
-    <p class="note">${currentLang==='ar'?'المرجع: صفحة':'Reference: Page'} ${d.page_ref||''}</p>
-  `;
-}
-
-/* ===== Search ===== */
-function setupSearch(){
-  const input = document.getElementById('search');
-  const dropdown = document.getElementById('search-dropdown');
-  input.addEventListener('input', () => {
-    const q = input.value.toLowerCase().trim();
-    if(q.length < 2){ dropdown.classList.remove('show'); return; }
-    const results = [];
-    Object.values(DB.protocols).forEach(p => {
-      const title = currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en;
-      if((title||'').toLowerCase().includes(q) || (p.title_en||'').toLowerCase().includes(q))
-        results.push({title, type: currentLang==='ar'?'بروتوكول':'Protocol', action:()=>{switchView('protocols'); openProtocol(p.id);}});
-    });
-    Object.values(DB.drugs).forEach(d => {
-      if((d.generic_name||'').toLowerCase().includes(q))
-        results.push({title:d.generic_name, type: currentLang==='ar'?'دواء':'Drug', action:()=>{switchView('drugs'); openDrug(d.id);}});
-    });
-    Object.values(DB.skills).forEach(s => {
-      const title = currentLang==='ar' ? (s.title_ar||s.title_en) : s.title_en;
-      if((title||'').toLowerCase().includes(q))
-        results.push({title, type: currentLang==='ar'?'مهارة':'Skill', action:()=>switchView('skills')});
-    });
-    dropdown.innerHTML = '';
-    if(!results.length){
-      dropdown.innerHTML = `<div class="search-item"><span class="search-item-title">${t('search_empty')}</span></div>`;
-    } else {
-      results.slice(0,15).forEach(r => {
-        const el = document.createElement('div');
-        el.className = 'search-item';
-        el.innerHTML = `<div><div class="search-item-title">${r.title}</div><div class="search-item-meta">${t('search_click')}</div></div><span class="badge-type">${r.type}</span>`;
-        el.onclick = () => { dropdown.classList.remove('show'); input.value=''; r.action(); };
-        dropdown.appendChild(el);
+    const [protocolData, drugData, skillData] = await Promise.all([
+      fetchJSON('data/protocols.json'),fetchJSON('data/drugs.json'),fetchJSON('data/skills.json')
+    ]);
+    DB.sections = Array.isArray(protocolData.sections) ? protocolData.sections : [];
+    DB.sections.forEach(section => {
+      (section.protocols || []).forEach(protocol => {
+        protocol.section_ar = section.title_ar || '';
+        protocol.section_en = section.title_en || '';
+        protocol.section_icon = section.icon || 'ðŸ“‹';
+        DB.protocols[protocol.id] = protocol;
       });
-    }
-    dropdown.classList.add('show');
-  });
-  document.addEventListener('click', e => {
-    if(!input.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.remove('show');
-  });
+    });
+    (Array.isArray(drugData) ? drugData : []).forEach(drug => { if(drug && drug.id !== undefined) DB.drugs[drug.id] = drug; });
+    (Array.isArray(skillData) ? skillData : []).forEach(skill => { if(skill && skill.id !== undefined) DB.skills[skill.id] = skill; });
+    renderActiveView();
+  }catch(error){
+    console.error('Data loading error:',error);
+    ['protocolsList','drugsList','skillsList','calculatorContent'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.innerHTML=`<div class="error-state">${esc(t('loadError'))}</div>`;
+    });
+  }
 }
 
-/* ===== Init ===== */
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadData();
+function renderProtocols(){
+  const container=document.getElementById('protocolsList');
+  document.getElementById('protocolDetail').innerHTML='';
+  if(!DB.sections.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  container.innerHTML=DB.sections.map(section=>{
+    const protocols=section.protocols || [];
+    const heading=esc(textOf(section,'title_ar','title_en',t('protocols')));
+    return `<div class="group-title">${esc(section.icon || 'ðŸ“‹')} ${heading}</div>
+      <div class="list-grid">${protocols.map(p=>{
+        const title=esc(textOf(p,'title_ar','title_en',p.name || p.id));
+        return `<button class="list-card" type="button" onclick="openProtocol('${esc(p.id)}')">
+          <span class="list-icon">${esc(section.icon || 'ðŸ“‹')}</span>
+          <span class="list-main"><strong>${title}</strong><small>${esc(t('page'))}: ${esc(p.page ?? 'â€”')}</small></span>
+          <span class="list-arrow">â€¹</span></button>`;
+      }).join('')}</div>`;
+  }).join('');
+}
+function openProtocol(id){
+  if(!DB.protocols[id]) return;
+  currentProtocolId=id;currentDrugId=null;currentSkillId=null;
+  document.getElementById('protocolsList').classList.add('hidden');
+  renderProtocolDetail(id);
+}
+function renderProtocolDetail(id){
+  const p=DB.protocols[id];if(!p)return;
+  const title=textOf(p,'title_ar','title_en',p.name || id);
+  const providerNames={EMT:t('EMT'),AEMT:t('AEMT'),Paramedic:t('Paramedic')};
+  const interventions=p.interventions || {};
+  const intervention=interventions[currentProvider];
+  const interventionHTML=intervention !== undefined
+    ? displayValue(intervention)
+    : `<p>${esc(t('noIntervention'))}</p>`;
+  let html=`<div class="detail-panel">
+    <button class="back-btn" onclick="closeProtocolDetail()">â† ${esc(t('back'))}</button>
+    <h2 class="detail-title">${esc(title)}</h2>
+    <div class="meta-row">
+      ${p.age_group ? `<span class="meta-pill">${esc(t('age'))}: ${esc(p.age_group)}</span>`:''}
+      ${p.page !== undefined ? `<span class="meta-pill">${esc(t('page'))}: ${esc(p.page)}</span>`:''}
+      ${p.section_icon ? `<span class="meta-pill">${esc(textOf(p,'section_ar','section_en'))}</span>`:''}
+    </div>
+    <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
+      ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
+    </div></div>
+    ${fieldSection(t('indications'),p.indications)}
+    ${fieldSection(t('assessment'),p.assessment)}
+    <details class="content-section" open><summary>${esc(t('interventions'))}</summary><div class="section-content">${interventionHTML}</div></details>
+    ${fieldSection(t('medications'),p.medications)}
+    ${fieldSection(t('medical_direction'),p.medical_direction)}
+    ${fieldSection(t('notes'),p.notes)}
+    ${p.algorithm_id ? `<details class="content-section"><summary>${esc(t('algorithm'))}</summary><div class="section-content"><button class="primary-btn" onclick="openAlgorithm('${esc(p.algorithm_id)}')">${esc(t('open'))}</button></div></details>`:''}
+  </div>`;
+  document.getElementById('protocolDetail').innerHTML=html;
+}
+function closeProtocolDetail(){
+  currentProtocolId=null;
+  document.getElementById('protocolDetail').innerHTML='';
+  document.getElementById('protocolsList').classList.remove('hidden');
+  renderProtocols();
+}
+function setProvider(level,id){currentProvider=level;renderProtocolDetail(id);}
+
+function renderDrugsList(){
+  const container=document.getElementById('drugsList');
+  document.getElementById('drugDetail').innerHTML='';
+  const drugs=Object.values(DB.drugs);
+  if(!drugs.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  container.classList.remove('hidden');
+  container.innerHTML=`<div class="list-grid">${drugs.map(d=>{
+    const name=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || d.id);
+    return `<button class="list-card" onclick="openDrug('${esc(d.id)}')" type="button">
+      <span class="list-icon">ðŸ’Š</span><span class="list-main"><strong>${esc(name)}</strong>
+      <small>${esc(d.class || d.drug_class || '')}${d.page_ref!==undefined?' Â· '+esc(t('page'))+': '+esc(d.page_ref):''}</small></span>
+      <span class="list-arrow">â€¹</span></button>`;
+  }).join('')}</div>`;
+}
+function openDrug(id){if(!DB.drugs[id])return;currentDrugId=id;currentProtocolId=null;currentSkillId=null;document.getElementById('drugsList').classList.add('hidden');renderDrugDetail(id);}
+function renderDrugDetail(id){
+  const d=DB.drugs[id];if(!d)return;
+  const title=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || id);
+  const excluded=new Set(['id','generic_name_ar','generic_name_en','generic_name']);
+  let fields=Object.entries(d).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined)
+    .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
+  document.getElementById('drugDetail').innerHTML=`<div class="detail-panel">
+    <button class="back-btn" onclick="closeDrugDetail()">â† ${esc(t('back'))}</button>
+    <h2 class="detail-title">${esc(title)}</h2>${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+  </div>`;
+}
+function closeDrugDetail(){currentDrugId=null;document.getElementById('drugDetail').innerHTML='';document.getElementById('drugsList').classList.remove('hidden');renderDrugsList();}
+
+function renderSkills(){
+  const container=document.getElementById('skillsList');
+  document.getElementById('skillDetail').innerHTML='';
+  const skills=Object.values(DB.skills);
+  if(!skills.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  container.classList.remove('hidden');
+  container.innerHTML=`<div class="list-grid">${skills.map(s=>{
+    const title=textOf(s,'title_ar','title_en',s.title || s.name || s.id);
+    return `<button class="list-card" onclick="openSkill('${esc(s.id)}')" type="button">
+      <span class="list-icon">ðŸ©º</span><span class="list-main"><strong>${esc(title)}</strong>
+      <small>${esc(s.category || s.page || '')}</small></span><span class="list-arrow">â€¹</span></button>`;
+  }).join('')}</div>`;
+}
+function openSkill(id){if(!DB.skills[id])return;currentSkillId=id;document.getElementById('skillsList').classList.add('hidden');renderSkillDetail(id);}
+function renderSkillDetail(id){
+  const s=DB.skills[id];if(!s)return;
+  const title=textOf(s,'title_ar','title_en',s.title || s.name || id);
+  const excluded=new Set(['id','title_ar','title_en','title','name']);
+  const fields=Object.entries(s).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined)
+    .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
+  document.getElementById('skillDetail').innerHTML=`<div class="detail-panel">
+    <button class="back-btn" onclick="closeSkillDetail()">â† ${esc(t('back'))}</button>
+    <h2 class="detail-title">${esc(title)}</h2>${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+  </div>`;
+}
+function closeSkillDetail(){currentSkillId=null;document.getElementById('skillDetail').innerHTML='';document.getElementById('skillsList').classList.remove('hidden');renderSkills();}
+
+const ALGOS = [
+  {id:'adult_cardiac_arrest',title_ar:'ØªÙˆÙ‚Ù Ø§Ù„Ù‚Ù„Ø¨ Ù„Ø¯Ù‰ Ø§Ù„Ø¨Ø§Ù„ØºÙŠÙ†',title_en:'Adult Cardiac Arrest',steps:[
+    {q_ar:'Ù‡Ù„ Ø§Ù„Ù…Ø±ÙŠØ¶ ÙŠØ³ØªØ¬ÙŠØ¨ØŸ',q_en:'Is the patient responsive?',yes_ar:'Ø§Ù†ØªÙ‚Ù„ Ø¥Ù„Ù‰ Ø§Ù„ØªÙ‚ÙŠÙŠÙ… Ø§Ù„ØªØ§Ù„ÙŠ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ù…Ø¹ØªÙ…Ø¯.',yes_en:'Continue assessment according to the approved protocol.',no_ar:'Ø§Ø·Ù„Ø¨ Ø§Ù„Ø¯Ø¹Ù… ÙˆØ§Ø¨Ø¯Ø£ Ø®Ø·ÙˆØ§Øª Ø§Ù„ØªÙ‚ÙŠÙŠÙ… ÙˆØ§Ù„Ø¥Ù†Ø¹Ø§Ø´ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ù…Ø¹ØªÙ…Ø¯.',no_en:'Call for support and begin assessment and resuscitation steps according to the approved protocol.'},
+    {q_ar:'Ù‡Ù„ Ø§Ù„ØªÙ†ÙØ³ Ø·Ø¨ÙŠØ¹ÙŠØŸ',q_en:'Is breathing normal?',yes_ar:'Ø§Ø³ØªÙ…Ø± ÙÙŠ Ø§Ù„ØªÙ‚ÙŠÙŠÙ… ÙˆØ§Ù„Ù…Ø±Ø§Ù‚Ø¨Ø© ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„.',yes_en:'Continue assessment and monitoring according to protocol.',no_ar:'ØªØ§Ø¨Ø¹ Ù…Ø³Ø§Ø± ØªÙˆÙ‚Ù Ø§Ù„Ù‚Ù„Ø¨ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ Ø§Ù„Ù…Ø¹ØªÙ…Ø¯.',no_en:'Continue the cardiac-arrest pathway according to the approved protocol.'},
+    {q_ar:'Ù‡Ù„ ØªÙˆØ¬Ø¯ Ø¹Ù„Ø§Ù…Ø§Øª Ø¹ÙˆØ¯Ø© Ø§Ù„Ø¯ÙˆØ±Ø© Ø§Ù„Ø¯Ù…ÙˆÙŠØ©ØŸ',q_en:'Are there signs of return of spontaneous circulation?',yes_ar:'Ø§Ù†ØªÙ‚Ù„ Ø¥Ù„Ù‰ Ø±Ø¹Ø§ÙŠØ© Ù…Ø§ Ø¨Ø¹Ø¯ Ø§Ù„Ø¥Ù†Ø¹Ø§Ø´.',yes_en:'Proceed to post-resuscitation care.',no_ar:'Ø§Ø³ØªÙ…Ø± ÙˆÙÙ‚ Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ø§Ù„Ø¥Ù†Ø¹Ø§Ø´ Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø© ÙˆØ§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ.',no_en:'Continue according to the approved resuscitation algorithm and medical direction.'}
+  ]},
+  {id:'post_resuscitation',title_ar:'Ø±Ø¹Ø§ÙŠØ© Ù…Ø§ Ø¨Ø¹Ø¯ Ø¹ÙˆØ¯Ø© Ø§Ù„Ø¯ÙˆØ±Ø© Ø§Ù„Ø¯Ù…ÙˆÙŠØ©',title_en:'Post-Resuscitation Care',steps:[
+    {q_ar:'Ù‡Ù„ Ø¹Ø§Ø¯Øª Ø§Ù„Ø¯ÙˆØ±Ø© Ø§Ù„Ø¯Ù…ÙˆÙŠØ© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ØŸ',q_en:'Has spontaneous circulation returned?',yes_ar:'Ø§Ø¨Ø¯Ø£ ØªÙ‚ÙŠÙŠÙ… ÙˆØ±Ø¹Ø§ÙŠØ© Ù…Ø§ Ø¨Ø¹Ø¯ Ø§Ù„Ø¥Ù†Ø¹Ø§Ø´ ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„.',yes_en:'Begin post-resuscitation assessment and care according to protocol.',no_ar:'Ø§Ø±Ø¬Ø¹ Ø¥Ù„Ù‰ Ø®ÙˆØ§Ø±Ø²Ù…ÙŠØ© Ø§Ù„Ø¥Ù†Ø¹Ø§Ø´ Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø©.',no_en:'Return to the appropriate resuscitation algorithm.'},
+    {q_ar:'Ù‡Ù„ Ø­Ø§Ù„Ø© Ø§Ù„Ù…Ø±ÙŠØ¶ Ù…Ø³ØªÙ‚Ø±Ø©ØŸ',q_en:'Is the patient stable?',yes_ar:'Ø§Ø³ØªÙ…Ø± ÙÙŠ Ø§Ù„Ù…Ø±Ø§Ù‚Ø¨Ø© ÙˆØ§Ù„Ù†Ù‚Ù„ ÙˆÙÙ‚ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ.',yes_en:'Continue monitoring and transport according to medical direction.',no_ar:'Ø¹Ø§Ù„Ø¬ Ø§Ù„Ù…Ø´ÙƒÙ„Ø§Øª Ø§Ù„Ù…ÙƒØªØ´ÙØ© ÙˆÙÙ‚ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„ ÙˆØ§Ø·Ù„Ø¨ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ Ø§Ù„Ø·Ø¨ÙŠ.',no_en:'Manage identified problems according to protocol and seek medical direction.'}
+  ]}
+];
+function renderAlgorithms(){
+  const list=document.getElementById('algorithmsList');
+  if(!currentAlgorithmId){
+    document.getElementById('algorithmPlayer').innerHTML='';
+    list.innerHTML=`<div class="list-grid">${ALGOS.map(a=>`<button class="list-card" onclick="openAlgorithm('${a.id}')" type="button">
+      <span class="list-icon">ðŸ”€</span><span class="list-main"><strong>${esc(textOf(a,'title_ar','title_en'))}</strong>
+      <small>${a.steps.length} ${currentLang==='ar'?'Ø®Ø·ÙˆØ§Øª':'steps'}</small></span><span class="list-arrow">â€¹</span></button>`).join('')}</div>`;
+  }else renderAlgorithmStep();
+}
+function openAlgorithm(id){currentAlgorithmId=id;currentAlgorithmStep=0;renderAlgorithms();}
+function renderAlgorithmStep(){
+  const algo=ALGOS.find(a=>a.id===currentAlgorithmId);
+  if(!algo){currentAlgorithmId=null;renderAlgorithms();return;}
+  document.getElementById('algorithmsList').innerHTML=`<div class="view-top"><button class="back-btn" onclick="closeAlgorithm()">â† ${esc(t('back'))}</button><div><h2>${esc(textOf(algo,'title_ar','title_en'))}</h2></div></div>`;
+  const player=document.getElementById('algorithmPlayer');
+  if(currentAlgorithmStep>=algo.steps.length){
+    player.innerHTML=`<div class="algorithm-step"><h3>${esc(t('finish'))}</h3><button class="primary-btn" onclick="restartAlgorithm()">${esc(t('restart'))}</button></div>`;return;
+  }
+  const step=algo.steps[currentAlgorithmStep];
+  const q=currentLang==='ar'?step.q_ar:step.q_en;
+  player.innerHTML=`<div class="algorithm-step">
+    <div class="step-count">${currentLang==='ar'?'Ø§Ù„Ø®Ø·ÙˆØ©':'STEP'} ${currentAlgorithmStep+1} / ${algo.steps.length}</div>
+    <div class="step-question">${esc(q)}</div>
+    <div class="step-actions">
+      <button class="primary" onclick="answerAlgorithm(true)">${esc(t('yes'))}</button>
+      <button onclick="answerAlgorithm(false)">${esc(t('no'))}</button>
+      <button onclick="nextAlgorithmStep()">${esc(t('next'))}</button>
+    </div>
+    <div id="algorithmAnswer" class="algorithm-note hidden"></div>
+  </div>`;
+}
+function answerAlgorithm(answer){
+  const algo=ALGOS.find(a=>a.id===currentAlgorithmId),step=algo.steps[currentAlgorithmStep];
+  const box=document.getElementById('algorithmAnswer');
+  box.textContent=currentLang==='ar'?(answer?step.yes_ar:step.no_ar):(answer?step.yes_en:step.no_en);
+  box.classList.remove('hidden');
+}
+function nextAlgorithmStep(){currentAlgorithmStep++;renderAlgorithmStep();}
+function restartAlgorithm(){currentAlgorithmStep=0;renderAlgorithmStep();}
+function closeAlgorithm(){currentAlgorithmId=null;currentAlgorithmStep=0;renderAlgorithms();}
+
+function renderCalculator(){
+  const container=document.getElementById('calculatorContent');
+  const drugs=Object.values(DB.drugs);
+  if(!drugs.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  const options=drugs.map(d=>`<option value="${esc(d.id)}">${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.name||d.id))}</option>`).join('');
+  container.innerHTML=`<div class="calculator-card">
+    <div class="form-row"><label for="doseDrug">${esc(t('selectDrug'))}</label>
+      <select class="form-control" id="doseDrug"><option value="">â€” ${esc(t('selectDrug'))} â€”</option>${options}</select></div>
+    <button class="primary-btn" type="button" onclick="showDoseReference()">${esc(t('showDose'))}</button>
+    <div id="doseResult" class="result-box"></div>
+    <p class="footer-note">${esc(t('referenceOnly'))}</p>
+  </div>`;
+}
+function showDoseReference(){
+  const id=document.getElementById('doseDrug').value;
+  const result=document.getElementById('doseResult');
+  if(!id){result.innerHTML=esc(t('chooseDrug'));result.classList.add('show');return;}
+  const d=DB.drugs[id];
+  const keys=['adult_dose','pediatric_dose','dose','route','route_of_administration','page_ref','notes'];
+  const rows=keys.filter(k=>d[k]!==undefined&&d[k]!==null&&d[k]!=='')
+    .map(k=>`<div class="result-line"><strong>${esc(prettyKey(k))}:</strong> ${displayValue(d[k])}</div>`).join('');
+  result.innerHTML=`<h3>${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.name||id))}</h3>${rows||esc(t('noData'))}`;
+  result.classList.add('show');
+}
+
+function setupSearch(){
+  const input=document.getElementById('globalSearch');
+  const results=document.getElementById('searchResults');
+  input.addEventListener('input',()=>{
+    const q=input.value.trim().toLocaleLowerCase();
+    if(!q){results.classList.remove('show');results.innerHTML='';return;}
+    const found=[];
+    const add=(type,id,title,haystack)=>{
+      if(String(haystack).toLocaleLowerCase().includes(q)) found.push({type,id,title});
+    };
+    Object.values(DB.protocols).forEach(p=>add('protocol',p.id,textOf(p,'title_ar','title_en',p.id),[
+      p.title_ar,p.title_en,p.section_ar,p.section_en,p.id
+    ].join(' ')));
+    Object.values(DB.drugs).forEach(d=>add('drug',d.id,textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.id),[
+      d.generic_name,d.generic_name_ar,d.generic_name_en,d.brand_name,d.trade_name,d.class,d.id
+    ].join(' ')));
+    Object.values(DB.skills).forEach(s=>add('skill',s.id,textOf(s,'title_ar','title_en',s.title||s.id),[
+      s.title,s.title_ar,s.title_en,s.name,s.category,s.id
+    ].join(' ')));
+    results.innerHTML=found.length?found.slice(0,30).map(item=>`
+      <div class="search-result" onclick="openSearchResult('${item.type}','${esc(item.id)}')">
+        <div><div class="result-title">${esc(item.title)}</div><div class="result-meta">${esc(t(item.type))}</div></div>
+        <span class="list-arrow">â€¹</span></div>`).join(''):`<div class="search-result"><span class="result-meta">${esc(t('noSearch'))}</span></div>`;
+    results.classList.add('show');
+  });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.search-wrap')) results.classList.remove('show');
+  });
+}
+function openSearchResult(type,id){
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('globalSearch').value='';
+  if(type==='protocol'){switchView('protocols');openProtocol(id);}
+  if(type==='drug'){switchView('drugs');openDrug(id);}
+  if(type==='skill'){switchView('skills');openSkill(id);}
+}
+
+document.getElementById('langToggle').addEventListener('click',()=>{
+  currentLang=currentLang==='ar'?'en':'ar';
+  localStorage.setItem('lang',currentLang);
+  applyLanguage();
+});
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  currentTheme=currentTheme==='dark'?'light':'dark';
+  applyTheme();
+});
+document.addEventListener('DOMContentLoaded',async()=>{
+  applyTheme();
   setupSearch();
-
-  const themeBtn = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  if(savedTheme==='dark'){ document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent='☀️'; }
-  themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme')==='dark';
-    if(isDark){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme','light'); themeBtn.textContent='🌙'; }
-    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); themeBtn.textContent='☀️'; }
-  });
-
-  applyLang(currentLang);
-  document.getElementById('lang-toggle').addEventListener('click', () => {
-    applyLang(currentLang === 'ar' ? 'en' : 'ar');
-    const activeView = document.querySelector('.view.active').id.replace('view-','');
-    if(activeView === 'protocols'){ document.getElementById('protocols-list').dataset.loaded=''; renderProtocols(); }
-    else if(activeView === 'drugs'){ renderDrugsList(); }
-    else if(activeView === 'skills'){ renderSkills(); }
-    else if(activeView === 'algorithms'){ renderAlgorithms(); }
-    else if(activeView === 'calculator'){ renderCalculator(); }
-  });
+  await loadData();
+  applyLanguage();
 });
 </script>
 </body>
