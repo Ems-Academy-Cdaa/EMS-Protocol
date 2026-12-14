@@ -10,14 +10,14 @@
 <style>
 :root{
   --primary:#005A8C; --primary-dark:#003d5c; --accent:#C5A059;
-  --bg:#F4F7F9; --surface:#FFF; --text:#1A1A1A; --muted:#6B7280;
+  --bg:#F4F7F9; --surface:#FFFFFF; --text:#1A1A1A; --muted:#6B7280;
   --border:#E5E7EB; --shadow:0 4px 12px rgba(0,0,0,.06); --radius:16px;
 }
 [data-theme="dark"]{
   --bg:#0F172A; --surface:#1E293B; --text:#F1F5F9; --muted:#94A3B8;
   --border:#334155; --shadow:0 4px 12px rgba(0,0,0,.4); --primary:#38BDF8;
 }
-*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
   font-family:'Cairo','Inter',sans-serif; background:var(--bg); color:var(--text);
   font-size:16px; line-height:1.8; min-height:100vh; padding-bottom:90px; transition:.3s;
@@ -28,116 +28,100 @@ body[dir="ltr"]{font-family:'Inter','Cairo',sans-serif}
   color:#fff; padding:16px 20px; display:flex; justify-content:space-between;
   align-items:center; position:sticky; top:0; z-index:100;
 }
-.logo{font-weight:800; font-size:1.4rem; letter-spacing:.5px}
-.badge{background:var(--accent); color:#000; font-size:.8rem; padding:4px 12px; border-radius:20px; font-weight:700; display:inline-block; margin-top:4px}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:.5px}
+.badge{background:var(--accent);color:#000;font-size:.8rem;padding:4px 12px;border-radius:20px;font-weight:700;display:inline-block;margin-top:4px}
 .icon-btn{
-  background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
-  color:#fff; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; font-size:1rem; margin-left:6px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;font-size:1rem;margin-left:6px;
 }
-.search-wrap{margin:18px 20px; position:relative; z-index:50}
+.search-wrap{margin:18px 20px;position:relative;z-index:50}
 .search-input{
-  width:100%; padding:16px 20px; border-radius:var(--radius);
-  border:1px solid var(--border); background:var(--surface); color:var(--text);
-  font-size:1.05rem; box-shadow:var(--shadow); outline:none;
+  width:100%;padding:16px 20px;border-radius:var(--radius);
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font-size:1.05rem;box-shadow:var(--shadow);outline:none;
 }
 .search-dropdown{
-  position:absolute; top:110%; left:0; width:100%; background:var(--surface);
-  border-radius:var(--radius); box-shadow:0 10px 30px rgba(0,0,0,.18);
-  max-height:400px; overflow-y:auto; border:1px solid var(--border); display:none;
+  position:absolute;top:110%;left:0;width:100%;background:var(--surface);
+  border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.18);
+  max-height:400px;overflow-y:auto;border:1px solid var(--border);display:none;
 }
 .search-dropdown.show{display:block}
-.search-item{
-  padding:14px 18px; border-bottom:1px solid var(--border);
-  display:flex; justify-content:space-between; align-items:center; cursor:pointer;
-}
-.search-item-title{font-weight:700; font-size:1rem}
-.search-item-meta{font-size:.8rem; color:var(--muted)}
-.badge-type{background:var(--primary); color:#fff; padding:4px 12px; border-radius:8px; font-size:.75rem; font-weight:700}
-
-/* Grid */
-.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding:0 20px 20px}
+.search-item{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.search-item-title{font-weight:700;font-size:1rem}
+.search-item-meta{font-size:.8rem;color:var(--muted)}
+.badge-type{background:var(--primary);color:#fff;padding:4px 12px;border-radius:8px;font-size:.75rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 20px 20px}
 .card{
-  background:var(--surface); border-radius:var(--radius); padding:24px 14px;
-  text-align:center; text-decoration:none; color:var(--text);
-  box-shadow:var(--shadow); border:1px solid var(--border); cursor:pointer;
+  background:var(--surface);border-radius:var(--radius);padding:24px 14px;
+  text-align:center;text-decoration:none;color:var(--text);
+  box-shadow:var(--shadow);border:1px solid var(--border);cursor:pointer;
 }
-.card-icon{font-size:2.6rem; margin-bottom:10px}
-.card-title{font-weight:700; font-size:1rem}
-
-/* Sections */
-.section{background:var(--surface); border-radius:var(--radius); padding:20px; margin:0 20px 18px; box-shadow:var(--shadow); border:1px solid var(--border);}
-.section-title{color:var(--primary); font-size:1.2rem; font-weight:800; margin-bottom:14px; padding-bottom:10px; border-bottom:2px solid var(--accent); display:flex; align-items:center; gap:10px}
+.card:active{transform:scale(.96)}
+.card-icon{font-size:2.6rem;margin-bottom:10px}
+.card-title{font-weight:700;font-size:1rem}
+.section{background:var(--surface);border-radius:var(--radius);padding:20px;margin:0 20px 18px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.section-title{color:var(--primary);font-size:1.2rem;font-weight:800;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:10px}
 .list{list-style:none}
 .list li{border-bottom:1px solid var(--border)}
-.list a{display:flex; justify-content:space-between; align-items:center; padding:16px 6px; text-decoration:none; color:var(--text); font-weight:600; font-size:1.05rem}
-.page-no{color:var(--muted); font-size:.85rem}
-
-/* Bottom Nav */
-.bottom-nav{position:fixed; bottom:0; left:0; width:100%; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:10px 0 14px; z-index:300; box-shadow:0 -2px 12px rgba(0,0,0,.08)}
-.nav-item{display:flex; flex-direction:column; align-items:center; text-decoration:none; color:var(--muted); font-size:.78rem; font-weight:700; cursor:pointer; flex:1}
+.list a{display:flex;justify-content:space-between;align-items:center;padding:16px 6px;text-decoration:none;color:var(--text);font-weight:600;font-size:1.05rem}
+.page-no{color:var(--muted);font-size:.85rem}
+.bottom-nav{
+  position:fixed;bottom:0;left:0;width:100%;background:var(--surface);
+  border-top:1px solid var(--border);display:flex;justify-content:space-around;
+  padding:10px 0 14px;z-index:300;box-shadow:0 -2px 12px rgba(0,0,0,.08);
+}
+.nav-item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;flex:1}
 .nav-item.active{color:var(--primary)}
-.nav-icon{font-size:1.5rem; margin-bottom:3px}
-
-/* Protocol Header */
-.protocol-header{background:var(--surface); border-radius:var(--radius); padding:22px; margin:16px 20px; box-shadow:var(--shadow); border:1px solid var(--border); text-align:center;}
-.protocol-title-ar{font-size:1.6rem; font-weight:800; color:var(--primary); margin-bottom:6px; line-height:1.4}
-.protocol-title-en{font-size:1.15rem; font-weight:600; color:var(--muted); margin-bottom:12px}
-.protocol-meta{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:14px}
-.meta-badge{background:var(--bg); color:var(--text); padding:6px 14px; border-radius:20px; font-size:.9rem; font-weight:600; border:1px solid var(--border)}
-.provider-badges{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px}
-.provider-badge{padding:10px 18px; border-radius:12px; font-weight:800; font-size:.95rem; cursor:pointer; border:2px solid transparent; transition:.2s; display:flex; align-items:center; gap:6px}
-.provider-badge.emt{background:#E0F2FE; color:#0369A1}
-.provider-badge.aemt{background:#FEF3C7; color:#92400E}
-.provider-badge.paramedic{background:#FEE2E2; color:#991B1B}
-.provider-badge.active{border-color:var(--primary); transform:scale(1.05)}
-[data-theme="dark"] .provider-badge.emt{background:#0C4A6E; color:#BAE6FD}
-[data-theme="dark"] .provider-badge.aemt{background:#78350F; color:#FDE68A}
-[data-theme="dark"] .provider-badge.paramedic{background:#7F1D1D; color:#FECACA}
-
-/* Info Cards */
-.info-card{background:var(--surface); border-radius:var(--radius); padding:18px 20px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
-.info-card-header{display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:1.15rem; color:var(--accent); cursor:pointer}
-.info-card-header .icon{font-size:1.3rem; margin-left:8px}
-.info-card-header .arrow{font-size:1.4rem; font-weight:800; color:var(--primary)}
-.info-card-content{max-height:0; overflow:hidden; transition:max-height .35s ease; margin-top:0}
-.info-card.open .info-card-content{max-height:4000px; margin-top:14px}
+.nav-icon{font-size:1.5rem;margin-bottom:3px}
+.protocol-header{background:var(--surface);border-radius:var(--radius);padding:22px;margin:16px 20px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center;}
+.protocol-title-ar{font-size:1.6rem;font-weight:800;color:var(--primary);margin-bottom:6px;line-height:1.4}
+.protocol-title-en{font-size:1.15rem;font-weight:600;color:var(--muted);margin-bottom:12px}
+.protocol-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.meta-badge{background:var(--bg);color:var(--text);padding:6px 14px;border-radius:20px;font-size:.9rem;font-weight:600;border:1px solid var(--border)}
+.provider-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.provider-badge{padding:10px 18px;border-radius:12px;font-weight:800;font-size:.95rem;cursor:pointer;border:2px solid transparent;transition:.2s;display:flex;align-items:center;gap:6px}
+.provider-badge.emt{background:#E0F2FE;color:#0369A1}
+.provider-badge.aemt{background:#FEF3C7;color:#92400E}
+.provider-badge.paramedic{background:#FEE2E2;color:#991B1B}
+.provider-badge.active{border-color:var(--primary);transform:scale(1.05)}
+[data-theme="dark"] .provider-badge.emt{background:#0C4A6E;color:#BAE6FD}
+[data-theme="dark"] .provider-badge.aemt{background:#78350F;color:#FDE68A}
+[data-theme="dark"] .provider-badge.paramedic{background:#7F1D1D;color:#FECACA}
+.info-card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.info-card-header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.15rem;color:var(--accent);cursor:pointer}
+.info-card-header .icon{font-size:1.3rem;margin-left:8px}
+.info-card-header .arrow{font-size:1.4rem;font-weight:800;color:var(--primary)}
+.info-card-content{max-height:0;overflow:hidden;transition:max-height .3s ease;margin-top:0}
+.info-card.open .info-card-content{max-height:4000px;margin-top:14px}
 .info-card-content ul{padding:8px 22px 8px 0}
 body[dir="ltr"] .info-card-content ul{padding:8px 0 8px 22px}
-.info-card-content li{margin-bottom:10px; line-height:1.8; font-size:1.05rem; color:var(--text)}
-.info-card-content p{margin-bottom:10px; font-size:1.05rem; line-height:1.8; color:var(--text)}
-.info-card-content h4{color:var(--primary); margin:14px 0 8px; font-size:1.05rem}
-.med-item{background:var(--bg); border-radius:10px; padding:12px 16px; margin-bottom:10px; font-size:1rem}
+.info-card-content li{margin-bottom:10px;line-height:1.8;font-size:1.05rem;color:var(--text)}
+.info-card-content p{margin-bottom:10px;font-size:1.05rem;line-height:1.8;color:var(--text)}
+.info-card-content h4{color:var(--primary);margin:14px 0 8px;font-size:1.05rem}
+.med-item{background:var(--bg);border-radius:10px;padding:12px 16px;margin-bottom:10px;font-size:1rem}
 .med-item strong{color:var(--primary)}
-
-/* Algorithms */
-.algo-step{background:var(--surface); border-radius:var(--radius); padding:22px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
-.algo-step p{font-size:1.08rem; line-height:1.8; margin-bottom:12px}
-.algo-actions{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
-.btn{display:inline-block; padding:12px 22px; border-radius:12px; border:none; cursor:pointer; font-weight:700; font-size:1rem}
-.btn-primary{background:var(--primary); color:#fff}
-.btn-gold{background:var(--accent); color:#000}
-.btn-yes{background:#10B981; color:#fff; flex:1}
-.btn-no{background:#DC2626; color:#fff; flex:1}
-.btn-back{background:var(--bg); color:var(--text); margin:16px 20px; display:inline-block}
-.btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9); color:#fff; margin-top:12px; display:block; text-align:center; text-decoration:none}
-
-/* Drug & Skill */
-.drug-card{background:var(--surface); border-radius:var(--radius); padding:20px; margin:0 20px 14px; box-shadow:var(--shadow); border:1px solid var(--border);}
-.drug-card h4{color:var(--primary); font-size:1.3rem; margin-bottom:6px}
-.drug-card .class{font-size:.95rem; color:var(--muted); margin-bottom:10px; font-weight:600}
-.drug-card p{font-size:1rem; margin-bottom:8px; line-height:1.7}
-
-/* About */
-.about-card{background:var(--surface); border-radius:var(--radius); padding:28px 22px; margin:20px; text-align:center; box-shadow:var(--shadow); border-top:5px solid var(--accent);}
-.about-name{font-size:1.5rem; font-weight:800; color:var(--primary); margin:14px 0}
-.message{background:var(--bg); padding:18px; border-radius:12px; margin-top:16px; line-height:2; font-size:1rem}
-
-/* Utilities */
+.algo-step{background:var(--surface);border-radius:var(--radius);padding:22px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.algo-step p{font-size:1.08rem;line-height:1.8;margin-bottom:12px}
+.algo-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:1rem}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-gold{background:var(--accent);color:#000}
+.btn-yes{background:#10B981;color:#fff;flex:1}
+.btn-no{background:#DC2626;color:#fff;flex:1}
+.btn-back{background:var(--bg);color:var(--text);margin:16px 20px;display:inline-block}
+.btn-algo{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;margin-top:12px;display:block;text-align:center;text-decoration:none}
+.drug-card{background:var(--surface);border-radius:var(--radius);padding:20px;margin:0 20px 14px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.drug-card h4{color:var(--primary);font-size:1.3rem;margin-bottom:6px}
+.drug-card .class{font-size:.95rem;color:var(--muted);margin-bottom:10px;font-weight:600}
+.drug-card p{font-size:1rem;margin-bottom:8px;line-height:1.7}
+.about-card{background:var(--surface);border-radius:var(--radius);padding:28px 22px;margin:20px;text-align:center;box-shadow:var(--shadow);border-top:5px solid var(--accent);}
+.about-name{font-size:1.5rem;font-weight:800;color:var(--primary);margin:14px 0}
+.message{background:var(--bg);padding:18px;border-radius:12px;margin-top:16px;line-height:2;font-size:1rem}
 .view{display:none} .view.active{display:block}
-.loading{text-align:center; padding:50px; color:var(--primary); font-weight:700; font-size:1.1rem}
-table.peds{width:100%; border-collapse:collapse; margin:10px 0; font-size:.95rem}
-table.peds th,table.peds td{border:1px solid var(--border); padding:10px 8px; text-align:center}
-table.peds th{background:var(--primary); color:#fff; font-weight:700}
+.loading{text-align:center;padding:50px;color:var(--primary);font-weight:700;font-size:1.1rem}
+table.peds{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+table.peds th,table.peds td{border:1px solid var(--border);padding:10px 8px;text-align:center}
+table.peds th{background:var(--primary);color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -168,7 +152,6 @@ table.peds th{background:var(--primary); color:#fff; font-weight:700}
       <div class="card" onclick="switchView('pediatric')"><div class="card-icon">👶</div><div class="card-title" data-i18n="pediatric">الأطفال</div></div>
       <div class="card" onclick="switchView('about')"><div class="card-icon">ℹ️</div><div class="card-title" data-i18n="about">عن التطبيق</div></div>
     </div>
-    <div id="home-sections"></div>
   </div>
 
   <div id="view-protocols" class="view"><div id="protocols-list" class="loading">جاري التحميل...</div></div>
@@ -241,6 +224,7 @@ function applyLang(lang){
     const k = el.getAttribute('data-i18n');
     if(I18N[lang][k]) el.textContent = I18N[lang][k];
   });
+  document.getElementById('search').placeholder = t('search');
   document.getElementById('about-name').textContent = I18N[lang].author_name;
   document.getElementById('about-authority').textContent = I18N[lang].authority;
   document.getElementById('about-message').innerHTML = I18N[lang].about_message;
@@ -253,7 +237,8 @@ async function loadData(){
   try{
     const pr = await (await fetch('data/protocols.json')).json();
     pr.sections.forEach(sec => sec.protocols.forEach(p => {
-      p.section = sec.title_ar || sec.title_en;
+      p.section_ar = sec.title_ar || sec.title_en;
+      p.section_en = sec.title_en;
       p.section_icon = sec.icon;
       DB.protocols[p.id] = p;
     }));
@@ -292,8 +277,9 @@ function renderProtocols(){
   const container = document.getElementById('protocols-list');
   const groups = {};
   Object.values(DB.protocols).forEach(p => {
-    if(!groups[p.section]) groups[p.section] = { icon: p.section_icon || '📌', items: [] };
-    groups[p.section].items.push(p);
+    const secKey = currentLang === 'ar' ? p.section_ar : p.section_en;
+    if(!groups[secKey]) groups[secKey] = { icon: p.section_icon || '📌', items: [] };
+    groups[secKey].items.push(p);
   });
   let html = '';
   Object.entries(groups).forEach(([sec,data]) => {
@@ -301,7 +287,7 @@ function renderProtocols(){
       <div class="section-title">${data.icon} ${sec}</div>
       <ul class="list">
         ${data.items.map(p => `<li><a href="#" onclick="openProtocol('${p.id}');return false;">
-          <span>${p.title_ar || p.title_en}</span>
+          <span>${currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en}</span>
           <span class="page-no">${currentLang==='ar'?'ص':'P'} ${p.source_page || ''}</span>
         </a></li>`).join('')}
       </ul>
@@ -316,10 +302,13 @@ function openProtocol(id){
   const p = DB.protocols[id];
   if(!p) return;
   const container = document.getElementById('protocols-list');
+  const title = currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en;
+  const subtitle = currentLang==='ar' && p.title_en && p.title_ar ? `<div class="protocol-title-en">${p.title_en}</div>` : '';
+
   let html = `<button class="btn btn-back" onclick="renderProtocols()">${t('back')}</button>
     <div class="protocol-header">
-      <div class="protocol-title-ar">${p.title_ar || p.title_en}</div>
-      ${p.title_en && p.title_ar ? `<div class="protocol-title-en">${p.title_en}</div>` : ''}
+      <div class="protocol-title-ar">${title}</div>
+      ${subtitle}
       <div class="protocol-meta">
         <span class="meta-badge">📄 ${currentLang==='ar'?'صفحة':'Page'} ${p.source_page||''}</span>
         <span class="meta-badge">${p.age_group||''}</span>
@@ -472,8 +461,9 @@ function renderSkills(){
       if(Array.isArray(val)) details += `<h4>${k.replace(/_/g,' ')}</h4><ul>${val.map(i=>`<li>${i}</li>`).join('')}</ul>`;
       else details += `<h4>${k.replace(/_/g,' ')}</h4><p>${val}</p>`;
     });
+    const title = currentLang==='ar' ? (s.title_ar||s.title_en) : s.title_en;
     return `<div class="info-card" onclick="toggleCard(this)">
-      <div class="info-card-header"><span><span class="icon">🩺</span>${s.title_ar||s.title_en}</span><span class="arrow">+</span></div>
+      <div class="info-card-header"><span><span class="icon">🩺</span>${title}</span><span class="arrow">+</span></div>
       <div class="info-card-content">${details}<p class="note">${currentLang==='ar'?'صفحة':'Page'} ${s.source_page||''}</p></div>
     </div>`;
   }).join('');
@@ -509,16 +499,18 @@ function setupSearch(){
     if(q.length < 2){ dropdown.classList.remove('show'); return; }
     const results = [];
     Object.values(DB.protocols).forEach(p => {
-      if((p.title_ar||p.title_en||'').toLowerCase().includes(q))
-        results.push({title:p.title_ar||p.title_en, type: currentLang==='ar'?'بروتوكول':'Protocol', action:()=>{switchView('protocols'); openProtocol(p.id);}});
+      const title = currentLang==='ar' ? (p.title_ar||p.title_en) : p.title_en;
+      if((title||'').toLowerCase().includes(q) || (p.title_en||'').toLowerCase().includes(q))
+        results.push({title, type: currentLang==='ar'?'بروتوكول':'Protocol', action:()=>{switchView('protocols'); openProtocol(p.id);}});
     });
     Object.values(DB.drugs).forEach(d => {
       if((d.generic_name||'').toLowerCase().includes(q))
         results.push({title:d.generic_name, type: currentLang==='ar'?'دواء':'Drug', action:()=>switchView('drugs')});
     });
     Object.values(DB.skills).forEach(s => {
-      if((s.title_ar||s.title_en||'').toLowerCase().includes(q))
-        results.push({title:s.title_ar||s.title_en, type: currentLang==='ar'?'مهارة':'Skill', action:()=>switchView('skills')});
+      const title = currentLang==='ar' ? (s.title_ar||s.title_en) : s.title_en;
+      if((title||'').toLowerCase().includes(q))
+        results.push({title, type: currentLang==='ar'?'مهارة':'Skill', action:()=>switchView('skills')});
     });
     dropdown.innerHTML = '';
     if(!results.length){
@@ -544,23 +536,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadData();
   setupSearch();
 
-  const home = document.getElementById('home-sections');
-  const groups = {};
-  Object.values(DB.protocols).forEach(p => {
-    if(!groups[p.section]) groups[p.section] = { icon: p.section_icon || '📌', items: [] };
-    groups[p.section].items.push(p);
-  });
-  home.innerHTML = Object.entries(groups).map(([sec,data]) => `
-    <div class="section">
-      <div class="section-title">${data.icon} ${sec}</div>
-      <ul class="list">
-        ${data.items.map(p => `<li><a href="#" onclick="openProtocol('${p.id}');switchView('protocols');return false;">
-          <span>${p.title_ar||p.title_en}</span>
-          <span class="page-no">${currentLang==='ar'?'ص':'P'} ${p.source_page||''}</span>
-        </a></li>`).join('')}
-      </ul>
-    </div>`).join('');
-
   const themeBtn = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme') || 'light';
   if(savedTheme==='dark'){ document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent='☀️'; }
@@ -574,8 +549,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('lang-toggle').addEventListener('click', () => {
     applyLang(currentLang === 'ar' ? 'en' : 'ar');
     const activeView = document.querySelector('.view.active').id.replace('view-','');
-    if(activeView === 'home') location.reload();
-    else switchView(activeView);
+    if(activeView === 'protocols'){ document.getElementById('protocols-list').dataset.loaded=''; renderProtocols(); }
+    else if(activeView === 'drugs'){ renderDrugs(); }
+    else if(activeView === 'skills'){ renderSkills(); }
+    else if(activeView === 'algorithms'){ renderAlgorithms(); }
+    else if(activeView === 'pediatric'){ renderPediatric(); }
   });
 });
 </script>
