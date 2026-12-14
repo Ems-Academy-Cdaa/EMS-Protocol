@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#123B5D">
   <meta name="description" content="CDAA EMS - مرجع البروتوكولات والمهارات والأدوية الإسعافية">
   <title>CDAA EMS | المرجع الطبي الإسعافي</title>
@@ -140,6 +140,18 @@
     .nav-item .nav-icon{font-size:19px;line-height:1.4}
     .nav-item.active{color:var(--teal);background:var(--teal-soft)}
     .footer-note{text-align:center;color:var(--muted);font-size:10px;margin:25px 0 0}
+    .source-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}
+    .source-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid rgba(8,126,139,.28);background:var(--teal-soft);color:var(--teal);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800}
+    .source-link:hover{filter:brightness(.96);transform:translateY(-1px)}
+    .source-note{font-size:11px;color:var(--muted);margin:8px 0 0}
+    .algo-reference{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .algo-reference strong{display:block;font-size:14px;font-weight:800}
+    .algo-reference small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .algo-reference .source-link{flex:none}
+    .section-banner{background:linear-gradient(120deg,var(--navy),#17627A);color:white;padding:17px 19px;border-radius:16px;margin:4px 0 15px}
+    .section-banner strong{font-size:15px;font-weight:800;display:block}
+    .section-banner p{font-size:12px;color:rgba(255,255,255,.78);margin:4px 0 0}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     .hidden{display:none!important}
     @media(max-width:760px){
       .header-inner{padding:10px 14px}.brand-name{font-size:16px}.brand-sub{font-size:10px}
@@ -263,6 +275,8 @@
         <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية.</p>
         <p data-i18n="medicalDisclaimer">يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها. لا يُعد هذا التطبيق بديلاً عن التقييم السريري أو التوجيه الطبي.</p>
         <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div>
+        <div class="source-actions"><a class="source-link" href="https://github.com/Ems-Academy-Cdaa/EMS-Protocol-/blob/877108c0e19ead072303e444942e3aac541ab1be/CDAA_EMS_Protocol_V6.pdf" target="_blank" rel="noopener noreferrer">📘 <span data-i18n="officialBook">فتح البروتوكول الرسمي الكامل</span></a></div>
+        <p class="source-note" data-i18n="sourceNote">أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.</p>
       </div>
     </section>
   </main>
@@ -318,7 +332,7 @@ const I18N = {
     chooseDrug:'يرجى اختيار دواء.',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',
     skill:'مهارة',drug:'دواء',next:'التالي',yes:'نعم',no:'لا',restart:'إعادة البدء',
     finish:'انتهت الخطوات المتاحة في هذه الخوارزمية.',noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
-    open:'فتح',search:'بحث',unknown:'غير محدد'
+    open:'فتح',search:'بحث',unknown:'غير محدد',officialBook:'فتح البروتوكول الرسمي الكامل',openAtPage:'فتح المرجع عند الصفحة',sourceNote:'أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.',officialAlgorithms:'المسارات والخوارزميات في المرجع الرسمي',officialAlgorithmsNote:'اختر الموضوع لفتح موضعه في ملف البروتوكول الرسمي. تبقى تفاصيل الخطوات والقرارات كما وردت في المرجع.',officialRef:'مرجع رسمي'
   },
   en: {
     subtitle:'Emergency Medical Reference',authority:'Civil Defence and Ambulance Authority — Oman',welcomeTitle:'Welcome to CDAA EMS',
@@ -346,10 +360,21 @@ const I18N = {
     chooseDrug:'Please select a drug.',noSearch:'No matching results.',protocol:'Protocol',
     skill:'Skill',drug:'Drug',next:'Next',yes:'Yes',no:'No',restart:'Restart',
     finish:'The available steps in this algorithm are complete.',noIntervention:'No intervention data is available for this provider level.',
-    open:'Open',search:'Search',unknown:'Not specified'
+    open:'Open',search:'Search',unknown:'Not specified',officialBook:'Open the complete official protocol',openAtPage:'Open reference at page',sourceNote:'Displayed page numbers refer to the printed page numbers in the official manual.',officialAlgorithms:'Clinical pathways and algorithms in the official manual',officialAlgorithmsNote:'Select a topic to open its location in the official protocol PDF. Follow the complete steps and decisions in the source manual.',officialRef:'Official reference'
   }
 };
 
+const OFFICIAL_PDF_URL = 'https://github.com/Ems-Academy-Cdaa/EMS-Protocol-/blob/877108c0e19ead072303e444942e3aac541ab1be/CDAA_EMS_Protocol_V6.pdf';
+// The PDF includes six preliminary pages before the printed protocol pagination.
+function officialPdfPage(printedPage){
+  const n=Number(printedPage);
+  if(!Number.isFinite(n) || n < 1) return OFFICIAL_PDF_URL;
+  return `${OFFICIAL_PDF_URL}#page=${n+6}`;
+}
+function officialPageLink(page){
+  if(page===undefined || page===null || page==='') return '';
+  return `<div class="source-actions"><a class="source-link" href="${officialPdfPage(page)}" target="_blank" rel="noopener noreferrer">📘 ${esc(t('openAtPage'))} ${esc(page)}</a></div>`;
+}
 function t(key){ return I18N[currentLang][key] || key; }
 function isRTL(){ return currentLang === 'ar'; }
 function textOf(obj, arKey, enKey, fallback=''){
@@ -440,7 +465,7 @@ async function loadData(){
     renderActiveView();
   }catch(error){
     console.error('Data loading error:',error);
-    ['protocolsList','drugsList','skillsList','calculatorContent'].forEach(id=>{
+    ['protocolsList','drugsList','skillsList','calculatorContent','algorithmsList'].forEach(id=>{
       const el=document.getElementById(id);
       if(el) el.innerHTML=`<div class="error-state">${esc(t('loadError'))}</div>`;
     });
@@ -487,6 +512,7 @@ function renderProtocolDetail(id){
       ${p.page !== undefined ? `<span class="meta-pill">${esc(t('page'))}: ${esc(p.page)}</span>`:''}
       ${p.section_icon ? `<span class="meta-pill">${esc(textOf(p,'section_ar','section_en'))}</span>`:''}
     </div>
+    ${officialPageLink(p.page)}
     <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
       ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
     </div></div>
@@ -531,7 +557,7 @@ function renderDrugDetail(id){
     .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('drugDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeDrugDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(d.page_ref ?? d.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 function closeDrugDetail(){currentDrugId=null;document.getElementById('drugDetail').innerHTML='';document.getElementById('drugsList').classList.remove('hidden');renderDrugsList();}
@@ -558,7 +584,7 @@ function renderSkillDetail(id){
     .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('skillDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeSkillDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(s.page_ref ?? s.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 function closeSkillDetail(){currentSkillId=null;document.getElementById('skillDetail').innerHTML='';document.getElementById('skillsList').classList.remove('hidden');renderSkills();}
@@ -574,13 +600,31 @@ const ALGOS = [
     {q_ar:'هل حالة المريض مستقرة؟',q_en:'Is the patient stable?',yes_ar:'استمر في المراقبة والنقل وفق التوجيه الطبي.',yes_en:'Continue monitoring and transport according to medical direction.',no_ar:'عالج المشكلات المكتشفة وفق البروتوكول واطلب التوجيه الطبي.',no_en:'Manage identified problems according to protocol and seek medical direction.'}
   ]}
 ];
+const OFFICIAL_ALGORITHM_REFERENCES = [
+  {ar:'توقف القلب لدى البالغين',en:'Cardiac Arrest (Adult)',page:119},
+  {ar:'توقف القلب لدى الأطفال',en:'Cardiac Arrest (Pediatric)',page:123},
+  {ar:'بطء القلب لدى البالغين',en:'Bradycardia (Adult)',page:127},
+  {ar:'بطء القلب لدى الأطفال',en:'Bradycardia (Pediatric)',page:129},
+  {ar:'تسرّع القلب لدى البالغين',en:'Tachycardia (Adult)',page:131},
+  {ar:'تسرّع القلب لدى الأطفال',en:'Tachycardia (Pediatric)',page:134},
+  {ar:'الرعاية بعد الإنعاش لدى البالغين',en:'Post-resuscitation Care (Adult)',page:136},
+  {ar:'الرعاية بعد الإنعاش لدى الأطفال',en:'Post-resuscitation Care (Pediatric)',page:138},
+  {ar:'بدء الإنعاش وإنهاؤه',en:'Resuscitation Initiation & Termination',page:146},
+  {ar:'توقف القلب الناتج عن الإصابة',en:'Traumatic Cardiac Arrest',page:178},
+  {ar:'قرار فرز ونقل حالات الإصابات',en:'Trauma Triage & Transport Decision',page:207}
+];
 function renderAlgorithms(){
   const list=document.getElementById('algorithmsList');
   if(!currentAlgorithmId){
     document.getElementById('algorithmPlayer').innerHTML='';
-    list.innerHTML=`<div class="list-grid">${ALGOS.map(a=>`<button class="list-card" onclick="openAlgorithm('${a.id}')" type="button">
+    const official = `<div class="section-banner"><strong>${esc(t('officialAlgorithms'))}</strong><p>${esc(t('officialAlgorithmsNote'))}</p></div>
+      <div class="list-grid">${OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<div class="algo-reference"><div><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page} · ${esc(t('officialRef'))}</small></div><a class="source-link" href="${officialPdfPage(a.page)}" target="_blank" rel="noopener noreferrer">📘 ${esc(t('open'))}</a></div>`).join('')}</div>`;
+    const interactive = `<div class="section-heading"><h2>${currentLang==='ar'?'مسارات تفاعلية مختصرة':'Short interactive pathways'}</h2></div>
+      <p class="source-note">${currentLang==='ar'?'هذه المسارات المختصرة لا تستبدل المخططات والخطوات الكاملة في المرجع الرسمي.':'These short pathways do not replace the full algorithms and instructions in the official manual.'}</p>
+      <div class="list-grid">${ALGOS.map(a=>`<button class="list-card" onclick="openAlgorithm('${a.id}')" type="button">
       <span class="list-icon">🔀</span><span class="list-main"><strong>${esc(textOf(a,'title_ar','title_en'))}</strong>
       <small>${a.steps.length} ${currentLang==='ar'?'خطوات':'steps'}</small></span><span class="list-arrow">‹</span></button>`).join('')}</div>`;
+    list.innerHTML=official+interactive;
   }else renderAlgorithmStep();
 }
 function openAlgorithm(id){currentAlgorithmId=id;currentAlgorithmStep=0;renderAlgorithms();}
