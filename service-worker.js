@@ -1,12 +1,33 @@
 // CDAA EMS Protocol V6 â€” offline support. Bump CACHE_VERSION on every content release.
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = `cdaa-ems-${CACHE_VERSION}`;
 const CORE = [
   './', './index.html', './manifest.json',
   './data/protocols.json', './data/drugs.json', './data/skills.json',
-  './assets/algorithms/page-117.jpg', './assets/algorithms/page-119.jpg',
-  './assets/algorithms/page-123.jpg', './assets/algorithms/page-134.jpg',
-  './assets/algorithms/page-170.jpg', './assets/algorithms/page-198.jpg'
+  './assets/algorithms/appendix-blue.jpg',
+  './assets/algorithms/appendix-gray.jpg',
+  './assets/algorithms/appendix-green.jpg',
+  './assets/algorithms/appendix-orange.jpg',
+  './assets/algorithms/appendix-pink.jpg',
+  './assets/algorithms/appendix-purple.jpg',
+  './assets/algorithms/appendix-red.jpg',
+  './assets/algorithms/appendix-white.jpg',
+  './assets/algorithms/appendix-yellow.jpg',
+  './assets/algorithms/pdf-101.jpg',
+  './assets/algorithms/pdf-123.jpg',
+  './assets/algorithms/pdf-125.jpg',
+  './assets/algorithms/pdf-127.jpg',
+  './assets/algorithms/pdf-129.jpg',
+  './assets/algorithms/pdf-131.jpg',
+  './assets/algorithms/pdf-134.jpg',
+  './assets/algorithms/pdf-136.jpg',
+  './assets/algorithms/pdf-138.jpg',
+  './assets/algorithms/pdf-140.jpg',
+  './assets/algorithms/pdf-179.jpg',
+  './assets/algorithms/pdf-207.jpg',
+  './assets/algorithms/pdf-213.jpg',
+  './assets/algorithms/pdf-214.jpg',
+  './assets/algorithms/pdf-93.jpg'
 ];
 
 self.addEventListener('install', (event) => {
