@@ -252,12 +252,31 @@
     .settings-card{background:#f8fbff;border:1px solid #c5d8f2;border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.settings-row{width:100%;border:0;border-bottom:1px solid #d7e4f5;background:transparent;color:#10284c;padding:15px;display:flex;justify-content:space-between;align-items:center;text-align:start;font:700 14px Cairo, sans-serif}.settings-row:last-child{border:0}.settings-row strong{color:#0757b8}.settings-row select{border:1px solid #c5d8f2;border-radius:9px;padding:6px;background:#fff;color:#10284c}
     @media(min-width:600px){.page-shell{padding-top:15px}.reference-hero{min-height:245px;padding:25px}.home-card{min-height:138px}.home-card h3{font-size:14px}}
     @media(max-width:370px){.home-card{min-height:112px}.home-card h3{font-size:11px}.home-card p{font-size:10px}.hero-ar{font-size:17px}}
+
+.list-search{margin:6px 0 14px}
+.list-search input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:15px;box-shadow:var(--shadow)}
+.list-search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.algo-hint{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.algo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.algo-grid{grid-template-columns:repeat(3,1fr)}}
+.algo-card{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);text-align:start;cursor:pointer;color:var(--text);font-family:inherit}
+.algo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;background:#fff;border:1px solid var(--border)}
+.algo-card-title{font-weight:700;font-size:13px;line-height:1.4}
+.algo-card small{color:var(--muted)}
+.algo-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#0b1b2b;color:#fff}
+.algo-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:#123B5D}
+.algo-bar-title{flex:1;min-width:0;display:flex;flex-direction:column}
+.algo-bar-title strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.algo-bar-title small{opacity:.8;font-size:12px}
+.algo-btn{min-width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:15px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px;cursor:pointer}
+.algo-btn:disabled{opacity:.35}
+.algo-scroll{flex:1;overflow:auto;background:#fff;direction:ltr;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.algo-scroll img{display:block;width:100%;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}
+.algo-tools{display:flex;justify-content:space-between;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:#123B5D}
+body.no-scroll{overflow:hidden}
 </style>
 </head>
 <body dir="rtl">
-  <div class="review-banner" role="note" style="background:#fff3d9;color:#493a1b;border-bottom:2px solid #e0ae42;padding:8px 14px;font:700 12px/1.6 Cairo,Tahoma,sans-serif;text-align:center">
-    ⚠️ نسخة إلكترونية غير معتمدة طبياً بعد — المرجع الرسمي هو الكتاب المطبوع (CDAA EMS Protocol V6). / Unapproved electronic version — the official printed manual is the reference.
-  </div>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -318,36 +337,39 @@
     </section>
 
     <section id="view-protocols" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر القسم ثم البروتوكول المطلوب.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر القسم ثم البروتوكول المطلوب.</p></div></div>
+      <div id="searchBar-protocols" class="list-search"><input type="search" id="listSearch-protocols" oninput="filterList('protocols')" autocomplete="off" enterkeyhint="search" aria-label="search"></div>
       <div id="protocolsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="protocolDetail"></div>
     </section>
 
     <section id="view-drugs" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="drugs">الأدوية</h1><p data-i18n="drugsIntro">معلومات الأدوية كما وردت في ملف البيانات.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="drugs">الأدوية</h1><p data-i18n="drugsIntro">معلومات الأدوية كما وردت في ملف البيانات.</p></div></div>
+      <div id="searchBar-drugs" class="list-search"><input type="search" id="listSearch-drugs" oninput="filterList('drugs')" autocomplete="off" enterkeyhint="search" aria-label="search"></div>
       <div id="drugsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="drugDetail"></div>
     </section>
 
     <section id="view-skills" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="skills">المهارات</h1><p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="skills">المهارات</h1><p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p></div></div>
+      <div id="searchBar-skills" class="list-search"><input type="search" id="listSearch-skills" oninput="filterList('skills')" autocomplete="off" enterkeyhint="search" aria-label="search"></div>
       <div id="skillsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="skillDetail"></div>
     </section>
 
     <section id="view-algorithms" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">اختر خوارزمية لعرض خطواتها التفاعلية.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">اختر خوارزمية لعرض خطواتها التفاعلية.</p></div></div>
       <div id="algorithmsList"></div>
       <div id="algorithmPlayer"></div><div id="algorithmPageViewer" class="algorithm-page-viewer"></div>
     </section>
 
     <section id="view-calculator" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="calculator">مرجع الجرعات</h1><p data-i18n="calculatorIntro">عرض بيانات الجرعات الموجودة في ملف الأدوية.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="calculator">مرجع الجرعات</h1><p data-i18n="calculatorIntro">عرض بيانات الجرعات الموجودة في ملف الأدوية.</p></div></div>
       <div id="calculatorContent"></div>
     </section>
 
     <section id="view-about" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="about">حول التطبيق</h1></div></div>
+      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="about">حول التطبيق</h1></div></div>
       <div class="about-card">
         <div class="about-mark">✚</div>
         <h2>CDAA EMS</h2>
@@ -359,9 +381,9 @@
       </div>
     </section>
 
-    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>المفضلة</h1><p>العناصر المحفوظة للوصول السريع</p></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
-    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>آخر العناصر</h1><p>العناصر التي تم فتحها مؤخراً</p></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
-    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐　المظهر الليلي</span><strong>تغيير　›</strong></button><div class="settings-row"><span>🔤　حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button><div class="settings-row author-credit"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div><div class="settings-row author-credit"><span>Prepared by</span><strong>Samir Al-Owaisi</strong></div></div></section>
+    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>المفضلة</h1><p>العناصر المحفوظة للوصول السريع</p></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
+    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>آخر العناصر</h1><p>العناصر التي تم فتحها مؤخراً</p></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
+    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐　المظهر الليلي</span><strong>تغيير　›</strong></button><div class="settings-row"><span>🔤　حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button><div class="settings-row author-credit"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div><div class="settings-row author-credit"><span>Prepared by</span><strong>Samir Al-Owaisi</strong></div></div></section>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
@@ -503,21 +525,8 @@ function applyTheme(){
   localStorage.setItem('theme', currentTheme);
   document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? (currentLang==='ar'?'فاتح':'Light') : (currentLang==='ar'?'داكن':'Dark');
 }
-function switchView(view){
-  activeView = view;
-  if(view==='protocols' && !currentProtocolId){const l=document.getElementById('protocolsList');if(l)l.classList.remove('hidden');}
-  document.querySelectorAll('.view').forEach(el => el.classList.toggle('active',el.id === 'view-'+view));
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active',el.dataset.view === view));
-  renderActiveView();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function renderActiveView(){
-  if(activeView === 'protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
-  if(activeView === 'drugs') currentDrugId ? renderDrugDetail(currentDrugId) : renderDrugsList();
-  if(activeView === 'skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
-  if(activeView === 'algorithms') renderAlgorithms();
-  if(activeView === 'calculator') renderCalculator();
-}
+
+
 async function fetchJSON(path){
   const response = await fetch(path,{cache:'no-cache'});
   if(!response.ok) throw new Error(`${path}: ${response.status}`);
@@ -569,12 +578,7 @@ function sectionSlug(section){
   }
   return values[0]?.replace(/[^a-z0-9]+/g,'-') || '';
 }
-function openProtocolSection(slug){
-  activeProtocolSection=slug;currentProtocolId=null;
-  document.getElementById('protocolDetail').innerHTML='';
-  document.getElementById('protocolsList').classList.remove('hidden');
-  switchView('protocols');
-}
+
 function openAppendixNotice(){
   switchView('about');
   const note=document.querySelector('#view-about .source-note');
@@ -603,12 +607,7 @@ function renderProtocols(){
       }).join('')}</div>`;
   }).join('');
 }
-function openProtocol(id){
-  if(!DB.protocols[id]) return;
-  currentProtocolId=id;currentDrugId=null;currentSkillId=null;
-  document.getElementById('protocolsList').classList.add('hidden');
-  renderProtocolDetail(id);
-}
+
 function renderProtocolDetail(id){
   const p=DB.protocols[id];if(!p)return;
   const title=textOf(p,'title_ar','title_en',p.name || id);
@@ -640,12 +639,7 @@ function renderProtocolDetail(id){
   </div>`;
   document.getElementById('protocolDetail').innerHTML=html;
 }
-function closeProtocolDetail(){
-  currentProtocolId=null;
-  document.getElementById('protocolDetail').innerHTML='';
-  document.getElementById('protocolsList').classList.remove('hidden');
-  renderProtocols();
-}
+
 function setProvider(level,id){currentProvider=level;renderProtocolDetail(id);}
 
 function renderDrugsList(){
@@ -662,7 +656,7 @@ function renderDrugsList(){
       <span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
-function openDrug(id){if(!DB.drugs[id])return;currentDrugId=id;currentProtocolId=null;currentSkillId=null;document.getElementById('drugsList').classList.add('hidden');renderDrugDetail(id);}
+
 function renderDrugDetail(id){
   const d=DB.drugs[id];if(!d)return;
   const title=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || id);
@@ -674,7 +668,6 @@ function renderDrugDetail(id){
     <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(d.source_page ?? d.page_ref ?? d.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
-function closeDrugDetail(){currentDrugId=null;document.getElementById('drugDetail').innerHTML='';document.getElementById('drugsList').classList.remove('hidden');renderDrugsList();}
 
 function renderSkills(){
   const container=document.getElementById('skillsList');
@@ -689,7 +682,7 @@ function renderSkills(){
       <small>${esc(s.category || '')}${(s.source_page ?? s.page)!==undefined?' · '+esc(t('page'))+': '+esc(s.source_page ?? s.page):''}</small></span><span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
-function openSkill(id){if(!DB.skills[id])return;currentSkillId=id;document.getElementById('skillsList').classList.add('hidden');renderSkillDetail(id);}
+
 function renderSkillDetail(id){
   const s=DB.skills[id];if(!s)return;
   const title=textOf(s,'title_ar','title_en',s.title || s.name || id);
@@ -701,38 +694,11 @@ function renderSkillDetail(id){
     <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(s.source_page ?? s.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
-function closeSkillDetail(){currentSkillId=null;document.getElementById('skillDetail').innerHTML='';document.getElementById('skillsList').classList.remove('hidden');renderSkills();}
 
-// Clinical algorithm pages are displayed as source-page images from the official manual.
-// No locally invented treatment sequence is presented as an approved algorithm.
-const OFFICIAL_ALGORITHM_REFERENCES = [
-  {ar:'توقف القلب لدى البالغين',en:'Cardiac Arrest (Adult)',page:117},
-  {ar:'توقف القلب لدى الأطفال',en:'Cardiac Arrest (Pediatric)',page:119},
-  {ar:'بطء القلب لدى البالغين',en:'Bradycardia (Adult)',page:123},
-  {ar:'الرعاية بعد الإنعاش لدى الأطفال',en:'Post-resuscitation Care (Pediatric)',page:134},
-  {ar:'توقف القلب الناتج عن الإصابة',en:'Traumatic Cardiac Arrest (Adult & Pediatric)',page:170},
-  {ar:'الفرز في الحوادث متعددة الإصابات',en:'Mass / Multiple Casualty Triage',page:198}
-];
-function renderAlgorithms(){
-  const list=document.getElementById('algorithmsList');
-  document.getElementById('algorithmPlayer').innerHTML='';
-  const viewer=document.getElementById('algorithmPageViewer');
-  if(viewer) viewer.innerHTML='';
-  if(currentAlgorithmId){ currentAlgorithmId=null; }
-  const intro=`<div class="section-banner"><strong>${esc(currentLang==='ar'?'صفحات الخوارزميات من كتاب CDAA EMS V6':'Algorithm pages from CDAA EMS V6')}</strong><p>${esc(currentLang==='ar'?'اعرض صفحة المرجع الأصلية داخل التطبيق. استخدم أزرار التكبير والتصغير أو إيماءة التكبير في الهاتف.':'View the original manual page in-app. Use the zoom controls or pinch to zoom on mobile.')}</p></div>`;
-  const cards=OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<button class="algo-page-card" type="button" onclick="showAlgorithmPage(${a.page})"><span><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page}</small></span><span class="list-arrow">⌕</span></button>`).join('');
-  list.innerHTML=intro+cards;
-}
-function showAlgorithmPage(page){
-  const a=OFFICIAL_ALGORITHM_REFERENCES.find(x=>x.page===page);if(!a)return;
-  const viewer=document.getElementById('algorithmPageViewer');
-  viewer.innerHTML=`<div class="detail-panel"><div class="view-top"><div><h2>${esc(currentLang==='ar'?a.ar:a.en)}</h2><p>${esc(t('page'))}: ${page} · ${esc(currentLang==='ar'?'الصفحة المطبوعة في المرجع':'Printed manual page')}</p></div></div><div class="algo-page-tools"><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(1.2)">＋ تكبير</button><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(.85)">－ تصغير</button><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(1,true)">إعادة ضبط</button></div><div class="algo-page-frame"><img id="algoPageImage" class="algo-page-image" src="CDAA_EMS_assets/algorithms/page-${page}.jpg" alt="${esc(currentLang==='ar'?'صفحة الخوارزمية من كتاب البروتوكول':'Algorithm page from the protocol manual')}" onclick="zoomAlgorithmPage(1.35)" onerror="this.closest('.algo-page-frame').innerHTML='<p class=\'empty-state\'>${currentLang==='ar'?'صورة الصفحة غير موجودة. تأكد من رفع مجلد CDAA_EMS_assets مع التطبيق.':'Page image missing. Upload the CDAA_EMS_assets folder with the app.'}</p>'"></div><p class="source-note">${esc(currentLang==='ar'?'المحتوى صورة من صفحة المرجع؛ لا يتم إعادة صياغة الخطوات أو تغييرها.':'Source page image; steps are not rewritten or altered.')}</p></div>`;
-  viewer.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function zoomAlgorithmPage(factor,reset=false){
-  const img=document.getElementById('algoPageImage');if(!img)return;
-  let scale=Number(img.dataset.scale||1);scale=reset?1:Math.min(3,Math.max(.75,scale*factor));img.dataset.scale=scale;img.style.transform=`scale(${scale})`;img.style.maxWidth=scale>1?'none':'100%';img.style.width=scale>1?'auto':'100%';
-}
+
+
+
+
 function renderCalculator(){
   const container=document.getElementById('calculatorContent');
   const drugs=Object.values(DB.drugs);
@@ -804,6 +770,231 @@ document.getElementById('themeToggle').addEventListener('click',()=>{
   currentTheme=currentTheme==='dark'?'light':'dark';
   applyTheme();
 });
+/* ===== Official algorithm pages (file name = PDF page; printed = number printed on the page) ===== */
+const OFFICIAL_ALGORITHM_REFERENCES = [
+  {ar:'توقف القلب لدى البالغين',en:'Cardiac Arrest (Adult)',pdf:117,printed:122},
+  {ar:'توقف القلب لدى الأطفال',en:'Cardiac Arrest (Pediatric)',pdf:119,printed:124},
+  {ar:'بطء القلب لدى البالغين',en:'Bradycardia (Adult)',pdf:123,printed:128},
+  {ar:'الرعاية بعد الإنعاش لدى الأطفال',en:'Post-resuscitation Care (Pediatric)',pdf:134,printed:139},
+  {ar:'توقف القلب الناتج عن الإصابة',en:'Traumatic Cardiac Arrest (Adult & Pediatric)',pdf:170,printed:178},
+  {ar:'الفرز في الحوادث متعددة الإصابات',en:'Mass / Multiple Casualty Triage',pdf:198,printed:212}
+];
+function algoSrc(a){return 'assets/algorithms/page-'+a.pdf+'.jpg';}
+
+/* ===== Navigation: back button follows the real path (detail -> list -> previous screen) ===== */
+const NAV = {idx:0, restoring:false};
+let currentAlgoPdf = null;
+function navState(){return {view:activeView,p:currentProtocolId,d:currentDrugId,s:currentSkillId,sec:activeProtocolSection,a:currentAlgoPdf,i:NAV.idx};}
+function navPush(){
+  if(NAV.restoring) return;
+  const cur=history.state, st=navState();
+  if(cur && cur.view===st.view && cur.p===st.p && cur.d===st.d && cur.s===st.s && cur.sec===st.sec && cur.a===st.a) return;
+  NAV.idx++; st.i=NAV.idx;
+  try{history.pushState(st,'');}catch(e){}
+}
+function goBack(){
+  if(NAV.idx>0){ history.back(); return; }
+  currentProtocolId=currentDrugId=currentSkillId=null;
+  showView('home');
+}
+function syncChrome(){
+  [['protocols',currentProtocolId],['drugs',currentDrugId],['skills',currentSkillId]].forEach(([k,id])=>{
+    const list=document.getElementById(k+'List'), bar=document.getElementById('searchBar-'+k);
+    if(list) list.classList.toggle('hidden',!!id);
+    if(bar) bar.classList.toggle('hidden',!!id);
+  });
+}
+function showView(view){
+  activeView=view;
+  syncChrome();
+  updateSearchPlaceholders();
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+view));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
+  renderActiveView();
+}
+function switchView(view){
+  if(!NAV.restoring) closeAlgoOverlay();
+  showView(view); navPush();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function applyNav(st){
+  NAV.restoring=true;
+  currentProtocolId=st.p||null; currentDrugId=st.d||null; currentSkillId=st.s||null;
+  activeProtocolSection=st.sec||'all';
+  closeAlgoOverlay();
+  showView(st.view||'home');
+  if(st.a) openAlgorithm(st.a);
+  NAV.restoring=false;
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',e=>{
+  const st=e.state||{view:'home',i:0};
+  NAV.idx=st.i||0;
+  applyNav(st);
+});
+
+function openProtocolSection(slug){
+  activeProtocolSection=slug;currentProtocolId=null;
+  switchView('protocols');
+}
+function openProtocol(id){
+  if(!DB.protocols[id]) return;
+  currentProtocolId=id;currentDrugId=null;currentSkillId=null;
+  syncChrome();renderProtocolDetail(id);navPush();window.scrollTo(0,0);
+}
+function openDrug(id){
+  if(!DB.drugs[id]) return;
+  currentDrugId=id;currentProtocolId=null;currentSkillId=null;
+  syncChrome();renderDrugDetail(id);navPush();window.scrollTo(0,0);
+}
+function openSkill(id){
+  if(!DB.skills[id]) return;
+  currentSkillId=id;currentProtocolId=null;currentDrugId=null;
+  syncChrome();renderSkillDetail(id);navPush();window.scrollTo(0,0);
+}
+function closeProtocolDetail(){goBack();}
+function closeDrugDetail(){goBack();}
+function closeSkillDetail(){goBack();}
+
+function renderActiveView(){
+  if(activeView==='protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
+  if(activeView==='drugs') currentDrugId ? renderDrugDetail(currentDrugId) : renderDrugsList();
+  if(activeView==='skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
+  if(activeView==='algorithms') renderAlgorithms();
+  if(activeView==='calculator') renderCalculator();
+  ['protocols','drugs','skills'].forEach(filterList);
+}
+
+/* ===== Search inside each section ===== */
+function normAr(x){
+  return String(x==null?'':x).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+}
+function hayOf(kind,o){
+  if(!o) return '';
+  const pick=(...ks)=>ks.map(k=>Array.isArray(o[k])?o[k].join(' '):(o[k]||'')).join(' ');
+  if(kind==='protocols') return pick('title_ar','title_en','id','section_ar','section_en','indications');
+  if(kind==='drugs') return pick('generic_name','generic_name_ar','generic_name_en','class','id','indications','action');
+  return pick('title_ar','title_en','id','indications','objectives');
+}
+function filterList(kind){
+  const input=document.getElementById('listSearch-'+kind), list=document.getElementById(kind+'List');
+  if(!input||!list) return;
+  const q=normAr(input.value.trim());
+  const db={protocols:DB.protocols,drugs:DB.drugs,skills:DB.skills}[kind]||{};
+  let shown=0;
+  list.querySelectorAll('.list-card').forEach(c=>{
+    const m=(c.getAttribute('onclick')||'').match(/\('([^']+)'\)/);
+    const ok=!q||normAr(c.textContent+' '+hayOf(kind,m&&db[m[1]])).includes(q);
+    c.style.display=ok?'':'none'; if(ok) shown++;
+  });
+  list.querySelectorAll('.list-grid').forEach(g=>{
+    const any=Array.from(g.children).some(c=>c.style.display!=='none');
+    g.style.display=any?'':'none';
+    const tt=g.previousElementSibling;
+    if(tt&&tt.classList.contains('group-title')) tt.style.display=any?'':'none';
+  });
+  let e=list.querySelector('.no-match');
+  if(q&&!shown){ if(!e){e=document.createElement('div');e.className='empty-state no-match';list.appendChild(e);} e.textContent=t('noSearch'); }
+  else if(e) e.remove();
+}
+function updateSearchPlaceholders(){
+  const ph=currentLang==='ar'?'ابحث في هذا القسم…':'Search in this section…';
+  ['protocols','drugs','skills'].forEach(k=>{const i=document.getElementById('listSearch-'+k); if(i) i.placeholder=ph;});
+}
+
+/* ===== Algorithms: thumbnails grid + full-screen viewer ===== */
+let algoScale=1, algoPinch=null, algoLastTap=0;
+function renderAlgorithms(){
+  const ar=currentLang==='ar';
+  document.getElementById('algorithmPlayer').innerHTML='';
+  const v=document.getElementById('algorithmPageViewer'); if(v) v.innerHTML='';
+  document.getElementById('algorithmsList').innerHTML=
+    `<p class="algo-hint">${ar?'اضغط على أي خوارزمية لعرض صفحتها من الكتاب، ثم كبّر بإصبعين أو بالأزرار.':'Tap an algorithm to open its page from the manual, then pinch or use the buttons to zoom.'}</p>
+    <div class="algo-grid">${OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<button class="algo-card" type="button" onclick="openAlgorithm(${a.pdf})">
+      <img loading="lazy" decoding="async" src="${algoSrc(a)}" alt="">
+      <span class="algo-card-title">${esc(ar?a.ar:a.en)}</span>
+      <small>${ar?'ص':'p.'} ${a.printed} · PDF ${a.pdf}</small></button>`).join('')}</div>`;
+}
+function ensureAlgoOverlay(){
+  let o=document.getElementById('algoOverlay'); if(o) return o;
+  o=document.createElement('div'); o.id='algoOverlay'; o.className='algo-overlay hidden';
+  o.innerHTML=`<div class="algo-bar"><button type="button" class="algo-btn" id="algoClose" aria-label="Close">✕</button>
+      <div class="algo-bar-title"><strong id="algoTitle"></strong><small id="algoMeta"></small></div>
+      <a class="algo-btn" id="algoOpen" target="_blank" rel="noopener" aria-label="Open image">⤢</a></div>
+    <div class="algo-scroll" id="algoScroll"><img id="algoImg" alt="" draggable="false"></div>
+    <div class="algo-tools"><button type="button" class="algo-btn" id="algoPrev"></button>
+      <button type="button" class="algo-btn" id="algoZoomOut" aria-label="Zoom out">−</button>
+      <button type="button" class="algo-btn" id="algoZoomLabel">100%</button>
+      <button type="button" class="algo-btn" id="algoZoomIn" aria-label="Zoom in">＋</button>
+      <button type="button" class="algo-btn" id="algoNext"></button></div>`;
+  document.body.appendChild(o);
+  const sc=o.querySelector('#algoScroll');
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  o.querySelector('#algoClose').onclick=closeAlgoButton;
+  o.querySelector('#algoZoomIn').onclick=()=>setAlgoScale(algoScale*1.4);
+  o.querySelector('#algoZoomOut').onclick=()=>setAlgoScale(algoScale/1.4);
+  o.querySelector('#algoZoomLabel').onclick=()=>setAlgoScale(1);
+  o.querySelector('#algoPrev').onclick=()=>algoStep(-1);
+  o.querySelector('#algoNext').onclick=()=>algoStep(1);
+  o.querySelector('#algoImg').onerror=function(){this.alt=currentLang==='ar'?'تعذر تحميل صورة الصفحة':'Could not load the page image';};
+  sc.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){algoPinch={d:dist(e.touches),s:algoScale};}
+    else if(e.touches.length===1){const n=Date.now(); if(n-algoLastTap<300){setAlgoScale(algoScale>1?1:2.5);algoLastTap=0;} else algoLastTap=n;}
+  },{passive:true});
+  sc.addEventListener('touchmove',e=>{
+    if(algoPinch&&e.touches.length===2){e.preventDefault();setAlgoScale(algoPinch.s*dist(e.touches)/algoPinch.d);}
+  },{passive:false});
+  sc.addEventListener('touchend',e=>{if(e.touches.length<2) algoPinch=null;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentAlgoPdf) closeAlgoButton();});
+  return o;
+}
+function setAlgoScale(s){
+  const sc=document.getElementById('algoScroll'), img=document.getElementById('algoImg'); if(!sc||!img) return;
+  s=Math.min(4,Math.max(1,s));
+  const cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth, cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;
+  algoScale=s; img.style.width=(s*100)+'%';
+  sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2; sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2;
+  document.getElementById('algoZoomLabel').textContent=Math.round(s*100)+'%';
+}
+function openAlgorithm(pdf){
+  const list=OFFICIAL_ALGORITHM_REFERENCES, i=list.findIndex(a=>a.pdf===pdf); if(i<0) return;
+  const a=list[i], ar=currentLang==='ar', o=ensureAlgoOverlay();
+  const wasOpen=!o.classList.contains('hidden');
+  currentAlgoPdf=pdf;
+  const img=o.querySelector('#algoImg'); img.src=algoSrc(a);
+  o.querySelector('#algoTitle').textContent=ar?a.ar:a.en;
+  o.querySelector('#algoMeta').textContent=(ar?'ص ':'p. ')+a.printed+' · PDF '+a.pdf+' · '+(i+1)+'/'+list.length;
+  o.querySelector('#algoOpen').href=algoSrc(a);
+  const prev=o.querySelector('#algoPrev'), next=o.querySelector('#algoNext');
+  prev.textContent=ar?'السابق':'Prev'; next.textContent=ar?'التالي':'Next';
+  prev.disabled=i===0; next.disabled=i===list.length-1;
+  o.classList.remove('hidden'); document.body.classList.add('no-scroll');
+  setAlgoScale(1); o.querySelector('#algoScroll').scrollTo(0,0);
+  if(!NAV.restoring){
+    if(wasOpen){try{history.replaceState(navState(),'');}catch(e){}} else navPush();
+  }
+}
+function algoStep(d){
+  const list=OFFICIAL_ALGORITHM_REFERENCES, i=list.findIndex(a=>a.pdf===currentAlgoPdf), j=i+d;
+  if(i>=0&&j>=0&&j<list.length) openAlgorithm(list[j].pdf);
+}
+function closeAlgoOverlay(){
+  const o=document.getElementById('algoOverlay');
+  if(o) o.classList.add('hidden');
+  document.body.classList.remove('no-scroll');
+  currentAlgoPdf=null;
+}
+function closeAlgoButton(){
+  const had=history.state&&history.state.a;
+  closeAlgoOverlay();
+  if(had) history.back();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  try{history.replaceState({view:'home',i:0},'');}catch(e){}
+  updateSearchPlaceholders();
+});
+
 document.addEventListener('DOMContentLoaded',async()=>{
   applyTheme();
   setupSearch();
