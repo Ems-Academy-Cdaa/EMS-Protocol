@@ -1,5 +1,5 @@
 // CDAA EMS Protocol V6 â€” offline support. Bump CACHE_VERSION on every content release.
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `cdaa-ems-${CACHE_VERSION}`;
 const CORE = [
   './', './index.html', './manifest.json',
