@@ -6,8 +6,7 @@ const CORE = [
   './data/protocols.json', './data/drugs.json', './data/skills.json',
   './assets/algorithms/page-117.jpg', './assets/algorithms/page-119.jpg',
   './assets/algorithms/page-123.jpg', './assets/algorithms/page-134.jpg',
-  './assets/algorithms/page-170.jpg', './assets/algorithms/page-198.jpg',
-  './icons/icon-192x192.png', './icons/icon-512x512.png', './icons/icon-maskable-512x512.png'
+  './assets/algorithms/page-170.jpg', './assets/algorithms/page-198.jpg'
 ];
 
 self.addEventListener('install', (event) => {
