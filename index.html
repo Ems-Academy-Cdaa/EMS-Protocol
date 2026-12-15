@@ -247,6 +247,8 @@
     .list-icon{background:#e1edff;color:#0757b8}.detail-panel{background:#f8fbff;border:1px solid #c6d8f2;border-radius:17px;padding:14px;box-shadow:var(--shadow)}
     .content-section summary{background:#eaf2ff;color:#092957}.content-section{border-color:#c8d9f1}.section-content{font-size:14px}
     .algorithm-step{background:#f8fbff;border:1px solid #c4d8f5;border-top:4px solid #e0ae42}.algorithm-note{background:#fff3d9;color:#493a1b}
+    .author-credit{justify-content:space-between}.author-credit strong{color:var(--navy);font-weight:800}.author-panel{margin-top:16px;padding:14px;border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:3px}.author-panel span{color:var(--muted);font-size:13px}
+    .secondary-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 12px;font-weight:700}.algo-page-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:15px;margin:9px 0;box-shadow:var(--shadow);text-align:start;width:100%}.algo-page-card strong{display:block}.algo-page-card small{color:var(--muted)}.algo-page-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.algo-page-image{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#fff;border-radius:12px;touch-action:pan-x pan-y pinch-zoom}.algorithm-page-viewer{margin-top:14px}.algo-page-frame{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px;overflow:auto}.algo-page-frame img{transform-origin:center;transition:transform .15s;max-width:100%}.section-filter-note{margin:8px 0 14px;color:var(--muted);font-size:13px}
     .settings-card{background:#f8fbff;border:1px solid #c5d8f2;border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.settings-row{width:100%;border:0;border-bottom:1px solid #d7e4f5;background:transparent;color:#10284c;padding:15px;display:flex;justify-content:space-between;align-items:center;text-align:start;font:700 14px Cairo, sans-serif}.settings-row:last-child{border:0}.settings-row strong{color:#0757b8}.settings-row select{border:1px solid #c5d8f2;border-radius:9px;padding:6px;background:#fff;color:#10284c}
     @media(min-width:600px){.page-shell{padding-top:15px}.reference-hero{min-height:245px;padding:25px}.home-card{min-height:138px}.home-card h3{font-size:14px}}
     @media(max-width:370px){.home-card{min-height:112px}.home-card h3{font-size:11px}.home-card p{font-size:10px}.hero-ar{font-size:17px}}
@@ -291,17 +293,17 @@
         <span data-i18n="chooseSection">اختر القسم المطلوب</span>
       </div>
       <div class="home-grid reference-grid">
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">❤️</div><h3>القلب والطوارئ</h3><p>Cardiac</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🩺</div><h3>الحالات الطبية</h3><p>Medical</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🩹</div><h3>الإصابات</h3><p>Trauma</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🫁</div><h3>مجرى الهواء</h3><p>Airway</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('cardiac')"><div class="card-icon">❤️</div><h3>القلب والطوارئ</h3><p>Cardiac</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('medical')"><div class="card-icon">🩺</div><h3>الحالات الطبية</h3><p>Medical</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('trauma')"><div class="card-icon">🩹</div><h3>الإصابات</h3><p>Trauma</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('airway')"><div class="card-icon">🫁</div><h3>مجرى الهواء</h3><p>Airway</p></button>
         <button class="home-card" type="button" onclick="switchView('algorithms')"><div class="card-icon">🔀</div><h3>الخوارزميات</h3><p>Algorithms</p></button>
         <button class="home-card" type="button" onclick="switchView('drugs')"><div class="card-icon">💊</div><h3>الأدوية</h3><p>Pharmacology</p></button>
         <button class="home-card" type="button" onclick="switchView('skills')"><div class="card-icon">🔧</div><h3>المهارات</h3><p>Skills</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">📋</div><h3>الفرز</h3><p>Triage</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">⚠️</div><h3>المواد الخطرة</h3><p>Hazardous Materials</p></button>
-        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
-        <button class="home-card" type="button" onclick="switchView('about')"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('triage')"><div class="card-icon">📋</div><h3>الفرز</h3><p>Triage</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">⚠️</div><h3>المواد الخطرة</h3><p>Hazardous Materials</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('special-needs')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
+        <button class="home-card" type="button" onclick="openAppendixNotice()"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
       </div>
       <div class="section-heading"><h2 data-i18n="browseBy">تصفح الأقسام</h2></div>
       <div class="quick-strip">
@@ -314,7 +316,7 @@
     </section>
 
     <section id="view-protocols" class="view">
-      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="protocols">البروتوكولات</h1><p data-i18n="protocolsIntro">اختر القسم ثم البروتوكول المطلوب.</p></div></div>
+      <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر القسم ثم البروتوكول المطلوب.</p></div></div>
       <div id="protocolsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="protocolDetail"></div>
     </section>
@@ -334,7 +336,7 @@
     <section id="view-algorithms" class="view">
       <div class="view-top"><button class="back-btn" onclick="switchView('home')" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">اختر خوارزمية لعرض خطواتها التفاعلية.</p></div></div>
       <div id="algorithmsList"></div>
-      <div id="algorithmPlayer"></div>
+      <div id="algorithmPlayer"></div><div id="algorithmPageViewer" class="algorithm-page-viewer"></div>
     </section>
 
     <section id="view-calculator" class="view">
@@ -349,7 +351,7 @@
         <h2>CDAA EMS</h2>
         <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية.</p>
         <p data-i18n="medicalDisclaimer">يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها. لا يُعد هذا التطبيق بديلاً عن التقييم السريري أو التوجيه الطبي.</p>
-        <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div>
+        <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div><div class="author-panel"><strong>إعداد: سمير العويسي</strong><span>Prepared by: Samir Al-Owaisi</span></div>
         <p class="source-note">المحتوى المعروض داخل التطبيق، وأرقام الصفحات تشير إلى موضع الموضوع في النسخة المطبوعة من المرجع.</p>
         <p class="source-note" data-i18n="sourceNote">أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.</p>
       </div>
@@ -357,7 +359,7 @@
 
     <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>المفضلة</h1><p>العناصر المحفوظة للوصول السريع</p></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
     <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>آخر العناصر</h1><p>العناصر التي تم فتحها مؤخراً</p></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
-    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐　المظهر الليلي</span><strong>تغيير　›</strong></button><div class="settings-row"><span>🔤　حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button></div></section>
+    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐　المظهر الليلي</span><strong>تغيير　›</strong></button><div class="settings-row"><span>🔤　حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button><div class="settings-row author-credit"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div><div class="settings-row author-credit"><span>Prepared by</span><strong>Samir Al-Owaisi</strong></div></div></section>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
@@ -382,6 +384,7 @@ let currentSkillId = null;
 let currentAlgorithmId = null;
 let currentAlgorithmStep = 0;
 let activeView = 'home';
+let activeProtocolSection = 'all';
 
 const I18N = {
   ar: {
@@ -406,7 +409,7 @@ const I18N = {
     assessment:'التقييم',interventions:'التدخلات',medications:'الأدوية',
     medical_direction:'التوجيه الطبي',notes:'ملاحظات',algorithm:'الخوارزمية المرتبطة',
     generic_name:'الاسم العلمي',class:'التصنيف',dose:'الجرعة',route:'طريقة الإعطاء',
-    selectDrug:'اختر الدواء',showDose:'عرض بيانات الجرعة',referenceOnly:'عرض مرجعي فقط؛ لا يتم إجراء عملية حساب جرعة تلقائية.',
+    selectDrug:'اختر الدواء',showDose:'عرض بيانات الجرعة',referenceOnly:'مرجع لعرض الجرعات كما وردت في البيانات المعتمدة فقط؛ لا يحسب جرعات علاجية تلقائياً.',
     chooseDrug:'يرجى اختيار دواء.',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',
     skill:'مهارة',drug:'دواء',next:'التالي',yes:'نعم',no:'لا',restart:'إعادة البدء',
     finish:'انتهت الخطوات المتاحة في هذه الخوارزمية.',noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
@@ -434,7 +437,7 @@ const I18N = {
     interventions:'Interventions',medications:'Medications',medical_direction:'Medical direction',
     notes:'Notes',algorithm:'Related algorithm',generic_name:'Generic name',class:'Class',
     dose:'Dose',route:'Route',selectDrug:'Select a drug',showDose:'Show dose information',
-    referenceOnly:'Reference display only; no automatic dose calculation is performed.',
+    referenceOnly:'Displays source dose information only; it does not calculate treatment doses.',
     chooseDrug:'Please select a drug.',noSearch:'No matching results.',protocol:'Protocol',
     skill:'Skill',drug:'Drug',next:'Next',yes:'Yes',no:'No',restart:'Restart',
     finish:'The available steps in this algorithm are complete.',noIntervention:'No intervention data is available for this provider level.',
@@ -500,6 +503,7 @@ function applyTheme(){
 }
 function switchView(view){
   activeView = view;
+  if(view==='protocols' && !currentProtocolId){const l=document.getElementById('protocolsList');if(l)l.classList.remove('hidden');}
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('active',el.id === 'view-'+view));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active',el.dataset.view === view));
   renderActiveView();
@@ -543,19 +547,39 @@ async function loadData(){
   }
 }
 
+function sectionSlug(section){
+  const raw=String(section.key||section.id||section.title_en||section.title_ar||'').toLowerCase();
+  const map=[['card','cardiac'],['medical','medical'],['trauma','trauma'],['airway','airway'],['triage','triage'],['haz','hazmat'],['special','special-needs']];
+  for(const [needle,slug] of map) if(raw.includes(needle)) return slug;
+  return raw.replace(/[^a-z]+/g,'-');
+}
+function openProtocolSection(slug){
+  activeProtocolSection=slug;currentProtocolId=null;switchView('protocols');
+}
+function openAppendixNotice(){
+  switchView('about');
+  const note=document.querySelector('#view-about .source-note');
+  if(note) note.textContent=currentLang==='ar'?'قسم الملاحق غير متوفر ضمن ملفات البيانات الحالية؛ لم تتم إضافة محتوى غير موثق.':'Appendix content is not included in the currently supplied data files; no unverified content has been added.';
+}
 function renderProtocols(){
   const container=document.getElementById('protocolsList');
   document.getElementById('protocolDetail').innerHTML='';
   if(!DB.sections.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
-  container.innerHTML=DB.sections.map(section=>{
+  const selected=activeProtocolSection==='all'?DB.sections:DB.sections.filter(section=>sectionSlug(section)===activeProtocolSection);
+  const heading=document.getElementById('protocolsHeading');
+  const sub=document.getElementById('protocolsSubheading');
+  if(heading) heading.textContent=selected.length?textOf(selected[0],'title_ar','title_en',t('protocols')):t('protocols');
+  if(sub) sub.textContent=currentLang==='ar'?'البروتوكولات التابعة لهذا القسم فقط.':'Only protocols belonging to this section.';
+  if(!selected.length){container.innerHTML=`<div class="empty-state">${esc(currentLang==='ar'?'لا توجد بيانات لهذا القسم في ملف البروتوكولات.':'No protocol data found for this section.')}</div>`;return;}
+  container.innerHTML=selected.map(section=>{
     const protocols=section.protocols || [];
-    const heading=esc(textOf(section,'title_ar','title_en',t('protocols')));
-    return `<div class="group-title">${esc(section.icon || '📋')} ${heading}</div>
+    const title=esc(textOf(section,'title_ar','title_en',t('protocols')));
+    return `<div class="group-title">${esc(section.icon || '📋')} ${title}</div>
       <div class="list-grid">${protocols.map(p=>{
-        const title=esc(textOf(p,'title_ar','title_en',p.name || p.id));
+        const name=esc(textOf(p,'title_ar','title_en',p.name || p.id));
         return `<button class="list-card" type="button" onclick="openProtocol('${esc(p.id)}')">
           <span class="list-icon">${esc(section.icon || '📋')}</span>
-          <span class="list-main"><strong>${title}</strong><small>${esc(t('page'))}: ${esc(p.page ?? '—')}</small></span>
+          <span class="list-main"><strong>${name}</strong><small>${esc(t('page'))}: ${esc(p.page ?? '—')}</small></span>
           <span class="list-arrow">‹</span></button>`;
       }).join('')}</div>`;
   }).join('');
@@ -580,10 +604,10 @@ function renderProtocolDetail(id){
     <h2 class="detail-title">${esc(title)}</h2>
     <div class="meta-row">
       ${p.age_group ? `<span class="meta-pill">${esc(t('age'))}: ${esc(p.age_group)}</span>`:''}
-      ${p.page !== undefined ? `<span class="meta-pill">${esc(t('page'))}: ${esc(p.page)}</span>`:''}
+      ${(p.page ?? p.source_page) !== undefined ? `<span class="meta-pill">${esc(t('page'))}: ${esc(p.page ?? p.source_page)}</span>`:''}
       ${p.section_icon ? `<span class="meta-pill">${esc(textOf(p,'section_ar','section_en'))}</span>`:''}
     </div>
-    ${officialPageLink(p.page)}
+    ${officialPageLink(p.page ?? p.source_page)}
     <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
       ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
     </div></div>
@@ -628,7 +652,7 @@ function renderDrugDetail(id){
     .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('drugDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeDrugDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(d.page_ref ?? d.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(d.source_page ?? d.page_ref ?? d.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 function closeDrugDetail(){currentDrugId=null;document.getElementById('drugDetail').innerHTML='';document.getElementById('drugsList').classList.remove('hidden');renderDrugsList();}
@@ -643,7 +667,7 @@ function renderSkills(){
     const title=textOf(s,'title_ar','title_en',s.title || s.name || s.id);
     return `<button class="list-card" onclick="openSkill('${esc(s.id)}')" type="button">
       <span class="list-icon">🩺</span><span class="list-main"><strong>${esc(title)}</strong>
-      <small>${esc(s.category || s.page || '')}</small></span><span class="list-arrow">‹</span></button>`;
+      <small>${esc(s.category || '')}${(s.source_page ?? s.page)!==undefined?' · '+esc(t('page'))+': '+esc(s.source_page ?? s.page):''}</small></span><span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
 function openSkill(id){if(!DB.skills[id])return;currentSkillId=id;document.getElementById('skillsList').classList.add('hidden');renderSkillDetail(id);}
@@ -655,7 +679,7 @@ function renderSkillDetail(id){
     .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('skillDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeSkillDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(s.page_ref ?? s.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(s.source_page ?? s.page)}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 function closeSkillDetail(){currentSkillId=null;document.getElementById('skillDetail').innerHTML='';document.getElementById('skillsList').classList.remove('hidden');renderSkills();}
@@ -686,17 +710,23 @@ const OFFICIAL_ALGORITHM_REFERENCES = [
 ];
 function renderAlgorithms(){
   const list=document.getElementById('algorithmsList');
-  if(!currentAlgorithmId){
-    document.getElementById('algorithmPlayer').innerHTML='';
-    const official = `<div class="section-banner"><strong>${esc(t('officialAlgorithms'))}</strong><p>${esc(t('officialAlgorithmsNote'))}</p></div>
-      <div class="list-grid">${OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<div class="algo-reference"><div><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page} · ${currentLang==='ar'?'مرجع داخل الكتاب':'Manual reference'}</small></div><span class="meta-pill">${currentLang==='ar'?'قيد الإدراج':'Content pending'}</span></div>`).join('')}</div>`;
-    const interactive = `<div class="section-heading"><h2>${currentLang==='ar'?'مسارات تفاعلية مختصرة':'Short interactive pathways'}</h2></div>
-      <p class="source-note">${currentLang==='ar'?'هذه المسارات المختصرة لا تستبدل المخططات والخطوات الكاملة في المرجع الرسمي.':'These short pathways do not replace the full algorithms and instructions in the official manual.'}</p>
-      <div class="list-grid">${ALGOS.map(a=>`<button class="list-card" onclick="openAlgorithm('${a.id}')" type="button">
-      <span class="list-icon">🔀</span><span class="list-main"><strong>${esc(textOf(a,'title_ar','title_en'))}</strong>
-      <small>${a.steps.length} ${currentLang==='ar'?'خطوات':'steps'}</small></span><span class="list-arrow">‹</span></button>`).join('')}</div>`;
-    list.innerHTML=official+interactive;
-  }else renderAlgorithmStep();
+  document.getElementById('algorithmPlayer').innerHTML='';
+  const viewer=document.getElementById('algorithmPageViewer');
+  if(viewer) viewer.innerHTML='';
+  if(currentAlgorithmId){ currentAlgorithmId=null; }
+  const intro=`<div class="section-banner"><strong>${esc(currentLang==='ar'?'صفحات الخوارزميات من كتاب CDAA EMS V6':'Algorithm pages from CDAA EMS V6')}</strong><p>${esc(currentLang==='ar'?'اعرض الصفحة الأصلية من الكتاب داخل التطبيق. اضغط على الصورة للتكبير، ويمكن استخدام تكبير الهاتف المعتاد.':'View the original manual page in-app. Tap the page to enlarge; native pinch zoom is supported.')}</p></div>`;
+  const cards=OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<button class="algo-page-card" type="button" onclick="showAlgorithmPage(${a.page})"><span><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page}</small></span><span class="list-arrow">⌕</span></button>`).join('');
+  list.innerHTML=intro+cards;
+}
+function showAlgorithmPage(page){
+  const a=OFFICIAL_ALGORITHM_REFERENCES.find(x=>x.page===page);if(!a)return;
+  const viewer=document.getElementById('algorithmPageViewer');
+  viewer.innerHTML=`<div class="detail-panel"><div class="view-top"><div><h2>${esc(currentLang==='ar'?a.ar:a.en)}</h2><p>${esc(t('page'))}: ${page} · ${esc(currentLang==='ar'?'الصفحة المطبوعة في المرجع':'Printed manual page')}</p></div></div><div class="algo-page-tools"><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(1.2)">＋ تكبير</button><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(.85)">－ تصغير</button><button class="secondary-btn" type="button" onclick="zoomAlgorithmPage(1,true)">إعادة ضبط</button></div><div class="algo-page-frame"><img id="algoPageImage" class="algo-page-image" src="CDAA_EMS_assets/algorithms/page-${page}.jpg" alt="${esc(currentLang==='ar'?'صفحة الخوارزمية من كتاب البروتوكول':'Algorithm page from the protocol manual')}" onclick="zoomAlgorithmPage(1.35)" onerror="this.closest('.algo-page-frame').innerHTML='<p class=\'empty-state\'>${currentLang==='ar'?'صورة الصفحة غير موجودة. تأكد من رفع مجلد CDAA_EMS_assets مع التطبيق.':'Page image missing. Upload the CDAA_EMS_assets folder with the app.'}</p>'"></div><p class="source-note">${esc(currentLang==='ar'?'المحتوى صورة من صفحة المرجع؛ لا يتم إعادة صياغة الخطوات أو تغييرها.':'Source page image; steps are not rewritten or altered.')}</p></div>`;
+  viewer.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function zoomAlgorithmPage(factor,reset=false){
+  const img=document.getElementById('algoPageImage');if(!img)return;
+  let scale=Number(img.dataset.scale||1);scale=reset?1:Math.min(3,Math.max(.75,scale*factor));img.dataset.scale=scale;img.style.transform=`scale(${scale})`;img.style.maxWidth=scale>1?'none':'100%';
 }
 function openAlgorithm(id){currentAlgorithmId=id;currentAlgorithmStep=0;renderAlgorithms();}
 function renderAlgorithmStep(){
