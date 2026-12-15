@@ -164,6 +164,93 @@
       .header-btn{padding:7px 9px;font-size:11px}.brand-mark{width:40px;height:40px}
       .home-card h3{font-size:13px}.home-card p{font-size:11px}
     }
+
+    /* CDAA EMS V6 visual refinement */
+    :root{--navy:#082B55;--navy-2:#061F40;--teal:#087E8B;--gold:#D5AE67;--red:#D92332;--radius:20px;--shadow:0 12px 34px rgba(8,43,85,.10)}
+    [data-theme="dark"]{--navy:#0B2B4A;--navy-2:#071D35;--teal:#43B9C0;--red:#F16B75}
+    .app-header{background:linear-gradient(118deg,#061F40 0%,#0B3970 65%,#087E8B 140%)}
+    .brand-mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#fff,#EAF2F8);color:#082B55;border:2px solid rgba(255,255,255,.75);font-size:14px;box-shadow:inset 0 -4px 0 rgba(213,174,103,.85),0 5px 18px rgba(0,0,0,.16)}
+    .brand-name{font-size:21px;letter-spacing:.6px}
+    .version{background:rgba(217,35,50,.16);border-color:rgba(255,255,255,.3);color:#fff;font-weight:800}
+    .welcome{background:linear-gradient(120deg,#082B55 0%,#104D83 70%,#087E8B 140%);border:1px solid rgba(255,255,255,.12);padding:30px 30px 27px}
+    .welcome:before{content:"V6  ·  2024–2027";display:inline-flex;margin-bottom:12px;padding:4px 11px;border:1px solid rgba(255,255,255,.24);border-radius:30px;color:#F5DCA9;font:700 10px Inter,sans-serif;letter-spacing:1px;position:relative}
+    .welcome:after{content:"✚";font-size:210px;inset-inline-end:34px;top:-50px;opacity:.07}
+    .welcome h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.3px}
+    .welcome p{font-size:14px;max-width:620px}
+    .search-box{border-radius:18px;padding-inline:18px;border:1px solid rgba(8,126,139,.2);box-shadow:0 8px 24px rgba(8,43,85,.08)}
+    .search-box input{font-size:16px;min-height:48px}
+    .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .home-card{min-height:155px;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(8,43,85,.045)}
+    .home-card:after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:48px;height:3px;background:var(--gold);border-radius:0 5px 0 0;opacity:.9}
+    .home-card .card-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--teal-soft),var(--surface-2));font-size:24px;border:1px solid var(--border)}
+    .home-card h3{font-size:16px}
+    .home-card p{font-size:12px;line-height:1.7}
+    .section-heading{margin-top:30px}
+    .section-heading h2{font-size:19px}
+    .list-card,.detail-panel,.calculator-card,.about-card{border-radius:20px}
+    .list-card{padding:17px;box-shadow:0 4px 16px rgba(8,43,85,.035)}
+    .list-icon{border-radius:14px}
+    .detail-panel{padding:24px}
+    .detail-title{font-size:24px;line-height:1.45}
+    .meta-pill{font-weight:700}
+    .content-section{border-radius:15px}
+    .content-section summary{font-size:15px;padding:15px 17px}
+    .section-content{font-size:14px;line-height:2}
+    .provider-btn.active,.primary-btn{background:var(--navy);border-color:var(--navy)}
+    .primary-btn:hover,.provider-btn.active:hover{background:#0B477A}
+    .algorithm-step{border-radius:20px;border-top:4px solid var(--gold);box-shadow:var(--shadow)}
+    .step-question{font-size:20px;line-height:1.6}
+    .algorithm-note{border-inline-start:4px solid var(--teal);line-height:1.9}
+    .bottom-nav{backdrop-filter:blur(16px);background:color-mix(in srgb,var(--surface) 94%,transparent)}
+    .nav-item{font-size:11px;padding:7px 4px}
+    .nav-item .nav-icon{font-size:21px}
+    .source-actions,.source-link{display:none!important}
+    .page-shell{padding-top:25px}
+    @media(max-width:760px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-card{min-height:145px;padding:16px}.welcome{padding:24px 20px}.detail-panel{padding:17px}.detail-title{font-size:21px}}
+    @media(max-width:390px){.brand-name{font-size:17px}.brand-mark{width:45px;height:45px}.home-card h3{font-size:14px}}
+
+
+    /* Reference-matched CDAA EMS visual system */
+    :root{--navy:#06275b;--navy-2:#031b46;--teal:#0757b8;--red:#e20d25;--bg:#dce9fb;--surface:#f8fbff;--surface-2:#eaf2ff;--text:#071b3d;--muted:#536987;--border:#c6d8f2;--shadow:0 7px 18px rgba(3,27,70,.16)}
+    body{background:linear-gradient(180deg,#d9e8fb 0%,#eef5ff 52%,#d9e8fb 100%);font-size:calc(16px * var(--reader-scale,1))}
+    .app-header{background:linear-gradient(110deg,#031943,#073a83);}
+    .header-inner{min-height:66px;padding:8px 15px}
+    .brand-mark{background:transparent;color:#fff;border:2px solid #d9eaff;box-shadow:none;border-radius:50%;font-size:12px;width:44px;height:44px}
+    .brand-name{font-size:20px;font-weight:900}.brand-sub{font-size:10px}
+    .page-shell{max-width:560px;padding:8px 10px 105px}
+    .reference-hero{border-radius:22px;margin:0 -2px 12px;padding:22px 15px 13px;min-height:225px;background:radial-gradient(ellipse at 18% 5%,rgba(29,111,207,.65),transparent 44%),linear-gradient(145deg,#041c4d 0%,#073c83 62%,#0b5fa5 100%);box-shadow:0 8px 20px rgba(0,24,65,.22);border:1px solid rgba(255,255,255,.18)}
+    .reference-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 48%,rgba(115,179,255,.14) 49%,transparent 51%);pointer-events:none}
+    .reference-hero:after{content:"";position:absolute;inset-inline-end:12px;bottom:0;width:46%;height:62px;background:linear-gradient(0deg,rgba(8,25,60,.55),transparent);clip-path:polygon(0 100%,0 70%,12% 70%,12% 35%,20% 35%,20% 65%,29% 65%,29% 20%,39% 20%,39% 57%,50% 57%,50% 0,61% 0,61% 58%,75% 58%,75% 28%,84% 28%,84% 100%);opacity:.7}
+    .hero-brand-row{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+    .medical-star{width:66px;height:66px;display:grid;place-items:center;color:#fff;font-size:54px;text-shadow:0 2px 9px #69a9ff;flex:none}
+    .hero-brand-copy{min-width:0}.hero-title-line{display:flex;align-items:center;gap:10px}.hero-title-line h1{font:900 clamp(25px,7vw,35px)/1 Inter,Arial,sans-serif;margin:0;color:#fff;letter-spacing:-.8px}
+    .hero-v6{background:#e20d25;color:#fff;border-radius:10px;padding:5px 9px;font:900 16px Inter,sans-serif}
+    .hero-en{font:800 clamp(10px,2.8vw,14px)/1.4 Inter,sans-serif;color:#fff;margin-top:7px;white-space:nowrap}
+    .hero-ar{font-size:19px;font-weight:900;color:#fff;margin-top:5px}
+    .reference-hero>p{position:relative;z-index:2;font-size:13px;color:#e5efff;margin:11px 0 0;text-align:center}
+    .hero-cityline{position:relative;z-index:1;color:#8bbcff;opacity:.65;font-size:22px;letter-spacing:6px;margin-top:3px;text-align:center}
+    .search-wrap{margin:11px 0 14px}.search-box{border:2px solid #c6d9f6;border-radius:30px;padding:0 14px;box-shadow:0 4px 12px rgba(5,39,91,.12);min-height:49px}
+    .search-icon{font-size:24px;color:#06275b}.search-box input{font-size:15px;min-height:45px}
+    .section-heading{margin:13px 3px 9px}.section-heading h2{font-size:17px;font-weight:900;color:#082957}.section-heading span{display:none}
+    .home-grid.reference-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .home-card{min-height:123px;padding:9px 5px 10px;text-align:center;border-radius:15px;border:1px solid #c1d5f2;background:linear-gradient(155deg,#fff 0%,#edf4ff 100%);box-shadow:0 4px 9px rgba(4,36,86,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#071b3d}
+    .home-card:after{display:none}.home-card:hover{transform:translateY(-2px);border-color:#5d91d7}
+    .home-card .card-icon{width:auto;height:43px;background:transparent;border:0;border-radius:0;margin:0 0 4px;font-size:30px;display:grid;place-items:center}
+    .home-card h3{font-size:12px;line-height:1.35;font-weight:900;margin:0 0 1px}.home-card p{font:700 11px/1.3 Inter,"Cairo",sans-serif;color:#152c4b;margin:0}
+    .home-card .arrow{display:none}.quick-strip,.page-shell>.view.active#view-home>.footer-note{display:none}
+    .bottom-nav{background:rgba(248,251,255,.97);border-top:1px solid #b7cce9;box-shadow:0 -5px 18px rgba(4,31,76,.15);padding:7px 10px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+    .nav-inner{max-width:560px;grid-template-columns:repeat(4,1fr);gap:4px}
+    .nav-item{color:#152d52;font-size:11px;font-weight:800;padding:4px 2px}.nav-item .nav-icon{font-size:23px;line-height:1.2}.nav-item.active{background:#e2edff;color:#063b91}
+    .view-top{background:linear-gradient(110deg,#031943,#073a83);color:white;border-radius:0 0 17px 17px;margin:-8px -10px 14px;padding:14px 13px;min-height:64px}
+    .view-top h1,.view-top p{color:white}.view-top h1{font-size:19px}.view-top p{opacity:.78}.back-btn{background:rgba(255,255,255,.13);color:white;border-color:rgba(255,255,255,.25)}
+    .list-grid{grid-template-columns:1fr;gap:8px}.list-card{background:linear-gradient(145deg,#fff,#edf4ff);border:1px solid #c5d8f2;border-radius:16px;padding:13px;box-shadow:0 3px 9px rgba(3,31,78,.10)}
+    .list-icon{background:#e1edff;color:#0757b8}.detail-panel{background:#f8fbff;border:1px solid #c6d8f2;border-radius:17px;padding:14px;box-shadow:var(--shadow)}
+    .content-section summary{background:#eaf2ff;color:#092957}.content-section{border-color:#c8d9f1}.section-content{font-size:14px}
+    .algorithm-step{background:#f8fbff;border:1px solid #c4d8f5;border-top:4px solid #e0ae42}.algorithm-note{background:#fff3d9;color:#493a1b}
+    .settings-card{background:#f8fbff;border:1px solid #c5d8f2;border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.settings-row{width:100%;border:0;border-bottom:1px solid #d7e4f5;background:transparent;color:#10284c;padding:15px;display:flex;justify-content:space-between;align-items:center;text-align:start;font:700 14px Cairo, sans-serif}.settings-row:last-child{border:0}.settings-row strong{color:#0757b8}.settings-row select{border:1px solid #c5d8f2;border-radius:9px;padding:6px;background:#fff;color:#10284c}
+    @media(min-width:600px){.page-shell{padding-top:15px}.reference-hero{min-height:245px;padding:25px}.home-card{min-height:138px}.home-card h3{font-size:14px}}
+    @media(max-width:370px){.home-card{min-height:112px}.home-card h3{font-size:11px}.home-card p{font-size:10px}.hero-ar{font-size:17px}}
+
   </style>
 </head>
 <body dir="rtl">
@@ -187,46 +274,34 @@
 
   <main class="page-shell">
     <section id="view-home" class="view active">
-      <div class="welcome">
-        <h1 data-i18n="welcomeTitle">مرحباً بك في CDAA EMS</h1>
-        <p data-i18n="welcomeText">مرجعك الإسعافي للوصول السريع إلى البروتوكولات والأدوية والمهارات.</p>
+      <div class="welcome reference-hero">
+        <div class="hero-brand-row"><div class="medical-star" aria-hidden="true">✚</div><div class="hero-brand-copy"><div class="hero-title-line"><h1>CDAA EMS</h1><span class="hero-v6">V6</span></div><div class="hero-en">EMERGENCY MEDICAL REFERENCE</div><div class="hero-ar">المرجع الطبي الإسعافي</div></div></div>
+        <p data-i18n="welcomeText">الوصول السريع إلى البروتوكولات والمهارات والأدوية.</p>
+        <div class="hero-cityline" aria-hidden="true">⌁　⌁　⌁　⌁　⌁　⌁　⌁</div>
       </div>
       <div class="search-wrap">
         <div class="search-box">
           <span class="search-icon">⌕</span>
-          <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن بروتوكول أو دواء أو مهارة...">
+          <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن حالة أو دواء أو مهارة...">
         </div>
         <div id="searchResults" class="search-results" role="listbox"></div>
       </div>
       <div class="section-heading">
-        <h2 data-i18n="quickAccess">الوصول السريع</h2>
+        <h2 data-i18n="quickAccess">الأقسام الرئيسية</h2>
         <span data-i18n="chooseSection">اختر القسم المطلوب</span>
       </div>
-      <div class="home-grid">
-        <button class="home-card" type="button" onclick="switchView('protocols')">
-          <span class="arrow">‹</span><div class="card-icon">📋</div>
-          <h3 data-i18n="protocols">البروتوكولات</h3><p data-i18n="protocolsDesc">الإجراءات والبروتوكولات الطبية</p>
-        </button>
-        <button class="home-card" type="button" onclick="switchView('drugs')">
-          <span class="arrow">‹</span><div class="card-icon">💊</div>
-          <h3 data-i18n="drugs">الأدوية</h3><p data-i18n="drugsDesc">معلومات الأدوية والجرعات المرجعية</p>
-        </button>
-        <button class="home-card" type="button" onclick="switchView('skills')">
-          <span class="arrow">‹</span><div class="card-icon">🩺</div>
-          <h3 data-i18n="skills">المهارات</h3><p data-i18n="skillsDesc">المهارات والإجراءات الإسعافية</p>
-        </button>
-        <button class="home-card" type="button" onclick="switchView('algorithms')">
-          <span class="arrow">‹</span><div class="card-icon">🔀</div>
-          <h3 data-i18n="algorithms">الخوارزميات</h3><p data-i18n="algorithmsDesc">مسارات تفاعلية لاتخاذ القرار</p>
-        </button>
-        <button class="home-card" type="button" onclick="switchView('calculator')">
-          <span class="arrow">‹</span><div class="card-icon">🧮</div>
-          <h3 data-i18n="calculator">مرجع الجرعات</h3><p data-i18n="calculatorDesc">عرض الجرعات المرجعية حسب الدواء</p>
-        </button>
-        <button class="home-card" type="button" onclick="switchView('about')">
-          <span class="arrow">‹</span><div class="card-icon">ℹ️</div>
-          <h3 data-i18n="about">حول التطبيق</h3><p data-i18n="aboutDesc">معلومات عن المرجع</p>
-        </button>
+      <div class="home-grid reference-grid">
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">❤️</div><h3>القلب والطوارئ</h3><p>Cardiac</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🩺</div><h3>الحالات الطبية</h3><p>Medical</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🩹</div><h3>الإصابات</h3><p>Trauma</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">🫁</div><h3>مجرى الهواء</h3><p>Airway</p></button>
+        <button class="home-card" type="button" onclick="switchView('algorithms')"><div class="card-icon">🔀</div><h3>الخوارزميات</h3><p>Algorithms</p></button>
+        <button class="home-card" type="button" onclick="switchView('drugs')"><div class="card-icon">💊</div><h3>الأدوية</h3><p>Pharmacology</p></button>
+        <button class="home-card" type="button" onclick="switchView('skills')"><div class="card-icon">🔧</div><h3>المهارات</h3><p>Skills</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">📋</div><h3>الفرز</h3><p>Triage</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">⚠️</div><h3>المواد الخطرة</h3><p>Hazardous Materials</p></button>
+        <button class="home-card" type="button" onclick="switchView('protocols')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
+        <button class="home-card" type="button" onclick="switchView('about')"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
       </div>
       <div class="section-heading"><h2 data-i18n="browseBy">تصفح الأقسام</h2></div>
       <div class="quick-strip">
@@ -275,19 +350,22 @@
         <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية.</p>
         <p data-i18n="medicalDisclaimer">يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها. لا يُعد هذا التطبيق بديلاً عن التقييم السريري أو التوجيه الطبي.</p>
         <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div>
-        <div class="source-actions"><a class="source-link" href="https://github.com/Ems-Academy-Cdaa/EMS-Protocol-/blob/877108c0e19ead072303e444942e3aac541ab1be/CDAA_EMS_Protocol_V6.pdf" target="_blank" rel="noopener noreferrer">📘 <span data-i18n="officialBook">فتح البروتوكول الرسمي الكامل</span></a></div>
+        <p class="source-note">المحتوى المعروض داخل التطبيق، وأرقام الصفحات تشير إلى موضع الموضوع في النسخة المطبوعة من المرجع.</p>
         <p class="source-note" data-i18n="sourceNote">أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.</p>
       </div>
     </section>
+
+    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>المفضلة</h1><p>العناصر المحفوظة للوصول السريع</p></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
+    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>آخر العناصر</h1><p>العناصر التي تم فتحها مؤخراً</p></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
+    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="switchView('home')">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐　المظهر الليلي</span><strong>تغيير　›</strong></button><div class="settings-row"><span>🔤　حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button></div></section>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span data-i18n="home">الرئيسية</span></button>
-      <button class="nav-item" data-view="protocols" onclick="switchView('protocols')"><span class="nav-icon">▤</span><span data-i18n="protocols">البروتوكولات</span></button>
-      <button class="nav-item" data-view="drugs" onclick="switchView('drugs')"><span class="nav-icon">✚</span><span data-i18n="drugs">الأدوية</span></button>
-      <button class="nav-item" data-view="skills" onclick="switchView('skills')"><span class="nav-icon">♧</span><span data-i18n="skills">المهارات</span></button>
-      <button class="nav-item" data-view="about" onclick="switchView('about')"><span class="nav-icon">ⓘ</span><span data-i18n="about">حول</span></button>
+      <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
+      <button class="nav-item" data-view="favorites" onclick="switchView('favorites')"><span class="nav-icon">☆</span><span>المفضلة</span></button>
+      <button class="nav-item" data-view="recent" onclick="switchView('recent')"><span class="nav-icon">◷</span><span>أخيرة</span></button>
+      <button class="nav-item" data-view="settings" onclick="switchView('settings')"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
     </div>
   </nav>
 
@@ -309,7 +387,7 @@ const I18N = {
   ar: {
     subtitle:'المرجع الطبي الإسعافي',authority:'هيئة الدفاع المدني والإسعاف — سلطنة عُمان',welcomeTitle:'مرحباً بك في CDAA EMS',
     welcomeText:'مرجعك الإسعافي للوصول السريع إلى البروتوكولات والأدوية والمهارات.',
-    searchPlaceholder:'ابحث عن بروتوكول أو دواء أو مهارة...',quickAccess:'الوصول السريع',
+    searchPlaceholder:'ابحث عن حالة أو دواء أو مهارة...',quickAccess:'الوصول السريع',
     chooseSection:'اختر القسم المطلوب',protocols:'البروتوكولات',drugs:'الأدوية',
     skills:'المهارات',algorithms:'الخوارزميات',calculator:'مرجع الجرعات',about:'حول التطبيق',
     protocolsDesc:'الإجراءات والبروتوكولات الطبية',drugsDesc:'معلومات الأدوية والجرعات المرجعية',
@@ -332,7 +410,7 @@ const I18N = {
     chooseDrug:'يرجى اختيار دواء.',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',
     skill:'مهارة',drug:'دواء',next:'التالي',yes:'نعم',no:'لا',restart:'إعادة البدء',
     finish:'انتهت الخطوات المتاحة في هذه الخوارزمية.',noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
-    open:'فتح',search:'بحث',unknown:'غير محدد',officialBook:'فتح البروتوكول الرسمي الكامل',openAtPage:'فتح المرجع عند الصفحة',sourceNote:'أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.',officialAlgorithms:'المسارات والخوارزميات في المرجع الرسمي',officialAlgorithmsNote:'اختر الموضوع لفتح موضعه في ملف البروتوكول الرسمي. تبقى تفاصيل الخطوات والقرارات كما وردت في المرجع.',officialRef:'مرجع رسمي'
+    open:'فتح',search:'بحث',unknown:'غير محدد',officialBook:'فتح البروتوكول الرسمي الكامل',openAtPage:'فتح المرجع عند الصفحة',sourceNote:'أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.',officialAlgorithms:'المسارات والخوارزميات في المرجع الرسمي',officialAlgorithmsNote:'تظهر هنا موضوعات الخوارزميات وأرقام صفحاتها المطبوعة. تُدرج المخططات الكاملة داخل التطبيق بعد مطابقتها مع المرجع واعتمادها.',officialRef:'مرجع رسمي'
   },
   en: {
     subtitle:'Emergency Medical Reference',authority:'Civil Defence and Ambulance Authority — Oman',welcomeTitle:'Welcome to CDAA EMS',
@@ -360,20 +438,13 @@ const I18N = {
     chooseDrug:'Please select a drug.',noSearch:'No matching results.',protocol:'Protocol',
     skill:'Skill',drug:'Drug',next:'Next',yes:'Yes',no:'No',restart:'Restart',
     finish:'The available steps in this algorithm are complete.',noIntervention:'No intervention data is available for this provider level.',
-    open:'Open',search:'Search',unknown:'Not specified',officialBook:'Open the complete official protocol',openAtPage:'Open reference at page',sourceNote:'Displayed page numbers refer to the printed page numbers in the official manual.',officialAlgorithms:'Clinical pathways and algorithms in the official manual',officialAlgorithmsNote:'Select a topic to open its location in the official protocol PDF. Follow the complete steps and decisions in the source manual.',officialRef:'Official reference'
+    open:'Open',search:'Search',unknown:'Not specified',officialBook:'Open the complete official protocol',openAtPage:'Open reference at page',sourceNote:'Displayed page numbers refer to the printed page numbers in the official manual.',officialAlgorithms:'Clinical pathways and algorithms in the official manual',officialAlgorithmsNote:'Algorithm topics and printed page references are listed here. Full in-app pathways will be added after source verification and approval.',officialRef:'Official reference'
   }
 };
 
-const OFFICIAL_PDF_URL = 'https://github.com/Ems-Academy-Cdaa/EMS-Protocol-/blob/877108c0e19ead072303e444942e3aac541ab1be/CDAA_EMS_Protocol_V6.pdf';
-// The PDF includes six preliminary pages before the printed protocol pagination.
-function officialPdfPage(printedPage){
-  const n=Number(printedPage);
-  if(!Number.isFinite(n) || n < 1) return OFFICIAL_PDF_URL;
-  return `${OFFICIAL_PDF_URL}#page=${n+6}`;
-}
 function officialPageLink(page){
   if(page===undefined || page===null || page==='') return '';
-  return `<div class="source-actions"><a class="source-link" href="${officialPdfPage(page)}" target="_blank" rel="noopener noreferrer">📘 ${esc(t('openAtPage'))} ${esc(page)}</a></div>`;
+  return `<div class="meta-row"><span class="meta-pill">${esc(t('page'))}: ${esc(page)} · ${currentLang==='ar'?'رقم الصفحة المطبوعة':'Printed page number'}</span></div>`;
 }
 function t(key){ return I18N[currentLang][key] || key; }
 function isRTL(){ return currentLang === 'ar'; }
@@ -618,7 +689,7 @@ function renderAlgorithms(){
   if(!currentAlgorithmId){
     document.getElementById('algorithmPlayer').innerHTML='';
     const official = `<div class="section-banner"><strong>${esc(t('officialAlgorithms'))}</strong><p>${esc(t('officialAlgorithmsNote'))}</p></div>
-      <div class="list-grid">${OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<div class="algo-reference"><div><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page} · ${esc(t('officialRef'))}</small></div><a class="source-link" href="${officialPdfPage(a.page)}" target="_blank" rel="noopener noreferrer">📘 ${esc(t('open'))}</a></div>`).join('')}</div>`;
+      <div class="list-grid">${OFFICIAL_ALGORITHM_REFERENCES.map(a=>`<div class="algo-reference"><div><strong>${esc(currentLang==='ar'?a.ar:a.en)}</strong><small>${esc(t('page'))}: ${a.page} · ${currentLang==='ar'?'مرجع داخل الكتاب':'Manual reference'}</small></div><span class="meta-pill">${currentLang==='ar'?'قيد الإدراج':'Content pending'}</span></div>`).join('')}</div>`;
     const interactive = `<div class="section-heading"><h2>${currentLang==='ar'?'مسارات تفاعلية مختصرة':'Short interactive pathways'}</h2></div>
       <p class="source-note">${currentLang==='ar'?'هذه المسارات المختصرة لا تستبدل المخططات والخطوات الكاملة في المرجع الرسمي.':'These short pathways do not replace the full algorithms and instructions in the official manual.'}</p>
       <div class="list-grid">${ALGOS.map(a=>`<button class="list-card" onclick="openAlgorithm('${a.id}')" type="button">
