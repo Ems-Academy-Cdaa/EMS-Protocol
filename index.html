@@ -8,6 +8,8 @@
   <meta name="description" content="CDAA EMS - Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¨Ø±ÙˆØªÙˆÙƒÙˆÙ„Ø§Øª ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø£Ø¯ÙˆÙŠØ© Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠØ©">
   <title>CDAA EMS | Ø§Ù„Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø·Ø¨ÙŠ Ø§Ù„Ø¥Ø³Ø¹Ø§ÙÙŠ</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#005A8C">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -256,6 +258,9 @@
   </style>
 </head>
 <body dir="rtl">
+  <div class="review-banner" role="note" style="background:#fff3d9;color:#493a1b;border-bottom:2px solid #e0ae42;padding:8px 14px;font:700 12px/1.6 Cairo,Tahoma,sans-serif;text-align:center">
+    âš ï¸ Ù†Ø³Ø®Ø© Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØ© ØºÙŠØ± Ù…Ø¹ØªÙ…Ø¯Ø© Ø·Ø¨ÙŠØ§Ù‹ Ø¨Ø¹Ø¯ â€” Ø§Ù„Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø±Ø³Ù…ÙŠ Ù‡Ùˆ Ø§Ù„ÙƒØªØ§Ø¨ Ø§Ù„Ù…Ø·Ø¨ÙˆØ¹ (CDAA EMS Protocol V6). / Unapproved electronic version â€” the official printed manual is the reference.
+  </div>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -301,7 +306,7 @@
         <button class="home-card" type="button" onclick="switchView('drugs')"><div class="card-icon">ðŸ’Š</div><h3>Ø§Ù„Ø£Ø¯ÙˆÙŠØ©</h3><p>Pharmacology</p></button>
         <button class="home-card" type="button" onclick="switchView('skills')"><div class="card-icon">ðŸ”§</div><h3>Ø§Ù„Ù…Ù‡Ø§Ø±Ø§Øª</h3><p>Skills</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('triage')"><div class="card-icon">ðŸ“‹</div><h3>Ø§Ù„ÙØ±Ø²</h3><p>Triage</p></button>
-        <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">âš ï¸</div><h3>Ø§Ù„Ù…ÙˆØ§Ø¯ Ø§Ù„Ø®Ø·Ø±Ø©</h3><p>Hazardous Materials</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">â˜£ï¸</div><h3>Ø§Ù„Ù…ÙˆØ§Ø¯ Ø§Ù„Ø®Ø·Ø±Ø©</h3><p>Hazardous Materials</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('special-needs')"><div class="card-icon">â­</div><h3>Ø°ÙˆÙˆ Ø§Ù„Ø§Ø­ØªÙŠØ§Ø¬Ø§Øª Ø§Ù„Ø®Ø§ØµØ©</h3><p>Special Needs</p></button>
         <button class="home-card" type="button" onclick="openAppendixNotice()"><div class="card-icon">ðŸ“„</div><h3>Ø§Ù„Ù…Ù„Ø§Ø­Ù‚</h3><p>Appendix</p></button>
       </div>
@@ -808,6 +813,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
   await loadData();
   applyLanguage();
 });
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('service-worker.js').catch(err=>console.error('SW registration failed:',err));
+  });
+}
 </script>
 </body>
 </html>
