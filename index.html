@@ -3,724 +3,413 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#988E5C">
-  <meta name="description" content="CDAA EMS Protocol - مرجع البروتوكولات والمهارات والأدوية الإسعافية لهيئة الدفاع المدني والإسعاف">
-  <title>CDAA EMS Protocol | المرجع الطبي الإسعافي</title>
+  <meta name="theme-color" content="#005A8C">
+  <meta name="description" content="CDAA EMS - مرجع البروتوكولات والمهارات والأدوية الإسعافية">
+  <title>CDAA EMS | المرجع الطبي الإسعافي</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/cdaa-logo.png">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADMUlEQVR4nO3dPXLTQBiAYYXhNNyGFi5AzzWg5wLU3IbrQBFwGH6GkFdaid3nKTP2WKN9/a0LZ323vXq3wVM9O/sC+L8JiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgkudnX8A4Xz6+Hflyd6/fj3y5s9ytcELZ4HR+NH1G829hJ9Zz+qsPMHlAV1i/K1zDcSYPiKPNHNB13vrXuZLdzRwQAwiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiOSEY34nPu/tCgYfLDw0IOkMMyyjcVuYekYadrcHBaSe8cbccx+iSUYEZPycZcCdN4FIFvq5p8f7/OnNb//+4uWHwVdyfQJ68Kdufn2Akm5sYd/8tZ4nP3huJtATa7h/llG0+gSKs8QoWjqgXZZ/8YbWDWjHhV+5oXUDYheLBrT7zFh2CK0Y0EGLvWZDKwbEjgREslxAh240C+5iywXEvgREIiASAZEIiERAJAIiWS6gQ78CtuD3y5YLiH0JiGTFgA7aaBbcv7Y1A9oOWOw169mWDYi9rBvQjjNj2fGzrRzQttPCr1zPtnhAW17+xevZ/Gfq9j2Cf/0umHTurT6Bbv4pCPXcmEAPblk43uXxBPQbQnk8WxiJgEhGBDT47HRuBtx5E4hkUECG0Hhj7vm4CaShkYbdbb/WM5uZf61nsEuVOusA9iGaREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJDMHdJ1T5a5zJbubOSAGmDygK7z1r3ANx5k8oO3s9Zu7nm3uY35/MvjU3+nTubdQQBxh/i2MQwmIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8hUoTYHK+DzmfgAAAABJRU5ErkJggg==">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --cdaa-primary: #988E5C;
-      --cdaa-dark: #6E663F;
-      --cdaa-darker: #464024;
-      --cdaa-soft: #F6F4EC;
-      --cdaa-tint: #EAE5D3;
-      --red: #C81E2B;
-      --green: #18794E;
-      --amber: #B45309;
-      --bg: #F3F1E8;
-      --surface: #FFFFFF;
-      --surface-2: #FAF9F4;
-      --text: #201E16;
-      --muted: #625D49;
-      --border: #DDD7C2;
-      --danger: #B83232;
-      --shadow: 0 8px 22px rgba(70, 64, 36, 0.10);
+    :root{
+      --reader-scale:1;
+      --navy:#06275b;
+      --navy-2:#031b46;
+      --teal:#0757b8;
+      --teal-soft:#E8F5F5;
+      --gold:#D5AE67;
+      --red:#e20d25;
+      --bg:#dce9fb;
+      --surface:#f8fbff;
+      --surface-2:#eaf2ff;
+      --text:#071b3d;
+      --muted:#536987;
+      --border:#c6d8f2;
+      --danger:#B84242;
+      --success:#18845B;
+      --shadow:0 7px 18px rgba(3,27,70,.16);
+      --radius:20px;
+      --header-height:66px;
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;
+      --navy:#0B2B4A;
+      --navy-2:#071D35;
+      --teal:#43B9C0;
+      --teal-soft:#173A40;
+      --gold:#D5AE67;
+      --red:#F16B75;
+      --bg:#0C1822;
+      --surface:#142532;
+      --surface-2:#1A303F;
+      --text:#EAF1F5;
+      --muted:#A7B7C4;
+      --border:#29404E;
+      --danger:#F07A7A;
+      --success:#58C99A;
+      --shadow:0 10px 30px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#d9e8fb 0%,#eef5ff 52%,#d9e8fb 100%);
+      color:var(--text);
+      font-family:"Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+      font-size:calc(16px * var(--reader-scale,1));
+      line-height:1.65;
+      min-height:100vh;
+    }
+    [data-theme="dark"] body{
+      background:linear-gradient(180deg,#09131c 0%,#0c1822 55%,#09131c 100%);
+    }
+    body[dir="ltr"]{font-family:"Inter","Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+
+    .app-header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(110deg,#031943,#073a83);
+      color:#fff;
+      box-shadow:0 5px 22px rgba(8,35,55,.18);
+    }
+    .header-inner{
+      max-width:1180px;margin:auto;min-height:var(--header-height);
+      padding:8px 15px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{
+      width:44px;height:44px;border-radius:50%;
+      background:transparent;color:#fff;border:2px solid #d9eaff;
+      display:grid;place-items:center;font-family:Inter,Arial,sans-serif;
+      font-size:12px;font-weight:900;letter-spacing:.6px;flex:none;
+    }
+    .brand-name{font-size:20px;font-weight:900;line-height:1.2}
+    .brand-sub{font-size:10px;color:rgba(255,255,255,.76);margin-top:2px}
+    .header-actions{display:flex;align-items:center;gap:8px;flex:none}
+    .header-btn{
+      border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);
+      color:#fff;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:700;
+    }
+    .header-btn:hover{background:rgba(255,255,255,.22)}
+    .version{
+      font-size:11px;color:#fff;background:rgba(226,13,37,.22);
+      border:1px solid rgba(255,255,255,.3);padding:5px 9px;border-radius:30px;
+      white-space:nowrap;font-weight:800;
     }
 
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --cdaa-primary: #A99E6B;
-      --cdaa-dark: #3A3520;
-      --cdaa-darker: #242113;
-      --cdaa-soft: #2C291C;
-      --cdaa-tint: #383424;
-      --bg: #171611;
-      --surface: #222019;
-      --surface-2: #2B281F;
-      --text: #F4F2EA;
-      --muted: #B8B29C;
-      --border: #423E2E;
-      --danger: #F07A7A;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    .page-shell{max-width:560px;margin:0 auto;padding:8px 10px 108px}
+    @media(min-width:600px){.page-shell{padding-top:15px}}
+
+    .reference-hero{
+      position:relative;overflow:hidden;border-radius:22px;margin:0 -2px 12px;
+      padding:22px 15px 13px;min-height:225px;
+      background:radial-gradient(ellipse at 18% 5%,rgba(29,111,207,.65),transparent 44%),
+                 linear-gradient(145deg,#041c4d 0%,#073c83 62%,#0b5fa5 100%);
+      box-shadow:0 8px 20px rgba(0,24,65,.22);border:1px solid rgba(255,255,255,.18);color:#fff;
+    }
+    @media(min-width:600px){.reference-hero{min-height:245px;padding:25px}}
+    .reference-hero:before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(145deg,transparent 48%,rgba(115,179,255,.14) 49%,transparent 51%);
+      pointer-events:none;
+    }
+    .reference-hero:after{
+      content:"";position:absolute;inset-inline-end:12px;bottom:0;width:46%;height:62px;
+      background:linear-gradient(0deg,rgba(8,25,60,.55),transparent);
+      clip-path:polygon(0 100%,0 70%,12% 70%,12% 35%,20% 35%,20% 65%,29% 65%,29% 20%,39% 20%,39% 57%,50% 57%,50% 0,61% 0,61% 58%,75% 58%,75% 28%,84% 28%,84% 100%);
+      opacity:.7;pointer-events:none;
+    }
+    .hero-brand-row{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+    .medical-star{
+      width:66px;height:66px;display:grid;place-items:center;color:#fff;
+      font-size:54px;text-shadow:0 2px 9px #69a9ff;flex:none;
+    }
+    .hero-brand-copy{min-width:0}
+    .hero-title-line{display:flex;align-items:center;gap:10px}
+    .hero-title-line h1{font:900 clamp(25px,7vw,35px)/1 Inter,Arial,sans-serif;margin:0;color:#fff;letter-spacing:-.8px}
+    .hero-v6{background:#e20d25;color:#fff;border-radius:10px;padding:5px 9px;font:900 16px Inter,sans-serif}
+    .hero-en{font:800 clamp(10px,2.8vw,14px)/1.4 Inter,sans-serif;color:#fff;margin-top:7px;white-space:nowrap}
+    .hero-ar{font-size:19px;font-weight:900;color:#fff;margin-top:5px}
+    .reference-hero>p{position:relative;z-index:2;font-size:13px;color:#e5efff;margin:11px 0 0;text-align:center}
+    .hero-cityline{position:relative;z-index:1;color:#8bbcff;opacity:.65;font-size:22px;letter-spacing:6px;margin-top:3px;text-align:center}
+
+    .search-wrap{position:relative;margin:11px 0 14px}
+    .search-box{
+      display:flex;align-items:center;gap:10px;background:var(--surface);
+      border:2px solid var(--border);border-radius:30px;padding:0 14px;
+      box-shadow:0 4px 12px rgba(5,39,91,.12);min-height:49px;
+    }
+    .search-icon{font-size:24px;color:var(--navy)}
+    .search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 0;font-size:15px;min-height:45px}
+    .search-results{
+      position:absolute;z-index:30;top:calc(100% + 8px);inset-inline:0;
+      background:var(--surface);border:1px solid var(--border);border-radius:15px;
+      box-shadow:var(--shadow);max-height:360px;overflow:auto;display:none;
+    }
+    .search-results.show{display:block}
+    .search-result{
+      padding:12px 16px;border-bottom:1px solid var(--border);
+      display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;
+    }
+    .search-result:last-child{border-bottom:0}
+    .search-result:hover{background:var(--surface-2)}
+    .result-title{font-weight:700;font-size:14px}
+    .result-meta{font-size:11px;color:var(--muted)}
+
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 3px 9px}
+    .section-heading h2{font-size:17px;margin:0;font-weight:900;color:var(--text)}
+
+    .home-grid.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .home-card{
+      position:relative;text-align:center;min-height:123px;padding:9px 5px 10px;
+      border-radius:15px;border:1px solid var(--border);
+      background:linear-gradient(155deg,var(--surface) 0%,var(--surface-2) 100%);
+      box-shadow:0 4px 9px rgba(4,36,86,.12);transition:.18s;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text);
+    }
+    @media(min-width:600px){.home-card{min-height:138px}.home-card h3{font-size:14px}}
+    @media(max-width:370px){.home-card{min-height:112px}.home-card h3{font-size:11px}.home-card p{font-size:10px}.hero-ar{font-size:17px}}
+    .home-card:hover{transform:translateY(-2px);border-color:var(--teal)}
+    .home-card .card-icon{width:auto;height:43px;background:transparent;border:0;margin:0 0 4px;font-size:30px;display:grid;place-items:center}
+    .home-card h3{font-size:12px;line-height:1.35;font-weight:900;margin:0 0 1px}
+    .home-card p{font:700 11px/1.3 Inter,"Cairo",sans-serif;color:var(--muted);margin:0}
+
+    .view{display:none;animation:fadeIn .2s ease}
+    .view.active{display:block}
+    @keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+    .view-top{
+      display:flex;align-items:center;gap:12px;
+      background:linear-gradient(110deg,#031943,#073a83);color:#fff;
+      border-radius:0 0 17px 17px;margin:-8px -10px 14px;padding:14px 13px;min-height:64px;
+    }
+    .view-top h1{font-size:19px;margin:0;font-weight:800;color:#fff}
+    .view-top p{font-size:12px;color:rgba(255,255,255,.78);margin:2px 0 0}
+    .back-btn{
+      border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);
+      color:#fff;border-radius:12px;padding:8px 13px;font-weight:700;flex:none;
+    }
+    .detail-panel .back-btn{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+
+    .list-search{margin:6px 0 14px}
+    .list-search input{
+      width:100%;box-sizing:border-box;padding:13px 16px;border-radius:14px;
+      border:1px solid var(--border);background:var(--surface);color:var(--text);
+      font-family:inherit;font-size:15px;box-shadow:var(--shadow);
+    }
+    .list-search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+
+    .list-grid{display:grid;grid-template-columns:1fr;gap:8px}
+    .list-card{
+      background:linear-gradient(145deg,var(--surface),var(--surface-2));
+      border:1px solid var(--border);border-radius:16px;padding:13px;
+      cursor:pointer;transition:.18s;display:flex;align-items:center;gap:13px;
+      box-shadow:0 3px 9px rgba(3,31,78,.10);text-align:start;color:var(--text);width:100%;
+    }
+    .list-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+    .list-icon{width:42px;height:42px;border-radius:14px;background:var(--surface-2);color:var(--teal);display:grid;place-items:center;font-size:20px;flex:none}
+    .list-main{min-width:0;flex:1}
+    .list-main strong{display:block;font-size:14px}
+    .list-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .list-arrow{color:var(--muted);font-size:18px}
+
+    .group-title{font-size:15px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+    .group-title:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--gold)}
+
+    .detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+    .detail-title{font-size:21px;font-weight:800;margin:10px 0 12px;line-height:1.4}
+    .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+    .meta-pill{background:var(--surface-2);border:1px solid var(--border);padding:5px 10px;border-radius:30px;font-size:11px;color:var(--muted);font-weight:700}
+
+    .provider-wrap{padding:13px;background:var(--surface-2);border:1px solid var(--border);border-radius:15px;margin:14px 0}
+    .provider-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:9px}
+    .provider-buttons{display:flex;flex-wrap:wrap;gap:8px}
+    .provider-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:700}
+    .provider-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+    .content-section{border:1px solid var(--border);border-radius:15px;margin:11px 0;overflow:hidden;background:var(--surface)}
+    .content-section summary{
+      list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      background:var(--surface-2);color:var(--text);
+    }
+    .content-section summary::-webkit-details-marker{display:none}
+    .content-section summary:after{content:"＋";color:var(--teal);font-size:18px}
+    .content-section[open] summary:after{content:"−"}
+    .section-content{padding:14px 16px;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+    .section-content p{margin:0 0 9px}
+    .section-content ul{padding-inline-start:22px;margin:4px 0}
+    .section-content li{margin:4px 0}
+    .field-label{font-weight:800;color:var(--teal);display:block;margin:10px 0 3px}
+    .data-value{white-space:pre-wrap}
+
+    .empty-state,.loading-state,.error-state{
+      padding:28px;text-align:center;background:var(--surface);
+      border:1px dashed var(--border);border-radius:16px;color:var(--muted);font-size:13px;
+    }
+    .error-state{color:var(--danger)}
+
+    .calculator-card,.about-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .form-row{margin:0 0 15px}
+    .form-row label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+    .form-control{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);outline:none}
+    .primary-btn{border:0;background:var(--navy);color:#fff;border-radius:12px;padding:11px 18px;font-weight:800}
+    .result-box{display:none;margin-top:16px;padding:15px;background:var(--teal-soft);border:1px solid rgba(8,126,139,.25);border-radius:14px}
+    .result-box.show{display:block}
+    .result-line{padding:6px 0;border-bottom:1px solid rgba(8,126,139,.15);font-size:13px}
+    .result-line:last-child{border-bottom:0}
+
+    .about-mark{width:64px;height:64px;background:var(--teal-soft);border-radius:18px;display:grid;place-items:center;font-size:30px;margin-bottom:14px}
+    .author-panel{margin-top:16px;padding:14px;border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:3px}
+    .author-panel span{color:var(--muted);font-size:13px}
+    .source-note{font-size:11px;color:var(--muted);margin:8px 0 0}
+
+    .settings-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}
+    .settings-row{
+      width:100%;border:0;border-bottom:1px solid var(--border);background:transparent;
+      color:var(--text);padding:15px;display:flex;justify-content:space-between;align-items:center;
+      text-align:start;font:700 14px Cairo,sans-serif;
+    }
+    .settings-row:last-child{border:0}
+    .settings-row strong{color:var(--teal)}
+    .settings-row select{border:1px solid var(--border);border-radius:9px;padding:6px;background:var(--surface);color:var(--text)}
+    .author-credit{justify-content:space-between}
+
+    .bottom-nav{
+      position:fixed;z-index:40;bottom:0;inset-inline:0;
+      background:rgba(248,251,255,.97);border-top:1px solid var(--border);
+      box-shadow:0 -5px 18px rgba(4,31,76,.15);
+      padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+      backdrop-filter:blur(15px);display:flex;justify-content:center;
+    }
+    [data-theme="dark"] .bottom-nav{background:rgba(20,37,50,.96)}
+    .nav-inner{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .nav-item{border:0;background:transparent;color:var(--text);padding:4px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:800}
+    .nav-item .nav-icon{font-size:22px;line-height:1.2}
+    .nav-item.active{color:var(--teal);background:var(--surface-2)}
+
+    .algo-hint{color:var(--muted);font-size:13px;margin:4px 0 12px}
+    .algo-group{margin:18px 2px 8px;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px}
+    .algo-group span{background:var(--surface-2);color:var(--muted);border-radius:99px;padding:1px 9px;font-size:12px}
+    .algo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:720px){.algo-grid{grid-template-columns:repeat(3,1fr)}}
+    .algo-card{
+      display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--surface);
+      border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+      text-align:start;cursor:pointer;color:var(--text);font-family:inherit;
+    }
+    .algo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;background:#fff;border:1px solid var(--border)}
+    .algo-card-title{font-weight:700;font-size:13px;line-height:1.4}
+    .algo-card small{color:var(--muted)}
+
+    .algo-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#0b1b2b;color:#fff}
+    .algo-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:#123B5D}
+    .algo-bar-title{flex:1;min-width:0;display:flex;flex-direction:column}
+    .algo-bar-title strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .algo-bar-title small{opacity:.8;font-size:12px}
+    .algo-btn{
+      min-width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:15px;font-family:inherit;
+      display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px;cursor:pointer;
+    }
+    .algo-btn:disabled{opacity:.35}
+    .algo-scroll{flex:1;overflow:auto;background:#fff;direction:ltr;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+    .algo-scroll img{display:block;width:100%;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}
+    .algo-tools{display:flex;justify-content:space-between;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:#123B5D}
+    body.no-scroll{overflow:hidden}
+
+    .appendix-intro p{color:var(--muted);font-size:13px;line-height:1.7;margin:6px 0 0}
+    .zone-finder h3,.detail-panel h3{margin:0 0 10px;font-size:15px}
+    .zone-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .zone-inputs label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+    .zone-inputs input{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit}
+    .zone-result{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+    .zone-chip{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:12px 14px;border-radius:14px;border:2px solid var(--zc);
+      background:var(--surface);color:var(--text);font-weight:700;font-family:inherit;cursor:pointer;text-align:start;
+    }
+    .zone-chip small{color:var(--muted);font-weight:600}
+    .zone-warn{padding:10px 12px;border-radius:12px;background:#fff3d9;color:#5b4310;font-size:13px;line-height:1.6;border:1px solid #e0ae42}
+    .muted{color:var(--muted);font-size:13px}
+    .zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .zone-card{
+      display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;
+      border-radius:16px;border:1px solid var(--border);border-top:6px solid var(--zc);
+      background:var(--surface);color:var(--text);font-family:inherit;box-shadow:var(--shadow);cursor:pointer;text-align:center;
+    }
+    .zone-card strong{font-size:14px}.zone-card small{color:var(--muted);font-size:11px}
+    .zone-dot{width:14px;height:14px;border-radius:50%;background:var(--zc)}
+    .ref-list{margin:0;padding-inline-start:20px;font-size:13px;line-height:1.8;color:var(--text);direction:ltr;text-align:left}
+
+    .fab-recall{
+      position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:900;
+      width:58px;height:58px;border-radius:50%;border:2px solid #D5AE67;
+      background:linear-gradient(135deg,#0d7aa0,#123B5D);color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;flex-direction:column;
+      align-items:center;justify-content:center;line-height:1;font-family:inherit;
+      cursor:pointer;animation:fabPulse 3.2s ease-in-out infinite;
+    }
+    .fab-recall span{font-size:22px}.fab-recall small{font-size:10px;font-weight:700;margin-top:2px}
+    @keyframes fabPulse{
+      0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(213,174,103,.55)}
+      50%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 12px rgba(213,174,103,0)}
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--surface-2) 50%, var(--bg) 100%);
-      color: var(--text);
-      font-family: "Cairo", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-      font-size: calc(16px * var(--reader-scale, 1));
+    .recall-sheet{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+    .recall-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;background:#123B5D;color:#fff}
+    .recall-tabs{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto}
+    .rc-tab{
+      flex:1;white-space:nowrap;padding:10px 8px;border-radius:12px;
+      border:1px solid var(--border);background:var(--surface);color:var(--text);
+      font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;
     }
-    body[dir="ltr"] { font-family: "Inter", "Cairo", sans-serif; }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
+    .rc-tab.active{background:#123B5D;color:#fff;border-color:#123B5D}
+    .recall-body{flex:1;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 24px)}
+    .rc-progress{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px;gap:8px;flex-wrap:wrap}
+    .rc-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 16px;box-shadow:var(--shadow);text-align:center}
+    .rc-count{font-size:12px;color:var(--muted)}
+    .rc-name{font-size:22px;font-weight:800;margin:10px 0 4px;word-break:break-word}
+    .rc-sub{color:var(--muted);font-size:14px}
+    .rc-hint{color:var(--muted);font-size:12px;margin:12px 0 0}
+    .rc-back{margin:16px 0;text-align:start;display:flex;flex-direction:column;gap:8px}
+    .rc-line{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:12px;background:var(--surface-2);font-size:14px;line-height:1.6}
+    .rc-line strong{font-size:12px;color:var(--muted)}
+    .rc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+    .rc-btn{padding:14px;border-radius:14px;border:0;background:#0d7aa0;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+    .rc-btn.ghost{background:var(--surface-2);color:var(--text)}
+    .rc-btn.big{width:100%;margin-top:18px;padding:18px;font-size:17px}
+    .rc-link{background:none;border:0;color:var(--teal);font-weight:700;font-family:inherit;font-size:13px;cursor:pointer;padding:8px}
+    .rc-big{font-size:46px}
+    .rc-ref{
+      display:flex;flex-direction:column;gap:3px;width:100%;text-align:start;
+      padding:12px 14px;margin-bottom:8px;border-radius:14px;border:1px solid var(--border);
+      background:var(--surface);color:var(--text);font-family:inherit;font-size:13px;line-height:1.55;cursor:pointer;
+    }
+    .rc-ref strong{font-size:15px}.rc-ref small{color:var(--muted)}.rc-ref b{color:var(--muted);font-weight:700}
 
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: linear-gradient(115deg, var(--cdaa-darker) 0%, var(--cdaa-dark) 50%, var(--cdaa-primary) 100%);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(45, 40, 20, 0.22);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.18);
-    }
-    .header-inner {
-      max-width: 720px;
-      margin: auto;
-      min-height: 68px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 2px solid #EAE5D3;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex: none;
-      padding: 4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-    }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-size: 16.5px; font-weight: 900; line-height: 1.2; }
-    .brand-sub { font-size: 10px; color: rgba(255, 255, 255, 0.9); margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .header-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-radius: 11px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .header-btn:hover { background: rgba(255, 255, 255, 0.24); }
-    .version {
-      font-size: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFF8E7;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 4px 8px;
-      border-radius: 20px;
-      white-space: nowrap;
-      font-weight: 800;
-    }
-
-    .page-shell { max-width: 720px; margin: 0 auto; padding: 12px 12px 105px; }
-
-    .reference-hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
-      margin: 0 0 14px;
-      padding: 22px 18px 16px;
-      background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.15), transparent 45%),
-                  linear-gradient(140deg, var(--cdaa-darker) 0%, var(--cdaa-dark) 52%, var(--cdaa-primary) 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(70, 64, 36, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .hero-brand-row { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
-    .hero-emblem {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid rgba(255, 255, 255, 0.9);
-      display: grid;
-      place-items: center;
-      padding: 6px;
-      flex: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-    .hero-emblem img { width: 100%; height: 100%; object-fit: contain; }
-    .hero-brand-copy { min-width: 0; flex: 1; }
-    .hero-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .hero-title-line h1 { font: 900 clamp(20px, 5.4vw, 27px)/1.15 Inter, Cairo, sans-serif; margin: 0; color: #fff; }
-    .hero-v6 { background: var(--red); color: #fff; border-radius: 8px; padding: 3px 8px; font: 900 12px Inter, sans-serif; }
-    .hero-en { font: 800 clamp(10px, 2.4vw, 12px)/1.4 Inter, sans-serif; color: #F5F0DC; margin-top: 5px; }
-    .hero-ar { font-size: 15px; font-weight: 800; color: #fff; margin-top: 3px; }
-    .reference-hero > p {
-      position: relative;
-      z-index: 2;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.92);
-      margin: 12px 0 0;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .search-wrap { position: relative; margin: 12px 0 18px; }
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 30px;
-      padding: 0 16px;
-      box-shadow: var(--shadow);
-      min-height: 50px;
-    }
-    .search-box:focus-within { border-color: var(--cdaa-primary); }
-    .search-icon { font-size: 20px; color: var(--cdaa-primary); }
-    .search-box input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--text);
-      padding: 12px 0;
-      font-size: 15px;
-    }
-    .search-results {
-      position: absolute;
-      z-index: 30;
-      top: calc(100% + 8px);
-      inset-inline: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      max-height: 360px;
-      overflow: auto;
-      display: none;
-    }
-    .search-results.show { display: block; }
-    .search-result {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      cursor: pointer;
-    }
-    .search-result:last-child { border-bottom: 0; }
-    .search-result:hover { background: var(--cdaa-soft); }
-
-    .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 16px 4px 10px; }
-    .section-heading h2 { font-size: 17px; font-weight: 900; margin: 0; }
-    .section-heading span { font-size: 12px; color: var(--muted); }
-
-    .home-grid.reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    .home-card {
-      min-height: 124px;
-      padding: 12px 6px;
-      text-align: center;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: linear-gradient(160deg, var(--surface) 0%, var(--cdaa-soft) 100%);
-      box-shadow: 0 4px 10px rgba(70, 64, 36, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .home-card:hover { transform: translateY(-2px); border-color: var(--cdaa-primary); box-shadow: var(--shadow); }
-    .home-card .card-icon { height: 42px; margin: 0 0 5px; font-size: 28px; display: grid; place-items: center; }
-    .home-card h3 { font-size: 12.5px; line-height: 1.35; font-weight: 900; margin: 0 0 2px; }
-    .home-card p { font: 700 10.5px/1.3 Inter, "Cairo", sans-serif; color: var(--muted); margin: 0; }
-
-    .view { display: none; animation: fadeIn 0.2s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0.5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-    .view-top {
-      background: linear-gradient(115deg, var(--cdaa-darker), var(--cdaa-primary));
-      color: white;
-      border-radius: 16px;
-      margin: 0 0 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(70, 64, 36, 0.18);
-    }
-    .view-top h1 { font-size: 19px; margin: 0; font-weight: 900; color: #fff; }
-    .view-top p { font-size: 12px; margin: 2px 0 0; color: rgba(255, 255, 255, 0.88); }
-    .back-btn {
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border-radius: 11px;
-      padding: 8px 13px;
-      font-weight: 800;
-      flex: none;
-    }
-    .detail-panel .back-btn { background: var(--cdaa-soft); color: var(--cdaa-darker); border-color: var(--border); margin-bottom: 12px; }
-
-    .list-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
-    .list-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.18s;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-align: start;
-      color: var(--text);
-      box-shadow: 0 3px 10px rgba(70, 64, 36, 0.06);
-    }
-    .list-card:hover { border-color: var(--cdaa-primary); transform: translateY(-2px); }
-    .list-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--cdaa-soft);
-      color: var(--cdaa-darker);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex: none;
-    }
-    .list-main { min-width: 0; flex: 1; }
-    .list-main strong { display: block; font-size: 14.5px; }
-    .list-main small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
-    .page-badge-inline {
-      display: inline-block;
-      margin-top: 5px;
-      background: var(--cdaa-soft);
-      color: var(--cdaa-darker);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1px 8px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    [data-theme="dark"] .page-badge-inline { color: var(--text); }
-    .list-arrow { color: var(--cdaa-primary); font-size: 20px; font-weight: 900; }
-
-    .group-title {
-      font-size: 15px;
-      font-weight: 900;
-      margin: 20px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .group-title:before { content: ""; width: 5px; height: 20px; border-radius: 4px; background: var(--cdaa-primary); }
-
-    .detail-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--cdaa-primary);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .detail-title { font-size: 21px; font-weight: 900; margin: 0 0 10px; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; align-items: center; }
-    .meta-pill {
-      background: var(--cdaa-soft);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 20px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--cdaa-darker);
-    }
-    [data-theme="dark"] .meta-pill { color: var(--text); }
-
-    .ai-mini-btn {
-      background: var(--cdaa-primary);
-      color: #fff;
-      border: 0;
-      border-radius: 20px;
-      padding: 5px 13px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .ai-mini-btn:hover { background: var(--cdaa-dark); }
-
-    .provider-wrap { padding: 13px; background: var(--cdaa-soft); border: 1px solid var(--border); border-radius: 14px; margin: 14px 0; }
-    .provider-label { font-size: 12px; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
-    .provider-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-    .provider-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 10px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; }
-    .provider-btn.active { background: var(--cdaa-primary); border-color: var(--cdaa-dark); color: #fff; }
-
-    .content-section { border: 1px solid var(--border); border-radius: 14px; margin: 10px 0; overflow: hidden; background: var(--surface); }
-    .content-section summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 13px 16px;
-      font-weight: 800;
-      font-size: 14.5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--cdaa-soft);
-    }
-    .content-section summary::-webkit-details-marker { display: none; }
-    .content-section summary:after { content: "＋"; color: var(--cdaa-primary); font-size: 18px; }
-    .content-section[open] summary:after { content: "−"; }
-    .section-content { padding: 14px 16px; font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
-    .field-label { font-weight: 800; color: var(--cdaa-primary); display: block; margin: 8px 0 2px; }
-    .data-value { white-space: pre-wrap; }
-
-    /* المساعد الصوتي والذكي */
-    .ai-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1100;
-      background: rgba(20, 18, 12, 0.58);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-    }
-    @media(min-width: 640px) { .ai-modal { align-items: center; } }
-    .ai-sheet {
-      width: 100%;
-      max-width: 640px;
-      max-height: 88vh;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--cdaa-primary);
-      border-radius: 22px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .ai-head {
-      padding: 14px 16px;
-      background: var(--cdaa-soft);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .ai-head h3 { margin: 0; font-size: 16px; font-weight: 900; color: var(--cdaa-darker); }
-    [data-theme="dark"] .ai-head h3 { color: var(--text); }
-    .ai-close {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 5px 11px;
-      font-weight: 800;
-    }
-    .ai-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 10px 14px 0;
-    }
-    .ai-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-    .ai-tab.active {
-      background: var(--cdaa-primary);
-      color: #fff;
-      border-color: var(--cdaa-dark);
-    }
-    .ai-body {
-      padding: 14px 16px 22px;
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ai-box {
-      background: var(--cdaa-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      line-height: 1.75;
-    }
-    .ai-box strong { color: var(--cdaa-darker); display: block; margin-bottom: 4px; }
-    [data-theme="dark"] .ai-box strong { color: #EAE5D3; }
-    .voice-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .voice-btn {
-      border: 0;
-      background: var(--cdaa-primary);
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .voice-btn.listening { background: var(--red); animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
-    .voice-textarea {
-      width: 100%;
-      min-height: 78px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
-      resize: vertical;
-    }
-    .match-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--cdaa-primary);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-    }
-    .match-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; }
-    .match-score { background: var(--cdaa-tint); color: var(--cdaa-darker); padding: 2px 8px; border-radius: 8px; font-size: 11px; }
-    .ai-disclaimer {
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .ai-check-ok { color: var(--green); font-weight: 800; }
-    .ai-check-warn { color: var(--amber); font-weight: 800; }
-
-    /* الخوارزميات */
-    .algo-hint { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
-    .algo-group { margin: 18px 2px 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-    .algo-group span { background: var(--cdaa-tint); color: var(--cdaa-darker); border-radius: 99px; padding: 2px 10px; font-size: 12px; }
-    .algo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media(min-width: 600px) { .algo-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .algo-card {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      text-align: start;
-      color: var(--text);
-      position: relative;
-      transition: 0.18s;
-    }
-    .algo-card:hover { border-color: var(--cdaa-primary); transform: translateY(-2px); }
-    .algo-card-badge {
-      position: absolute;
-      top: 14px;
-      inset-inline-end: 14px;
-      background: var(--cdaa-primary);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 8px;
-    }
-    .algo-card img {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 10px;
-      background: #fff;
-      border: 1px solid var(--border);
-      filter: contrast(1.08);
-    }
-    .algo-card-title { font-weight: 800; font-size: 13px; line-height: 1.4; }
-    .algo-page-tag {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--cdaa-soft);
-      color: var(--cdaa-darker);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    [data-theme="dark"] .algo-page-tag { color: var(--text); }
-
-    .algo-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
-    .algo-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px;
-      background: linear-gradient(115deg, var(--cdaa-darker), var(--cdaa-primary));
-      color: #fff;
-    }
-    .algo-bar-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .algo-bar-title strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .algo-bar-title small { opacity: 0.92; font-size: 11.5px; font-weight: 700; }
-    .algo-btn {
-      min-width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      padding: 0 11px;
-    }
-    .algo-btn:disabled { opacity: 0.35; }
-    .algo-mode-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--cdaa-soft);
-      border-bottom: 1px solid var(--border);
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .algo-mode-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 20px;
-      padding: 6px 16px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-    .algo-mode-tab.active { background: var(--cdaa-primary); color: #fff; border-color: var(--cdaa-dark); }
-    .algo-scroll { flex: 1; overflow: auto; background: #FFFFFF; direction: ltr; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
-    .algo-scroll img { display: block; width: 100%; height: auto; margin: 0 auto; filter: contrast(1.12) saturate(1.05); }
-    .algo-flow-canvas { flex: 1; overflow: auto; padding: 18px 14px 40px; background: var(--bg); direction: ltr; text-align: center; }
-
-    .flow-container { max-width: 560px; margin: 0 auto; }
-    .flow-header-page {
-      display: inline-block;
-      margin-bottom: 10px;
-      background: var(--cdaa-tint);
-      color: var(--cdaa-darker);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 3px 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .flow-box {
-      background: var(--surface);
-      border: 2px solid var(--cdaa-primary);
-      border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      text-align: left;
-    }
-    .flow-box.start { background: linear-gradient(135deg, var(--cdaa-darker), var(--cdaa-primary)); color: #fff; border-color: var(--cdaa-darker); text-align: center; }
-    .flow-box.critical { border-color: var(--red); background: #FEF2F2; color: #1F2937; }
-    .flow-box.warning { border-color: var(--amber); background: #FFFBEB; color: #1F2937; }
-    .flow-box.success { border-color: var(--green); background: #ECFDF5; color: #1F2937; }
-    .flow-box h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
-    .flow-box ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
-    .flow-box p { margin: 0; font-size: 13px; }
-    .flow-arrow { width: 2px; height: 24px; background: var(--cdaa-primary); margin: 0 auto; position: relative; }
-    .flow-arrow:after { content: ""; position: absolute; bottom: -1px; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--cdaa-primary); }
-    .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    @media(max-width: 480px) { .flow-split { grid-template-columns: 1fr; } }
-    .flow-branch { display: flex; flex-direction: column; }
-    .branch-pill { align-self: center; padding: 2px 12px; border-radius: 99px; font-size: 11px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .branch-pill.yes { background: var(--green); }
-    .branch-pill.no { background: var(--red); }
-
-    .algo-tools {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px);
-      background: var(--cdaa-darker);
-    }
-    body.no-scroll { overflow: hidden; }
-
-    .zone-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .zone-inputs label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 700; }
-    .zone-inputs input { padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; }
-    .zone-result { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .zone-chip { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--zc); background: var(--surface); color: var(--text); font-weight: 800; }
-    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 14px 0; }
-    .zone-card { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 6px; border-radius: 15px; border: 1px solid var(--border); border-top: 6px solid var(--zc); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-    .zone-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--zc); }
-
-    .bottom-nav {
-      position: fixed;
-      z-index: 40;
-      bottom: 0;
-      inset-inline: 0;
-      background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(70, 64, 36, 0.12);
-      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
-      backdrop-filter: blur(12px);
-    }
-    [data-theme="dark"] .bottom-nav { background: rgba(34, 32, 25, 0.96); }
-    .nav-inner { max-width: 720px; margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .nav-item { border: 0; background: transparent; color: var(--muted); padding: 5px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 800; }
-    .nav-item .nav-icon { font-size: 21px; line-height: 1.25; }
-    .nav-item.active { background: var(--cdaa-soft); color: var(--cdaa-darker); }
-    [data-theme="dark"] .nav-item.active { color: #FFF8E7; }
-
-    .settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: 17px; overflow: hidden; box-shadow: var(--shadow); }
-    .settings-row { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); padding: 15px; display: flex; justify-content: space-between; align-items: center; text-align: start; font-weight: 800; font-size: 14px; }
-    .settings-row:last-child { border: 0; }
-    .settings-row strong { color: var(--cdaa-primary); }
-    .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
-    .author-panel { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--cdaa-soft); display: flex; flex-direction: column; gap: 3px; }
-    .empty-state, .loading-state, .error-state { padding: 28px; text-align: center; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 13.5px; }
-    .error-state { color: var(--danger); }
-    .list-search { margin: 6px 0 14px; }
-    .list-search input { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; box-shadow: var(--shadow); }
-    .hidden { display: none !important; }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .hidden{display:none!important}
   </style>
 </head>
 <body dir="rtl">
-
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo-wrap" aria-label="شعار هيئة الدفاع المدني والإسعاف">
-          <img src="assets/cdaa-logo.png" alt="شعار هيئة الدفاع المدني والإسعاف" onerror="this.style.display='none';">
-        </div>
+        <div class="brand-mark" aria-label="CDAA">CDAA</div>
         <div>
-          <div class="brand-name">CDAA EMS Protocol</div>
-          <div class="brand-sub" data-i18n="authority">هيئة الدفاع المدني والإسعاف — سلطنة عُمان</div>
+          <div class="brand-name">CDAA EMS</div>
+          <div class="brand-sub" data-i18n="subtitle">المرجع الطبي الإسعافي</div>
+          <div class="brand-sub" style="font-size:9px;opacity:.72;margin-top:1px" data-i18n="authority">هيئة الدفاع المدني والإسعاف — سلطنة عُمان</div>
         </div>
       </div>
       <div class="header-actions">
-        <span class="version">V6</span>
-        <button class="header-btn" id="aiAssistantBtn" type="button">🎤 المساعد</button>
-        <button class="header-btn" id="langToggle" type="button">EN</button>
-        <button class="header-btn" id="themeToggle" type="button">داكن</button>
+        <span class="version">V6 · 2024–2027</span>
+        <button class="header-btn" id="langToggle" type="button" aria-label="Change language">English</button>
+        <button class="header-btn" id="themeToggle" type="button" aria-label="Toggle theme">داكن</button>
       </div>
     </div>
   </header>
@@ -729,32 +418,27 @@
     <section id="view-home" class="view active">
       <div class="welcome reference-hero">
         <div class="hero-brand-row">
-          <div class="hero-emblem">
-            <img src="assets/cdaa-logo.png" alt="شعار هيئة الدفاع المدني والإسعاف" onerror="this.style.display='none';">
-          </div>
+          <div class="medical-star" aria-hidden="true">✚</div>
           <div class="hero-brand-copy">
-            <div class="hero-title-line">
-              <h1>CDAA EMS Protocol</h1>
-              <span class="hero-v6">V6</span>
-            </div>
-            <div class="hero-en">CIVIL DEFENCE AND AMBULANCE AUTHORITY</div>
-            <div class="hero-ar" data-i18n="subtitle">هيئة الدفاع المدني والإسعاف — المرجع الطبي الإسعافي</div>
+            <div class="hero-title-line"><h1>CDAA EMS</h1><span class="hero-v6">V6</span></div>
+            <div class="hero-en">EMERGENCY MEDICAL REFERENCE</div>
+            <div class="hero-ar">المرجع الطبي الإسعافي</div>
           </div>
         </div>
-        <p data-i18n="welcomeText">الوصول السريع إلى البروتوكولات الطبية، الخوارزميات العلاجية، الأدوية والمهارات الإسعافية.</p>
+        <p data-i18n="welcomeText">مرجعك الإسعافي للوصول السريع إلى البروتوكولات والأدوية والمهارات.</p>
+        <div class="hero-cityline" aria-hidden="true">⌂　⌂　⌂　⌂　⌂　⌂　⌂</div>
       </div>
 
       <div class="search-wrap">
         <div class="search-box">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon">⌕</span>
           <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن حالة أو دواء أو مهارة...">
         </div>
         <div id="searchResults" class="search-results" role="listbox"></div>
       </div>
 
       <div class="section-heading">
-        <h2 data-i18n="quickAccess">الأقسام الرئيسية</h2>
-        <span data-i18n="chooseSection">اختر القسم المطلوب</span>
+        <h2 data-i18n="quickAccess">الوصول السريع</h2>
       </div>
 
       <div class="home-grid reference-grid">
@@ -764,82 +448,146 @@
         <button class="home-card" type="button" onclick="openProtocolSection('airway')"><div class="card-icon">🫁</div><h3>مجرى الهواء</h3><p>Airway</p></button>
         <button class="home-card" type="button" onclick="switchView('algorithms')"><div class="card-icon">🔀</div><h3>الخوارزميات</h3><p>Algorithms</p></button>
         <button class="home-card" type="button" onclick="switchView('drugs')"><div class="card-icon">💊</div><h3>الأدوية</h3><p>Pharmacology</p></button>
-        <button class="home-card" type="button" onclick="switchView('skills')"><div class="card-icon">🛠️</div><h3>المهارات</h3><p>Skills</p></button>
+        <button class="home-card" type="button" onclick="switchView('skills')"><div class="card-icon">🔧</div><h3>المهارات</h3><p>Skills</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('triage')"><div class="card-icon">📋</div><h3>الفرز</h3><p>Triage</p></button>
-        <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">☢️</div><h3>المواد الخطرة</h3><p>HazMat</p></button>
+        <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">☢️</div><h3>المواد الخطرة</h3><p>Hazardous Materials</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('special-needs')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
         <button class="home-card" type="button" onclick="switchView('appendix')"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
       </div>
     </section>
 
     <section id="view-protocols" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر البروتوكول المطلوب.</p></div></div>
-      <div id="searchBar-protocols" class="list-search"><input type="search" id="listSearch-protocols" oninput="filterList('protocols')" autocomplete="off"></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1>
+          <p id="protocolsSubheading" data-i18n="protocolsIntro">اختر القسم ثم البروتوكول المطلوب.</p>
+        </div>
+      </div>
+      <div id="searchBar-protocols" class="list-search">
+        <input type="search" id="listSearch-protocols" oninput="filterList('protocols')" autocomplete="off" enterkeyhint="search" aria-label="search">
+      </div>
       <div id="protocolsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="protocolDetail"></div>
     </section>
 
     <section id="view-drugs" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="drugs">الأدوية</h1><p data-i18n="drugsIntro">معلومات الأدوية والجرعات المعتمدة.</p></div></div>
-      <div id="searchBar-drugs" class="list-search"><input type="search" id="listSearch-drugs" oninput="filterList('drugs')" autocomplete="off"></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1 data-i18n="drugs">الأدوية</h1>
+          <p data-i18n="drugsIntro">معلومات الأدوية كما وردت في ملف البيانات.</p>
+        </div>
+      </div>
+      <div id="searchBar-drugs" class="list-search">
+        <input type="search" id="listSearch-drugs" oninput="filterList('drugs')" autocomplete="off" enterkeyhint="search" aria-label="search">
+      </div>
       <div id="drugsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="drugDetail"></div>
     </section>
 
     <section id="view-skills" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="skills">المهارات</h1><p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p></div></div>
-      <div id="searchBar-skills" class="list-search"><input type="search" id="listSearch-skills" oninput="filterList('skills')" autocomplete="off"></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1 data-i18n="skills">المهارات</h1>
+          <p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p>
+        </div>
+      </div>
+      <div id="searchBar-skills" class="list-search">
+        <input type="search" id="listSearch-skills" oninput="filterList('skills')" autocomplete="off" enterkeyhint="search" aria-label="search">
+      </div>
       <div id="skillsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="skillDetail"></div>
     </section>
 
     <section id="view-algorithms" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">مخططات اتخاذ القرار السريري عالية الدقة مع أرقام الصفحات.</p></div></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1 data-i18n="algorithms">الخوارزميات</h1>
+          <p data-i18n="algorithmsIntro">صفحات الخوارزميات كما وردت في الكتاب.</p>
+        </div>
+      </div>
       <div id="algorithmsList"></div>
+      <div id="algorithmPlayer"></div>
+      <div id="algorithmPageViewer" class="algorithm-page-viewer"></div>
     </section>
 
     <section id="view-appendix" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الملاحق</h1><p>الترميز اللوني للأطفال — ص 343–347 مطبوعة (PDF 344–348)</p></div></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()">رجوع</button>
+        <div>
+          <h1>الملاحق</h1>
+          <p>الترميز اللوني للأطفال — من الكتاب</p>
+        </div>
+      </div>
       <div id="appendixContent"></div>
     </section>
 
+    <section id="view-calculator" class="view">
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1 data-i18n="calculator">مرجع الجرعات</h1>
+          <p data-i18n="calculatorIntro">عرض بيانات الجرعات الموجودة في ملف الأدوية.</p>
+        </div>
+      </div>
+      <div id="calculatorContent"></div>
+    </section>
+
     <section id="view-about" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="about">حول التطبيق</h1></div></div>
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div><h1 data-i18n="about">حول التطبيق</h1></div>
+      </div>
       <div class="about-card">
-        <h2>CDAA EMS Protocol</h2>
-        <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية — هيئة الدفاع المدني والإسعاف.</p>
-        <p data-i18n="medicalDisclaimer">يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها.</p>
+        <div class="about-mark">✚</div>
+        <h2>CDAA EMS</h2>
+        <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية.</p>
+        <p data-i18n="medicalDisclaimer">يجب الرجوع دائمًا إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها. لا يُعد هذا التطبيق بديلاً عن التقييم السريري أو التوجيه الطبي.</p>
         <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div>
         <div class="author-panel"><strong>إعداد: سمير العويسي</strong><span>Prepared by: Samir Al-Owaisi</span></div>
+        <p class="source-note">المحتوى المعروض داخل التطبيق، وأرقام الصفحات تشير إلى موضع الموضوع في النسخة المطبوعة من المرجع.</p>
+        <p class="source-note" data-i18n="sourceNote">أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.</p>
       </div>
     </section>
 
-    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>المفضلة</h1></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
-    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>آخر العناصر</h1></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
-    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
-  </main>
+    <section id="view-favorites" class="view">
+      <div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>المفضلة</h1><p>العناصر المحفوظة للوصول السريع</p></div></div>
+      <div id="favoritesContent" class="empty-state">لا توجد عناصر محفوظة حاليًا.</div>
+    </section>
 
-  <!-- نافذة المساعد الصوتي والذكي (تقييم الحالة + تلخيص + مراجعة) -->
-  <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
-    <div class="ai-sheet">
-      <div class="ai-head">
-        <h3 id="aiModalTitle">🎤 المساعد الصوتي والذكي</h3>
-        <button type="button" class="ai-close" onclick="closeAiModal()">✕</button>
+    <section id="view-recent" class="view">
+      <div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>آخر العناصر</h1><p>العناصر التي تم فتحها مؤخرًا</p></div></div>
+      <div id="recentContent" class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1><p>تخصيص طريقة عرض المرجع</p></div></div>
+      <div class="settings-card">
+        <button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐　اللغة / Language</span><strong id="settingsLang">العربية　›</strong></button>
+        <button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>🌗　المظهر الليلي</span><strong>تغيير　›</strong></button>
+        <div class="settings-row">
+          <span>🔠　حجم الخط</span>
+          <select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)">
+            <option value="1">عادي</option>
+            <option value="1.08">كبير</option>
+            <option value="1.16">كبير جدًا</option>
+          </select>
+        </div>
+        <button class="settings-row" onclick="switchView('about')"><span>ⓘ　حول التطبيق</span><strong>›</strong></button>
+        <div class="settings-row author-credit"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div>
+        <div class="settings-row author-credit"><span>Prepared by</span><strong>Samir Al-Owaisi</strong></div>
       </div>
-      <div class="ai-tabs">
-        <button type="button" id="aiTabVoice" class="ai-tab active" onclick="setAiTab('voice')">🎤 تقييم وترشيح صوتي</button>
-        <button type="button" id="aiTabSummary" class="ai-tab" onclick="setAiTab('summary')">📝 تلخيص</button>
-        <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة</button>
-      </div>
-      <div id="aiBody" class="ai-body"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
-      <button class="nav-item" data-view="algorithms" onclick="switchView('algorithms')"><span class="nav-icon">🔀</span><span>الخوارزميات</span></button>
-      <button class="nav-item" data-view="drugs" onclick="switchView('drugs')"><span class="nav-icon">💊</span><span>الأدوية</span></button>
+      <button class="nav-item" data-view="favorites" onclick="switchView('favorites')"><span class="nav-icon">☆</span><span>المفضلة</span></button>
+      <button class="nav-item" data-view="recent" onclick="switchView('recent')"><span class="nav-icon">◷</span><span>أخيرة</span></button>
       <button class="nav-item" data-view="settings" onclick="switchView('settings')"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
     </div>
   </nav>
@@ -856,53 +604,107 @@ let currentDrugId = null;
 let currentSkillId = null;
 let activeView = 'home';
 let activeProtocolSection = 'all';
-let aiCurrentTab = 'voice';
-let lastVoiceInput = '';
-let recognitionInstance = null;
-let isRecognizing = false;
 
 const I18N = {
   ar: {
-    subtitle:'هيئة الدفاع المدني والإسعاف — المرجع الطبي الإسعافي',
+    subtitle:'المرجع الطبي الإسعافي',
     authority:'هيئة الدفاع المدني والإسعاف — سلطنة عُمان',
-    welcomeText:'الوصول السريع إلى البروتوكولات الطبية، الخوارزميات العلاجية، الأدوية والمهارات الإسعافية.',
+    welcomeText:'مرجعك الإسعافي للوصول السريع إلى البروتوكولات والأدوية والمهارات.',
     searchPlaceholder:'ابحث عن حالة أو دواء أو مهارة...',
-    quickAccess:'الأقسام الرئيسية',chooseSection:'اختر القسم المطلوب',
-    protocols:'البروتوكولات',drugs:'الأدوية',skills:'المهارات',algorithms:'الخوارزميات',about:'حول التطبيق',
-    back:'رجوع',loading:'جارٍ تحميل البيانات...',
-    protocolsIntro:'اختر البروتوكول المطلوب.',drugsIntro:'معلومات الأدوية والجرعات المعتمدة.',
-    skillsIntro:'المهارات والإجراءات الإسعافية.',algorithmsIntro:'مخططات اتخاذ القرار السريري عالية الدقة مع أرقام الصفحات.',
-    aboutText:'مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية — هيئة الدفاع المدني والإسعاف.',
-    medicalDisclaimer:'يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها.',
-    noData:'لا توجد بيانات متاحة حالياً.',loadError:'تعذر تحميل البيانات. تحقق من ملفات البيانات.',
-    page:'الصفحة',age:'الفئة العمرية',provider:'مستوى مقدم الرعاية',EMT:'مسعف (EMT)',AEMT:'مسعف متقدم (AEMT)',Paramedic:'مسعف (Paramedic)',
-    indications:'دواعي الاستخدام',assessment:'التقييم',interventions:'التدخلات',medications:'الأدوية',
-    medical_direction:'التوجيه الطبي',notes:'ملاحظات',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',skill:'مهارة',drug:'دواء',
+    quickAccess:'الوصول السريع',
+    protocols:'البروتوكولات',
+    drugs:'الأدوية',
+    skills:'المهارات',
+    algorithms:'الخوارزميات',
+    calculator:'مرجع الجرعات',
+    about:'حول التطبيق',
+    back:'رجوع',
+    loading:'جارٍ تحميل البيانات...',
+    protocolsIntro:'اختر القسم ثم البروتوكول المطلوب.',
+    drugsIntro:'معلومات الأدوية كما وردت في ملف البيانات.',
+    skillsIntro:'المهارات والإجراءات الإسعافية.',
+    algorithmsIntro:'صفحات الخوارزميات كما وردت في الكتاب.',
+    calculatorIntro:'عرض بيانات الجرعات الموجودة في ملف الأدوية.',
+    aboutText:'مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية.',
+    medicalDisclaimer:'يجب الرجوع دائمًا إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها. لا يُعد هذا التطبيق بديلاً عن التقييم السريري أو التوجيه الطبي.',
+    noData:'لا توجد بيانات متاحة حاليًا.',
+    loadError:'تعذر تحميل البيانات. تحقق من ملفات البيانات واتصال التطبيق.',
+    page:'الصفحة',
+    age:'الفئة العمرية',
+    provider:'مستوى مقدم الرعاية',
+    EMT:'مسعف',
+    AEMT:'مسعف متقدم',
+    Paramedic:'مسعف',
+    indications:'دواعي الاستخدام',
+    assessment:'التقييم',
+    interventions:'التدخلات',
+    medications:'الأدوية',
+    medical_direction:'التوجيه الطبي',
+    notes:'ملاحظات',
+    algorithm:'الخوارزمية المرتبطة',
+    selectDrug:'اختر الدواء',
+    showDose:'عرض بيانات الجرعة',
+    referenceOnly:'مرجع لعرض الجرعات كما وردت في البيانات المعتمدة فقط؛ لا يحسب جرعات علاجية تلقائيًا.',
+    chooseDrug:'يرجى اختيار دواء.',
+    noSearch:'لا توجد نتائج مطابقة.',
+    protocol:'بروتوكول',
+    skill:'مهارة',
+    drug:'دواء',
     noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
-    aiSmartBtn:'🎤 المساعد الصوتي (تقييم / تلخيص / مراجعة)'
+    open:'فتح',
+    sourceNote:'أرقام الصفحات المعروضة هي أرقام الصفحات المطبوعة داخل المرجع الرسمي.'
   },
   en: {
-    subtitle:'Civil Defence & Ambulance Authority — EMS Reference',
+    subtitle:'Emergency Medical Reference',
     authority:'Civil Defence and Ambulance Authority — Oman',
-    welcomeText:'Quick field access to clinical protocols, algorithms, medications, and EMS skills.',
+    welcomeText:'Your emergency reference for quick access to protocols, drugs and skills.',
     searchPlaceholder:'Search protocols, drugs or skills...',
-    quickAccess:'Main Sections',chooseSection:'Choose a section',
-    protocols:'Protocols',drugs:'Drugs',skills:'Skills',algorithms:'Algorithms',about:'About',
-    back:'Back',loading:'Loading data...',
-    protocolsIntro:'Choose a protocol.',drugsIntro:'Drug information and reference doses.',
-    skillsIntro:'Prehospital skills and procedures.',algorithmsIntro:'High-clarity clinical decision flowcharts with page numbers.',
-    aboutText:'Electronic clinical reference for CDAA EMS protocols, drugs, skills, and algorithms.',
-    medicalDisclaimer:'Always refer to the approved official protocol and follow medical direction.',
-    noData:'No data is currently available.',loadError:'Unable to load data.',
-    page:'Page',age:'Age group',provider:'Provider level',EMT:'EMT',AEMT:'AEMT',Paramedic:'Paramedic',
-    indications:'Indications',assessment:'Assessment',interventions:'Interventions',medications:'Medications',
-    medical_direction:'Medical direction',notes:'Notes',noSearch:'No matching results.',protocol:'Protocol',skill:'Skill',drug:'Drug',
+    quickAccess:'Quick access',
+    protocols:'Protocols',
+    drugs:'Drugs',
+    skills:'Skills',
+    algorithms:'Algorithms',
+    calculator:'Dose reference',
+    about:'About',
+    back:'Back',
+    loading:'Loading data...',
+    protocolsIntro:'Choose a category and then a protocol.',
+    drugsIntro:'Drug information from the supplied data file.',
+    skillsIntro:'Prehospital skills and procedures.',
+    algorithmsIntro:'Algorithm pages as printed in the manual.',
+    calculatorIntro:'View dose information stored in the drug data file.',
+    aboutText:'An electronic reference for emergency medical protocols, drugs, skills and algorithms.',
+    medicalDisclaimer:'Always refer to the approved official protocol and follow applicable medical policies and directions. This application is not a substitute for clinical assessment or medical direction.',
+    noData:'No data is currently available.',
+    loadError:'Unable to load data. Check the data files and app connection.',
+    page:'Page',
+    age:'Age group',
+    provider:'Provider level',
+    EMT:'EMT',
+    AEMT:'AEMT',
+    Paramedic:'Paramedic',
+    indications:'Indications',
+    assessment:'Assessment',
+    interventions:'Interventions',
+    medications:'Medications',
+    medical_direction:'Medical direction',
+    notes:'Notes',
+    algorithm:'Related algorithm',
+    selectDrug:'Select a drug',
+    showDose:'Show dose information',
+    referenceOnly:'Displays source dose information only; it does not calculate treatment doses.',
+    chooseDrug:'Please select a drug.',
+    noSearch:'No matching results.',
+    protocol:'Protocol',
+    skill:'Skill',
+    drug:'Drug',
     noIntervention:'No intervention data is available for this provider level.',
-    aiSmartBtn:'🎤 Voice Assistant (Triage / Summary / Review)'
+    open:'Open',
+    sourceNote:'Displayed page numbers refer to the printed page numbers in the official manual.'
   }
 };
 
-function t(key){ return I18N[currentLang][key] || key; }
+function t(key){ return I18N[currentLang]?.[key] || key; }
 function isRTL(){ return currentLang === 'ar'; }
 function textOf(obj, arKey, enKey, fallback=''){
   if(!obj) return fallback;
@@ -911,13 +713,19 @@ function textOf(obj, arKey, enKey, fallback=''){
   return obj[preferred] ?? obj[alternate] ?? fallback;
 }
 function esc(value){
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[ch]);
 }
-function plainText(val){
-  if(val === null || val === undefined || val === '') return '';
-  if(Array.isArray(val)) return val.map(plainText).filter(Boolean).join(' • ');
-  if(typeof val === 'object') return Object.values(val).map(plainText).filter(Boolean).join(' • ');
-  return String(val).replace(/\s+/g, ' ').trim();
+function pgText(o){
+  if(!o) return '';
+  const printed = o.source_page ?? o.page_ref ?? o.page;
+  if(printed === undefined || printed === null || printed === '') return '';
+  return o.pdf_page ? `${printed} (PDF ${o.pdf_page})` : String(printed);
+}
+function officialPageLink(page){
+  if(page===undefined || page===null || page==='') return '';
+  return `<div class="meta-row"><span class="meta-pill">${esc(t('page'))}: ${esc(page)} · ${currentLang==='ar'?'الرقم المطبوع (وبين القوسين رقم صفحة ملف PDF)':'Printed page (PDF page in brackets)'}</span></div>`;
 }
 function displayValue(value){
   if(value === null || value === undefined || value === '') return '';
@@ -930,245 +738,12 @@ function displayValue(value){
   return '<div class="data-value">'+esc(value).replace(/\n/g,'<br>')+'</div>';
 }
 function prettyKey(key){
-  const known = I18N[currentLang][key];
-  if(known) return known;
+  if(I18N[currentLang]?.[key]) return t(key);
   return String(key).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 }
 function fieldSection(title, value){
   if(value === undefined || value === null || value === '') return '';
   return `<details class="content-section" open><summary>${esc(title)}</summary><div class="section-content">${displayValue(value)}</div></details>`;
-}
-function pgText(o){
-  const printed = o.source_page ?? o.page_ref ?? o.page;
-  if(printed === undefined || printed === null || printed === '') return '';
-  return o.pdf_page ? `${printed} (PDF ${o.pdf_page})` : String(printed);
-}
-function officialPagePill(pageStr){
-  if(!pageStr) return '';
-  return `<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pageStr)}</span><button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button></div>`;
-}
-
-/* =====================================================================
-   المساعد الصوتي والذكي: تقييم وترشيح الحالة + التلخيص + المراجعة
-   ===================================================================== */
-const SYMPTOM_SYNONYMS = [
-  { words: ['توقف قلب','نبض','إنعاش','cpr','cardiac arrest','arrest','فاقد الوعي','لا يتنفس'], boost: ['cardiac','arrest','cpr','القلب','توقف'] },
-  { words: ['ألم صدر','ذبحة','جلطة','chest pain','mi','stemi','ضغط في الصدر'], boost: ['chest','coronary','cardiac','صدر','قلبي'] },
-  { words: ['ضيق تنفس','ربو','اختناق','dyspnea','asthma','shortness of breath','نفس'], boost: ['airway','respiratory','asthma','تنفس','هواء'] },
-  { words: ['نزيف','جرح','حادث','صدمة','bleeding','trauma','hemorrhage','shock','كسر'], boost: ['trauma','shock','bleeding','tourniquet','إصابات','نزف','صدمة'] },
-  { words: ['سكر','إغماء','تشنج','seizure','hypoglycemia','stroke','جلطة دماغية','دوخة'], boost: ['medical','neuro','stroke','seizure','hypoglycemia','طبي'] }
-];
-
-function evaluateCaseByQuery(queryText){
-  const q = String(queryText || '').trim().toLowerCase();
-  if(!q) return [];
-  const tokens = q.split(/[\s،,.\-_/]+/).filter(w => w.length >= 2);
-  const boostedTags = [];
-  SYMPTOM_SYNONYMS.forEach(group => {
-    if(group.words.some(w => q.includes(w))) boostedTags.push(...group.boost);
-  });
-
-  const scored = Object.values(DB.protocols).map(p => {
-    const title = textOf(p, 'title_ar', 'title_en', p.id);
-    const haystack = [
-      p.title_ar, p.title_en, p.section_ar, p.section_en, p.age_group,
-      plainText(p.indications), plainText(p.assessment), plainText(p.interventions), plainText(p.medications)
-    ].join(' ').toLowerCase();
-
-    let score = 0;
-    if(haystack.includes(q)) score += 12;
-    tokens.forEach(tok => { if(haystack.includes(tok)) score += 4; });
-    boostedTags.forEach(tag => { if(haystack.includes(tag)) score += 3; });
-
-    return { protocol: p, title, score, page: pgText(p) };
-  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
-
-  return scored;
-}
-
-function runCaseEvaluation(){
-  const ta = document.getElementById('voiceCaseInput');
-  if(!ta) return;
-  lastVoiceInput = ta.value;
-  const matches = evaluateCaseByQuery(lastVoiceInput);
-  const out = document.getElementById('voiceMatchResults');
-  if(!out) return;
-
-  if(!lastVoiceInput.trim()){
-    out.innerHTML = `<div class="ai-box">تحدث أو اكتب وصف الحالة (مثل: ألم ضاغط في الصدر مع تعرق وضيق تنفس) ليقوم المساعد بترشيح البروتوكولات الأقرب من المرجع.</div>`;
-    return;
-  }
-
-  if(!matches.length){
-    out.innerHTML = `<div class="ai-box">لم يتم العثور على تطابق مباشر مع وصف الحالة في قاعدة البيانات المحملة. جرّب كلمات أدق مثل: <b>صدر، تنفس، نزيف، صدمة، توقف قلب، سكر</b>.</div>`;
-    return;
-  }
-
-  const top = matches[0];
-  const topInd = plainText(top.protocol.indications) || plainText(top.protocol.assessment) || 'راجع تفاصيل البروتوكول الكامل';
-  out.innerHTML = `
-    <div class="ai-box">
-      <strong>الحالة المرشحة الأبرز (مقترح مرجعي أولي):</strong>
-      <div>• <b>${esc(top.title)}</b> ${top.page ? `(ص ${esc(top.page)})` : ''}</div>
-      <div style="margin-top:4px;color:var(--muted);">مؤشر التقييم: ${esc(topInd.slice(0, 180))}${topInd.length>180?'...':''}</div>
-    </div>
-    ${matches.map((m, idx) => `
-      <div class="match-card">
-        <div class="match-card-top">
-          <span>${idx + 1}. ${esc(m.title)}</span>
-          <span class="match-score">${m.page ? 'ص ' + esc(m.page) : 'مرجع'}</span>
-        </div>
-        <div style="margin-top:6px;">
-          <button type="button" class="ai-mini-btn" onclick="openMatchedProtocol('${esc(m.protocol.id)}')">فتح البروتوكول</button>
-        </div>
-      </div>`).join('')}`;
-}
-
-function openMatchedProtocol(id){
-  closeAiModal();
-  switchView('protocols');
-  openProtocol(id);
-}
-
-function toggleVoiceRecognition(){
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const btn = document.getElementById('voiceMicBtn');
-  if(!SpeechRec){
-    alert('المتصفح الحالي لا يدعم الإدخال الصوتي المباشر؛ يمكنك كتابة وصف الحالة في المربع النصي.');
-    return;
-  }
-  if(isRecognizing && recognitionInstance){
-    recognitionInstance.stop();
-    return;
-  }
-  recognitionInstance = new SpeechRec();
-  recognitionInstance.lang = currentLang === 'ar' ? 'ar-OM' : 'en-US';
-  recognitionInstance.interimResults = false;
-  recognitionInstance.maxAlternatives = 1;
-
-  recognitionInstance.onstart = () => {
-    isRecognizing = true;
-    if(btn){ btn.classList.add('listening'); btn.textContent = '⏹ إيقاف الاستماع...'; }
-  };
-  recognitionInstance.onresult = (event) => {
-    const transcript = event.results?.[0]?.[0]?.transcript || '';
-    const ta = document.getElementById('voiceCaseInput');
-    if(ta){
-      ta.value = (ta.value ? ta.value + ' ' : '') + transcript;
-      lastVoiceInput = ta.value;
-    }
-    runCaseEvaluation();
-  };
-  recognitionInstance.onend = () => {
-    isRecognizing = false;
-    if(btn){ btn.classList.remove('listening'); btn.textContent = '🎤 تحدث عن الحالة'; }
-  };
-  recognitionInstance.onerror = () => {
-    isRecognizing = false;
-    if(btn){ btn.classList.remove('listening'); btn.textContent = '🎤 تحدث عن الحالة'; }
-  };
-  recognitionInstance.start();
-}
-
-function getActiveContextRecord(){
-  if(activeView === 'protocols' && currentProtocolId && DB.protocols[currentProtocolId]){
-    return { kind: 'protocol', item: DB.protocols[currentProtocolId], title: textOf(DB.protocols[currentProtocolId], 'title_ar', 'title_en', currentProtocolId) };
-  }
-  if(activeView === 'drugs' && currentDrugId && DB.drugs[currentDrugId]){
-    return { kind: 'drug', item: DB.drugs[currentDrugId], title: textOf(DB.drugs[currentDrugId], 'generic_name_ar', 'generic_name_en', DB.drugs[currentDrugId].generic_name || currentDrugId) };
-  }
-  if(activeView === 'skills' && currentSkillId && DB.skills[currentSkillId]){
-    return { kind: 'skill', item: DB.skills[currentSkillId], title: textOf(DB.skills[currentSkillId], 'title_ar', 'title_en', DB.skills[currentSkillId].title || currentSkillId) };
-  }
-  return null;
-}
-
-function buildVoiceTabHTML(){
-  return `
-    <div class="ai-box">
-      <strong>تقييم مبدئي وترشيح بروتوكول بالصوت أو النص</strong>
-      <div class="voice-controls" style="margin-top:8px;">
-        <button type="button" id="voiceMicBtn" class="voice-btn" onclick="toggleVoiceRecognition()">🎤 تحدث عن الحالة</button>
-        <button type="button" class="voice-btn" onclick="runCaseEvaluation()">⚡ تقييم الحالة الآن</button>
-      </div>
-      <textarea id="voiceCaseInput" class="voice-textarea" style="margin-top:10px;" placeholder="مثال: مصاب يعاني من ألم شديد في الصدر وضيق تنفس وتعرق..."> ${esc(lastVoiceInput)}</textarea>
-    </div>
-    <div id="voiceMatchResults"></div>
-    <div class="ai-disclaimer">تنبيه مرجعي: التقييم والترشيح الصوتي يستندان إلى الكلمات والأعراض المذكورة ومطابقتها مع البروتوكولات المحملة، ولا يُغنيان عن الفحص السريري أو التوجيه الطبي المعتمد.</div>`;
-}
-
-function buildSummaryHTML(){
-  const ctx = getActiveContextRecord();
-  if(!ctx){
-    return `<div class="ai-box"><strong>ملخص المرجع (CDAA EMS V6)</strong><div>• البروتوكولات: <b>${Object.keys(DB.protocols).length}</b> · الأدوية: <b>${Object.keys(DB.drugs).length}</b> · المهارات: <b>${Object.keys(DB.skills).length}</b> · الخوارزميات: <b>${ALGS.length}</b></div><div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة لعرض تلخيصه ومراجعته.</div></div>`;
-  }
-  const item = ctx.item;
-  const pg = pgText(item) || 'غير محدد';
-  if(ctx.kind === 'protocol'){
-    const ivText = plainText((item.interventions || {})[currentProvider]) || 'غير متوفر لهذا المستوى';
-    const indText = plainText(item.indications) || 'غير محدد';
-    const medText = plainText(item.medications) || 'غير محدد';
-    return `
-      <div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)} (${esc(currentProvider)})</strong></div>
-      <div class="ai-box"><strong>دواعي الاستخدام</strong><div>${esc(indText.slice(0, 260))}${indText.length>260?'...':''}</div></div>
-      <div class="ai-box"><strong>التدخلات (${esc(currentProvider)})</strong><div>${esc(ivText.slice(0, 320))}${ivText.length>320?'...':''}</div></div>
-      <div class="ai-box"><strong>الأدوية</strong><div>${esc(medText.slice(0, 220))}${medText.length>220?'...':''}</div></div>`;
-  }
-  const fields = Object.entries(item)
-    .filter(([k]) => !['id','generic_name_ar','generic_name_en','title_ar','title_en'].includes(k))
-    .map(([k,v]) => `<div>• <b>${esc(prettyKey(k))}:</b> ${esc(plainText(v).slice(0, 180))}</div>`).join('');
-  return `<div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)}</strong>${fields || '<div>لا توجد تفاصيل نصية إضافية.</div>'}</div>`;
-}
-
-function buildReviewHTML(){
-  const ctx = getActiveContextRecord();
-  if(!ctx){
-    const mP = Object.values(DB.protocols).filter(p => !pgText(p)).length;
-    const mD = Object.values(DB.drugs).filter(d => !pgText(d)).length;
-    const mS = Object.values(DB.skills).filter(s => !pgText(s)).length;
-    return `<div class="ai-box"><strong>مراجعة أرقام الصفحات في البيانات</strong><div>• بروتوكولات بدون صفحة: <span class="${mP?'ai-check-warn':'ai-check-ok'}">${mP}</span></div><div>• أدوية بدون صفحة: <span class="${mD?'ai-check-warn':'ai-check-ok'}">${mD}</span></div><div>• مهارات بدون صفحة: <span class="${mS?'ai-check-warn':'ai-check-ok'}">${mS}</span></div></div>`;
-  }
-  const item = ctx.item;
-  const checks = [{ label: 'رقم الصفحة', ok: Boolean(pgText(item)), note: pgText(item) || 'ينقص رقم الصفحة' }];
-  if(ctx.kind === 'protocol'){
-    checks.push({ label: 'دواعي الاستخدام', ok: Boolean(plainText(item.indications)), note: plainText(item.indications) ? 'متوفر' : 'غير مذكور' });
-    checks.push({ label: 'التقييم', ok: Boolean(plainText(item.assessment)), note: plainText(item.assessment) ? 'متوفر' : 'غير مذكور' });
-    checks.push({ label: `التدخلات (${currentProvider})`, ok: Boolean(plainText((item.interventions || {})[currentProvider])), note: plainText((item.interventions || {})[currentProvider]) ? 'متوفر' : 'غير متوفر لهذا المستوى' });
-    checks.push({ label: 'الأدوية', ok: Boolean(plainText(item.medications)), note: plainText(item.medications) ? 'متوفر' : 'غير مذكور' });
-  }
-  return `<div class="ai-box"><strong>مراجعة: ${esc(ctx.title)}</strong>${checks.map(c => `<div style="margin-top:6px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} <b>${esc(c.label)}:</b> ${esc(c.note)}</div>`).join('')}</div>`;
-}
-
-function renderAiContent(){
-  const body = document.getElementById('aiBody');
-  if(!body) return;
-  if(aiCurrentTab === 'voice'){
-    body.innerHTML = buildVoiceTabHTML();
-    if(lastVoiceInput.trim()) runCaseEvaluation();
-  } else if(aiCurrentTab === 'summary'){
-    body.innerHTML = buildSummaryHTML();
-  } else {
-    body.innerHTML = buildReviewHTML();
-  }
-}
-function openAiModal(tab){
-  if(tab) aiCurrentTab = tab;
-  document.getElementById('aiTabVoice').classList.toggle('active', aiCurrentTab === 'voice');
-  document.getElementById('aiTabSummary').classList.toggle('active', aiCurrentTab === 'summary');
-  document.getElementById('aiTabReview').classList.toggle('active', aiCurrentTab === 'review');
-  renderAiContent();
-  document.getElementById('aiModal').classList.remove('hidden');
-}
-function closeAiModal(){
-  if(isRecognizing && recognitionInstance) recognitionInstance.stop();
-  document.getElementById('aiModal').classList.add('hidden');
-}
-function setAiTab(tab){
-  aiCurrentTab = tab;
-  document.getElementById('aiTabVoice').classList.toggle('active', tab === 'voice');
-  document.getElementById('aiTabSummary').classList.toggle('active', tab === 'summary');
-  document.getElementById('aiTabReview').classList.toggle('active', tab === 'review');
-  renderAiContent();
 }
 
 function applyLanguage(){
@@ -1182,15 +757,22 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
   });
-  document.getElementById('aiAssistantBtn').textContent = currentLang === 'ar' ? '🎤 المساعد' : '🎤 Voice';
-  document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-  document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? (currentLang==='ar'?'فاتح':'Light') : (currentLang==='ar'?'داكن':'Dark');
+  document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+  const sLang = document.getElementById('settingsLang');
+  if(sLang) sLang.textContent = currentLang === 'ar' ? 'العربية　›' : 'English　›';
+  applyThemeLabel();
+  updateSearchPlaceholders();
   renderActiveView();
+}
+function applyThemeLabel(){
+  document.getElementById('themeToggle').textContent = currentTheme === 'dark'
+    ? (currentLang==='ar'?'فاتح':'Light')
+    : (currentLang==='ar'?'داكن':'Dark');
 }
 function applyTheme(){
   document.documentElement.dataset.theme = currentTheme;
   localStorage.setItem('theme', currentTheme);
-  document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? (currentLang==='ar'?'فاتح':'Light') : (currentLang==='ar'?'داكن':'Dark');
+  applyThemeLabel();
 }
 
 async function fetchJSON(path){
@@ -1201,9 +783,14 @@ async function fetchJSON(path){
 async function loadData(){
   try{
     const [protocolData, drugData, skillData] = await Promise.all([
-      fetchJSON('data/protocols.json'),fetchJSON('data/drugs.json'),fetchJSON('data/skills.json')
+      fetchJSON('data/protocols.json'),
+      fetchJSON('data/drugs.json'),
+      fetchJSON('data/skills.json')
     ]);
     DB.sections = Array.isArray(protocolData.sections) ? protocolData.sections : [];
+    DB.protocols = {};
+    DB.drugs = {};
+    DB.skills = {};
     DB.sections.forEach(section => {
       (section.protocols || []).forEach(protocol => {
         protocol.section_ar = section.title_ar || '';
@@ -1217,7 +804,7 @@ async function loadData(){
     renderActiveView();
   }catch(error){
     console.error('Data loading error:',error);
-    ['protocolsList','drugsList','skillsList','algorithmsList'].forEach(id=>{
+    ['protocolsList','drugsList','skillsList','calculatorContent','algorithmsList'].forEach(id=>{
       const el=document.getElementById(id);
       if(el) el.innerHTML=`<div class="error-state">${esc(t('loadError'))}</div>`;
     });
@@ -1251,18 +838,19 @@ function renderProtocols(){
   if(!DB.sections.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
   const selected=activeProtocolSection==='all'?DB.sections:DB.sections.filter(section=>sectionSlug(section)===activeProtocolSection);
   const heading=document.getElementById('protocolsHeading');
+  const sub=document.getElementById('protocolsSubheading');
   if(heading) heading.textContent=selected.length?textOf(selected[0],'title_ar','title_en',t('protocols')):t('protocols');
-  if(!selected.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  if(sub) sub.textContent=currentLang==='ar'?'البروتوكولات التابعة لهذا القسم فقط.':'Only protocols belonging to this section.';
+  if(!selected.length){container.innerHTML=`<div class="empty-state">${esc(currentLang==='ar'?'لا توجد بيانات لهذا القسم في ملف البروتوكولات.':'No protocol data found for this section.')}</div>`;return;}
   container.innerHTML=selected.map(section=>{
     const protocols=section.protocols || [];
     const title=esc(textOf(section,'title_ar','title_en',t('protocols')));
     return `<div class="group-title">${esc(section.icon || '📋')} ${title}</div>
       <div class="list-grid">${protocols.map(p=>{
         const name=esc(textOf(p,'title_ar','title_en',p.name || p.id));
-        const pg=pgText(p);
         return `<button class="list-card" type="button" onclick="openProtocol('${esc(p.id)}')">
           <span class="list-icon">${esc(section.icon || '📋')}</span>
-          <span class="list-main"><strong>${name}</strong>${pg?`<span class="page-badge-inline">ص ${esc(pg)}</span>`:''}</span>
+          <span class="list-main"><strong>${name}</strong><small>${esc(t('page'))}: ${esc(pgText(p)||'—')}</small></span>
           <span class="list-arrow">‹</span></button>`;
       }).join('')}</div>`;
   }).join('');
@@ -1272,16 +860,20 @@ function renderProtocolDetail(id){
   const p=DB.protocols[id];if(!p)return;
   const title=textOf(p,'title_ar','title_en',p.name || id);
   const providerNames={EMT:t('EMT'),AEMT:t('AEMT'),Paramedic:t('Paramedic')};
-  const intervention=(p.interventions || {})[currentProvider];
-  const interventionHTML=intervention !== undefined ? displayValue(intervention) : `<p>${esc(t('noIntervention'))}</p>`;
+  const interventions=p.interventions || {};
+  const intervention=interventions[currentProvider];
+  const interventionHTML=intervention !== undefined
+    ? displayValue(intervention)
+    : `<p>${esc(t('noIntervention'))}</p>`;
   document.getElementById('protocolDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeProtocolDetail()">← ${esc(t('back'))}</button>
     <h2 class="detail-title">${esc(title)}</h2>
     <div class="meta-row">
       ${p.age_group ? `<span class="meta-pill">${esc(t('age'))}: ${esc(p.age_group)}</span>`:''}
-      ${pgText(p) ? `<span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pgText(p))}</span>`:''}
-      <button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button>
+      ${pgText(p) ? `<span class="meta-pill">${esc(t('page'))}: ${esc(pgText(p))}</span>`:''}
+      ${p.section_icon ? `<span class="meta-pill">${esc(textOf(p,'section_ar','section_en'))}</span>`:''}
     </div>
+    ${officialPageLink(pgText(p))}
     <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
       ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
     </div></div>
@@ -1291,6 +883,7 @@ function renderProtocolDetail(id){
     ${fieldSection(t('medications'),p.medications)}
     ${fieldSection(t('medical_direction'),p.medical_direction)}
     ${fieldSection(t('notes'),p.notes)}
+    ${p.algorithm_id ? `<details class="content-section"><summary>${esc(t('algorithm'))}</summary><div class="section-content"><p>${esc(currentLang==='ar'?'افتح قسم الخوارزميات لعرض صفحات المرجع الأصلية.':'Open Algorithms to view original source pages.')}</p><button class="primary-btn" onclick="switchView('algorithms')">${esc(t('open'))}</button></div></details>`:''}
   </div>`;
 }
 function setProvider(level,id){currentProvider=level;renderProtocolDetail(id);}
@@ -1303,22 +896,22 @@ function renderDrugsList(){
   container.classList.remove('hidden');
   container.innerHTML=`<div class="list-grid">${drugs.map(d=>{
     const name=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || d.id);
-    const pg=pgText(d);
     return `<button class="list-card" onclick="openDrug('${esc(d.id)}')" type="button">
       <span class="list-icon">💊</span><span class="list-main"><strong>${esc(name)}</strong>
-      <small>${esc(d.class || d.drug_class || '')}</small>
-      ${pg?`<span class="page-badge-inline">ص ${esc(pg)}</span>`:''}</span>
+      <small>${esc(d.class || d.drug_class || '')}${pgText(d)?' · '+esc(t('page'))+': '+esc(pgText(d)):''}</small></span>
       <span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
+
 function renderDrugDetail(id){
   const d=DB.drugs[id];if(!d)return;
   const title=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || id);
   const excluded=new Set(['id','generic_name_ar','generic_name_en','generic_name']);
-  const fields=Object.entries(d).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined).map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
+  const fields=Object.entries(d).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined)
+    .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('drugDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeDrugDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${officialPagePill(pgText(d))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(pgText(d))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 
@@ -1330,42 +923,95 @@ function renderSkills(){
   container.classList.remove('hidden');
   container.innerHTML=`<div class="list-grid">${skills.map(s=>{
     const title=textOf(s,'title_ar','title_en',s.title || s.name || s.id);
-    const pg=pgText(s);
     return `<button class="list-card" onclick="openSkill('${esc(s.id)}')" type="button">
-      <span class="list-icon">🛠️</span><span class="list-main"><strong>${esc(title)}</strong>
-      <small>${esc(s.category || '')}</small>
-      ${pg?`<span class="page-badge-inline">ص ${esc(pg)}</span>`:''}</span><span class="list-arrow">‹</span></button>`;
+      <span class="list-icon">🩺</span><span class="list-main"><strong>${esc(title)}</strong>
+      <small>${esc(s.category || '')}${pgText(s)?' · '+esc(t('page'))+': '+esc(pgText(s)):''}</small></span><span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
+
 function renderSkillDetail(id){
   const s=DB.skills[id];if(!s)return;
   const title=textOf(s,'title_ar','title_en',s.title || s.name || id);
   const excluded=new Set(['id','title_ar','title_en','title','name']);
-  const fields=Object.entries(s).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined).map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
+  const fields=Object.entries(s).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined)
+    .map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('skillDetail').innerHTML=`<div class="detail-panel">
     <button class="back-btn" onclick="closeSkillDetail()">← ${esc(t('back'))}</button>
-    <h2 class="detail-title">${esc(title)}</h2>${officialPagePill(pgText(s))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
+    <h2 class="detail-title">${esc(title)}</h2>${officialPageLink(pgText(s))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 
-/* خوارزميات كاملة مع مخططات HD للخوارزميات الأساسية وصفحة الكتاب الأصلية لجميع الخوارزميات */
-const ALGO_FLOWS = {
-  '123': `<div class="flow-container"><span class="flow-header-page">Printed Page 122 · PDF Page 123</span><div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-arrow"></div><div class="flow-box critical"><h4>1. Start High-Quality CPR</h4><ul><li>5–6 cm depth, 100–120/min, full recoil, minimal interruptions</li><li>O2 • Attach Defibrillator/AED</li></ul></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock &amp; CPR 2 min</h4><ul><li>Biphasic 120–200J • IV/IO</li><li>Epinephrine 1 mg IV/IO q3–5min (after 2nd shock)</li><li>Amiodarone 300 mg (then 150 mg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR 2 min</h4><ul><li>Epinephrine 1 mg IV/IO q3–5min</li><li>Treat H's &amp; T's</li></ul></div></div></div></div>`,
-  '125': `<div class="flow-container"><span class="flow-header-page">Printed Page 124 · PDF Page 125</span><div class="flow-box start"><h4>PEDIATRIC BLS (SINGLE RESCUER)</h4><p>Scene Safety • Check Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • AED</li></ul></div></div></div></div>`,
-  '127': `<div class="flow-container"><span class="flow-header-page">Printed Page 126 · PDF Page 127</span><div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST</h4><p>High-Quality CPR • O2 • Airway • Monitor/AED</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 → 4 → ≥4 J/kg</h4><ul><li>CPR 2 min • Epinephrine 0.01 mg/kg IV/IO q3–5min</li><li>Amiodarone 5 mg/kg IV/IO</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li>Epinephrine 0.01 mg/kg IV/IO q3–5min • H's &amp; T's</li></ul></div></div></div></div>`,
-  '129': `<div class="flow-container"><span class="flow-header-page">Printed Page 128 · PDF Page 129</span><div class="flow-box start"><h4>ADULT BRADYCARDIA</h4><p>ABCs • O2 • ECG • IV Access</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Treat Immediately</h4><ul><li>Atropine 1 mg IV q3–5min (Max 3 mg)</li><li>Or TCP / Epinephrine 2–10 mcg/min</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals</li></ul></div></div></div></div>`,
-  '131': `<div class="flow-container"><span class="flow-header-page">Printed Page 130 · PDF Page 131</span><div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA</h4><p>Airway &amp; Ventilation • O2 • Monitor</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">HR &lt;60 POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li>Epinephrine 0.01 mg/kg IV/IO q3–5min</li><li>Atropine 0.02 mg/kg IV/IO if indicated</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation</li></ul></div></div></div></div>`,
-  '134': `<div class="flow-container"><span class="flow-header-page">Printed Page 133 · PDF Page 134</span><div class="flow-box start"><h4>ADULT TACHYCARDIA WITH PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Therapy</h4><ul><li>Narrow regular: Vagal → Adenosine 6 mg (then 12 mg)</li></ul></div></div></div></div>`,
-  '136': `<div class="flow-container"><span class="flow-header-page">Printed Page 135 · PDF Page 136</span><div class="flow-box start"><h4>PEDIATRIC TACHYCARDIA WITH PULSE</h4><p>ABCs • O2 • Monitor • Evaluate Perfusion</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Cardioversion / Pacing</h4><ul><li>Synchronized cardioversion 0.5–1 J/kg (then 2 J/kg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Vagal / Adenosine</h4><ul><li>Adenosine 0.1 mg/kg rapid IV/IO (Max 6 mg; 2nd dose 0.2 mg/kg Max 12 mg)</li></ul></div></div></div></div>`,
-  '138': `<div class="flow-container"><span class="flow-header-page">Printed Page 137 · PDF Page 138</span><div class="flow-box start"><h4>ADULT POST-ROSC CARE</h4><p>Ventilation, Oxygenation &amp; Hemodynamics</p></div><div class="flow-box success"><h4>Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Rapid transport</li></ul></div></div>`,
-  '140': `<div class="flow-container"><span class="flow-header-page">Printed Page 139 · PDF Page 140</span><div class="flow-box start"><h4>PEDIATRIC POST-ROSC CARE</h4><p>Maintain Oxygenation, Ventilation &amp; Perfusion</p></div><div class="flow-box success"><h4>Priorities</h4><ul><li>Avoid hypoxia &amp; hyperventilation • Correct hypoglycemia</li><li>Treat shock/hypotension • Rapid transport</li></ul></div></div>`,
-  '93': `<div class="flow-container"><span class="flow-header-page">Printed Page 92 · PDF Page 93</span><div class="flow-box start"><h4>SHOCK MANAGEMENT OVERVIEW</h4><p>Hypovolemic • Cardiogenic • Obstructive • Distributive</p></div><div class="flow-box warning"><h4>Core Field Actions</h4><ul><li>O2 • Vascular access (IV/IO) • Control bleeding</li><li>Fluid bolus per protocol • Vasopressors/inotropes as indicated</li></ul></div></div>`,
-  '101': `<div class="flow-container"><span class="flow-header-page">Printed Page 100 · PDF Page 101</span><div class="flow-box start"><h4>TOURNIQUET &amp; HEMOSTATIC AGENT FLOW</h4><p>Life-Threatening Extremity / Junctional Hemorrhage</p></div><div class="flow-box critical"><h4>Decision Steps</h4><ul><li>Direct pressure → Apply Tourniquet proximal to bleeding if uncontrolled</li><li>Use hemostatic dressing for wound packing where indicated</li></ul></div></div>`,
-  '179': `<div class="flow-container"><span class="flow-header-page">Printed Page 178 · PDF Page 179</span><div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Trauma Assessment &amp; Bleeding Control</p></div><div class="flow-box critical"><h4>Immediate Actions</h4><ul><li>Control hemorrhage • Airway &amp; decompression if indicated</li><li>CPR + volume resuscitation • Expedited transport</li></ul></div></div>`,
-  '207': `<div class="flow-container"><span class="flow-header-page">Printed Page 206 · PDF Page 207</span><div class="flow-box start"><h4>NATIONAL FIELD TRIAGE GUIDELINE</h4><p>Injury Severity &amp; Transport Destination Decision</p></div><div class="flow-box warning"><h4>Steps 1–4</h4><ul><li>Vital signs &amp; GCS • Anatomy of injury • Mechanism • Special patients</li></ul></div></div>`,
-  '213': `<div class="flow-container"><span class="flow-header-page">Printed Page 212 · PDF Page 213</span><div class="flow-box start"><h4>ADULT MCI TRIAGE (START)</h4><p>RPM: Respirations • Perfusion • Mental Status</p></div><div class="flow-box critical"><h4>Categories</h4><ul><li>Red (Immediate) • Yellow (Delayed) • Green (Minor) • Black (Deceased/Expectant)</li></ul></div></div>`,
-  '214': `<div class="flow-container"><span class="flow-header-page">Printed Page 213 · PDF Page 214</span><div class="flow-box start"><h4>PEDIATRIC MCI TRIAGE</h4><p>JumpSTART / Pediatric Triage Principles</p></div><div class="flow-box warning"><h4>Key Steps</h4><ul><li>Assess walking/breathing/pulse/mental status • Tag &amp; prioritize transport</li></ul></div></div>`
-};
+function renderCalculator(){
+  const container=document.getElementById('calculatorContent');
+  const drugs=Object.values(DB.drugs);
+  if(!drugs.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  const options=drugs.map(d=>`<option value="${esc(d.id)}">${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.name||d.id))}</option>`).join('');
+  container.innerHTML=`<div class="calculator-card">
+    <div class="form-row"><label for="doseDrug">${esc(t('selectDrug'))}</label>
+      <select class="form-control" id="doseDrug"><option value="">— ${esc(t('selectDrug'))} —</option>${options}</select></div>
+    <button class="primary-btn" type="button" onclick="showDoseReference()">${esc(t('showDose'))}</button>
+    <div id="doseResult" class="result-box"></div>
+    <p class="source-note">${esc(t('referenceOnly'))}</p>
+  </div>`;
+}
+function showDoseReference(){
+  const id=document.getElementById('doseDrug').value;
+  const result=document.getElementById('doseResult');
+  if(!id){result.innerHTML=esc(t('chooseDrug'));result.classList.add('show');return;}
+  const d=DB.drugs[id];
+  const keys=['adult_dose','pediatric_dose','max_dose','dose','route','route_of_administration','page_ref','notes'];
+  const rows=keys.filter(k=>d[k]!==undefined&&d[k]!==null&&d[k]!=='')
+    .map(k=>`<div class="result-line"><strong>${esc(prettyKey(k))}:</strong> ${displayValue(d[k])}</div>`).join('');
+  result.innerHTML=`<h3>${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.name||id))}</h3>${rows||esc(t('noData'))}`;
+  result.classList.add('show');
+}
+
+function setupSearch(){
+  const input=document.getElementById('globalSearch');
+  const results=document.getElementById('searchResults');
+  input.addEventListener('input',()=>{
+    const q=input.value.trim().toLocaleLowerCase();
+    if(!q){results.classList.remove('show');results.innerHTML='';return;}
+    const found=[];
+    const add=(type,id,title,haystack)=>{
+      if(String(haystack).toLocaleLowerCase().includes(q)) found.push({type,id,title});
+    };
+    Object.values(DB.protocols).forEach(p=>add('protocol',p.id,textOf(p,'title_ar','title_en',p.id),[
+      p.title_ar,p.title_en,p.section_ar,p.section_en,p.id
+    ].join(' ')));
+    Object.values(DB.drugs).forEach(d=>add('drug',d.id,textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.id),[
+      d.generic_name,d.generic_name_ar,d.generic_name_en,d.brand_name,d.trade_name,d.class,d.id
+    ].join(' ')));
+    Object.values(DB.skills).forEach(s=>add('skill',s.id,textOf(s,'title_ar','title_en',s.title||s.id),[
+      s.title,s.title_ar,s.title_en,s.name,s.category,s.id
+    ].join(' ')));
+    results.innerHTML=found.length?found.slice(0,30).map(item=>`
+      <div class="search-result" onclick="openSearchResult('${item.type}','${esc(item.id)}')">
+        <div><div class="result-title">${esc(item.title)}</div><div class="result-meta">${esc(t(item.type))}</div></div>
+        <span class="list-arrow">‹</span></div>`).join(''):`<div class="search-result"><span class="result-meta">${esc(t('noSearch'))}</span></div>`;
+    results.classList.add('show');
+  });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.search-wrap')) results.classList.remove('show');
+  });
+}
+function openSearchResult(type,id){
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('globalSearch').value='';
+  if(type==='protocol'){switchView('protocols');openProtocol(id);}
+  if(type==='drug'){switchView('drugs');openDrug(id);}
+  if(type==='skill'){switchView('skills');openSkill(id);}
+}
+
+document.getElementById('langToggle').addEventListener('click',()=>{
+  currentLang=currentLang==='ar'?'en':'ar';
+  localStorage.setItem('lang',currentLang);
+  applyLanguage();
+});
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  currentTheme=currentTheme==='dark'?'light':'dark';
+  applyTheme();
+});
 
 const ALGS = [
   {pdf:123,printed:122,g:'cardiac',ar:'توقف القلب — البالغين',en:'Cardiac Arrest — Adult'},
@@ -1384,138 +1030,225 @@ const ALGS = [
   {pdf:213,printed:212,g:'triage',ar:'فرز الحوادث الجماعية — البالغين (START)',en:'Mass Casualty Triage — Adult (START)'},
   {pdf:214,printed:213,g:'triage',ar:'فرز الحوادث الجماعية — الأطفال',en:'Mass Casualty Triage — Pediatric'}
 ];
-const ALG_GROUPS=[['cardiac','القلب والإنعاش','Cardiac & Resuscitation'],['shock','الصدمة والنزف','Shock & Bleeding'],['trauma','الإصابات','Trauma'],['triage','الفرز','Triage']];
+const ALG_GROUPS=[
+  ['cardiac','القلب والإنعاش','Cardiac & Resuscitation'],
+  ['shock','الصدمة والنزف','Shock & Bleeding'],
+  ['trauma','الإصابات','Trauma'],
+  ['triage','الفرز','Triage']
+];
 
 const ZONES = [
-  {key:'gray',c:'#6b7280',ar:'رمادي',en:'Gray',kg:[3,5],cm:[0,59.5],cmt:'< 59.5',pdf:344},
-  {key:'pink',c:'#d9468f',ar:'وردي',en:'Pink',kg:[6,7],cm:[59.5,66.5],cmt:'59.5–66.5',pdf:344},
-  {key:'red',c:'#d32f2f',ar:'أحمر',en:'Red',kg:[8,9],cm:[66.5,74],cmt:'66.5–74',pdf:345},
-  {key:'purple',c:'#6a3fa0',ar:'بنفسجي',en:'Purple',kg:[10,11],cm:[74,84.5],cmt:'74–84.5',pdf:345},
-  {key:'yellow',c:'#e6b800',ar:'أصفر',en:'Yellow',kg:[12,14],cm:[84.5,97.5],cmt:'84.5–97.5',pdf:346},
-  {key:'white',c:'#9aa5b1',ar:'أبيض',en:'White',kg:[15,18],cm:[97.5,110],cmt:'97.5–110',pdf:346},
-  {key:'blue',c:'#1f78c1',ar:'أزرق',en:'Blue',kg:[19,22],cm:[110,122],cmt:'110–122',pdf:347},
-  {key:'orange',c:'#ee7d1a',ar:'برتقالي',en:'Orange',kg:[23,29],cm:[122,137],cmt:'122–137',pdf:347},
-  {key:'green',c:'#2e9e5b',ar:'أخضر',en:'Green',kg:[30,36],cm:[137,150],cmt:'137–150',pdf:348}
+  {key:'gray',  c:'#6b7280',ar:'رمادي',  en:'Gray',  kg:[3,5],   avg:4.0,  cm:[0,59.5],     age_ar:'0–3 أشهر',   age_en:'0–3 months', cmt:'< 59.5',     pdf:344},
+  {key:'pink',  c:'#d9468f',ar:'وردي',   en:'Pink',  kg:[6,7],   avg:6.5,  cm:[59.5,66.5],  age_ar:'3–6 أشهر',   age_en:'3–6 months', cmt:'59.5–66.5',  pdf:344},
+  {key:'red',   c:'#d32f2f',ar:'أحمر',   en:'Red',   kg:[8,9],   avg:8.5,  cm:[66.5,74],    age_ar:'7–10 أشهر',  age_en:'7–10 months',cmt:'66.5–74',    pdf:345},
+  {key:'purple',c:'#6a3fa0',ar:'بنفسجي', en:'Purple',kg:[10,11], avg:10.5, cm:[74,84.5],    age_ar:'11–18 شهرًا',age_en:'11–18 months',cmt:'74–84.5',   pdf:345},
+  {key:'yellow',c:'#e6b800',ar:'أصفر',   en:'Yellow',kg:[12,14], avg:13,   cm:[84.5,97.5],  age_ar:'19–35 شهرًا',age_en:'19–35 months',cmt:'84.5–97.5', pdf:346},
+  {key:'white', c:'#9aa5b1',ar:'أبيض',   en:'White', kg:[15,18], avg:16.5, cm:[97.5,110],   age_ar:'3–4 سنوات',  age_en:'3–4 years',  cmt:'97.5–110',   pdf:346},
+  {key:'blue',  c:'#1f78c1',ar:'أزرق',   en:'Blue',  kg:[19,22], avg:20.75,cm:[110,122],    age_ar:'5–6 سنوات',  age_en:'5–6 years',  cmt:'110–122',    pdf:347},
+  {key:'orange',c:'#ee7d1a',ar:'برتقالي',en:'Orange',kg:[23,29], avg:27,   cm:[122,137],    age_ar:'7–9 سنوات',  age_en:'7–9 years',  cmt:'122–137',    pdf:347},
+  {key:'green', c:'#2e9e5b',ar:'أخضر',   en:'Green', kg:[30,36], avg:33,   cm:[137,150],    age_ar:'10–12 سنة',  age_en:'10–12 years',cmt:'137–150',    pdf:348}
+];
+const BOOK_REFS=[
+  'Vermont Statewide Emergency Medical Services Protocols, 2020.',
+  'American Heart Association (AHA) — ACLS Algorithm.',
+  'NASEMSO National Model EMS Clinical Guidelines.',
+  'PHTLS Algorithm.',
+  'Brady Paramedic Care: Principles & Practice (Bledsoe, Porter & Cherry), 4th Edition, Volumes 1–7.',
+  'Brady Emergency Care, 14th Edition (Limmer & O’Keefe).'
 ];
 
 const VIEWSETS={};
 function buildViewSets(){
-  VIEWSETS.alg=ALGS.map(a=>({key:String(a.pdf),src:'assets/algorithms/pdf-'+a.pdf+'.jpg',ar:a.ar,en:a.en,
-    meta_ar:'ص '+a.printed+' · PDF '+a.pdf,meta_en:'p. '+a.printed+' · PDF '+a.pdf}));
-  VIEWSETS.zone=ZONES.map(z=>({key:z.key,src:'assets/algorithms/appendix-'+z.key+'.jpg',
-    ar:'المنطقة '+z.ar+' — '+z.kg[0]+'–'+z.kg[1]+' كجم',en:z.en+' zone — '+z.kg[0]+'–'+z.kg[1]+' kg',
-    meta_ar:'ص '+(z.pdf-1)+' · PDF '+z.pdf+' · الطول '+z.cmt+' سم',meta_en:'p. '+(z.pdf-1)+' · PDF '+z.pdf+' · Length '+z.cmt+' cm'}));
+  VIEWSETS.alg=ALGS.map(a=>({
+    key:String(a.pdf),
+    src:'assets/algorithms/pdf-'+a.pdf+'.jpg',
+    ar:a.ar,
+    en:a.en,
+    meta_ar:'PDF '+a.pdf+' · ص '+a.printed,
+    meta_en:'PDF '+a.pdf+' · p. '+a.printed
+  }));
+  VIEWSETS.zone=ZONES.map(z=>({
+    key:z.key,
+    src:'assets/algorithms/appendix-'+z.key+'.jpg',
+    ar:'المنطقة '+z.ar+' — '+z.kg[0]+'–'+z.kg[1]+' كجم',
+    en:z.en+' zone — '+z.kg[0]+'–'+z.kg[1]+' kg',
+    meta_ar:'الطول '+z.cmt+' سم · PDF '+z.pdf+' · ص '+(z.pdf-1),
+    meta_en:'Length '+z.cmt+' cm · PDF '+z.pdf+' · p. '+(z.pdf-1)
+  }));
 }
 buildViewSets();
 
+const NAV = {idx:0, restoring:false};
+let currentOv = null;
+function navState(){
+  return {
+    view:activeView,
+    p:currentProtocolId,
+    d:currentDrugId,
+    s:currentSkillId,
+    sec:activeProtocolSection,
+    a:currentOv,
+    i:NAV.idx
+  };
+}
+function navPush(){
+  if(NAV.restoring) return;
+  const cur=history.state, st=navState();
+  if(cur && cur.view===st.view && cur.p===st.p && cur.d===st.d && cur.s===st.s && cur.sec===st.sec && cur.a===st.a) return;
+  NAV.idx++; st.i=NAV.idx;
+  try{history.pushState(st,'');}catch(e){}
+}
+function goBack(){
+  if(currentOv){
+    closeOvButton();
+    return;
+  }
+  if(activeView==='protocols' && currentProtocolId){
+    currentProtocolId=null;
+    syncChrome();
+    renderProtocols();
+    return;
+  }
+  if(activeView==='drugs' && currentDrugId){
+    currentDrugId=null;
+    syncChrome();
+    renderDrugsList();
+    return;
+  }
+  if(activeView==='skills' && currentSkillId){
+    currentSkillId=null;
+    syncChrome();
+    renderSkills();
+    return;
+  }
+  if(NAV.idx>0){ history.back(); return; }
+  currentProtocolId=currentDrugId=currentSkillId=null;
+  showView('home');
+}
+function syncChrome(){
+  [['protocols',currentProtocolId],['drugs',currentDrugId],['skills',currentSkillId]].forEach(([k,id])=>{
+    const list=document.getElementById(k+'List'), bar=document.getElementById('searchBar-'+k);
+    if(list) list.classList.toggle('hidden',!!id);
+    if(bar) bar.classList.toggle('hidden',!!id);
+  });
+}
+function showView(view){
+  activeView=view;
+  syncChrome();
+  updateSearchPlaceholders();
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+view));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
+  renderActiveView();
+}
+function switchView(view){
+  if(!NAV.restoring) closeOverlays();
+  showView(view);
+  navPush();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function applyNav(st){
+  NAV.restoring=true;
+  currentProtocolId=st.p||null;
+  currentDrugId=st.d||null;
+  currentSkillId=st.s||null;
+  activeProtocolSection=st.sec||'all';
+  closeOverlays();
+  showView(st.view||'home');
+  restoreOv(st.a);
+  NAV.restoring=false;
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',e=>{
+  const st=e.state||{view:'home',i:0};
+  NAV.idx=st.i||0;
+  applyNav(st);
+});
+
+function openProtocolSection(slug){
+  activeProtocolSection=slug;currentProtocolId=null;
+  switchView('protocols');
+}
+function openProtocol(id){
+  if(!DB.protocols[id]) return;
+  currentProtocolId=id;currentDrugId=null;currentSkillId=null;
+  syncChrome();renderProtocolDetail(id);navPush();window.scrollTo(0,0);
+}
+function openDrug(id){
+  if(!DB.drugs[id]) return;
+  currentDrugId=id;currentProtocolId=null;currentSkillId=null;
+  syncChrome();renderDrugDetail(id);navPush();window.scrollTo(0,0);
+}
+function openSkill(id){
+  if(!DB.skills[id]) return;
+  currentSkillId=id;currentProtocolId=null;currentDrugId=null;
+  syncChrome();renderSkillDetail(id);navPush();window.scrollTo(0,0);
+}
+function closeProtocolDetail(){currentProtocolId=null;syncChrome();renderProtocols();}
+function closeDrugDetail(){currentDrugId=null;syncChrome();renderDrugsList();}
+function closeSkillDetail(){currentSkillId=null;syncChrome();renderSkills();}
+
+function renderActiveView(){
+  if(activeView==='protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
+  if(activeView==='drugs') currentDrugId ? renderDrugDetail(currentDrugId) : renderDrugsList();
+  if(activeView==='skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
+  if(activeView==='algorithms') renderAlgorithms();
+  if(activeView==='appendix') renderAppendix();
+  if(activeView==='calculator') renderCalculator();
+  ['protocols','drugs','skills'].forEach(filterList);
+}
+
+function normAr(x){
+  return String(x==null?'':x).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647');
+}
+function hayOf(kind,o){
+  if(!o) return '';
+  const pick=(...ks)=>ks.map(k=>Array.isArray(o[k])?o[k].join(' '):(o[k]||'')).join(' ');
+  if(kind==='protocols') return pick('title_ar','title_en','id','section_ar','section_en','indications');
+  if(kind==='drugs') return pick('generic_name','generic_name_ar','generic_name_en','class','id','indications','action');
+  return pick('title_ar','title_en','id','indications','objectives');
+}
+function filterList(kind){
+  const input=document.getElementById('listSearch-'+kind), list=document.getElementById(kind+'List');
+  if(!input||!list) return;
+  const q=normAr(input.value.trim());
+  const db={protocols:DB.protocols,drugs:DB.drugs,skills:DB.skills}[kind]||{};
+  let shown=0;
+  list.querySelectorAll('.list-card').forEach(c=>{
+    const m=(c.getAttribute('onclick')||'').match(/\('([^']+)'\)/);
+    const ok=!q||normAr(c.textContent+' '+hayOf(kind,m&&db[m[1]])).includes(q);
+    c.style.display=ok?'':'none'; if(ok) shown++;
+  });
+  list.querySelectorAll('.list-grid').forEach(g=>{
+    const any=Array.from(g.children).some(c=>c.style.display!=='none');
+    g.style.display=any?'':'none';
+    const tt=g.previousElementSibling;
+    if(tt&&tt.classList.contains('group-title')) tt.style.display=any?'':'none';
+  });
+  let e=list.querySelector('.no-match');
+  if(q&&!shown){ if(!e){e=document.createElement('div');e.className='empty-state no-match';list.appendChild(e);} e.textContent=t('noSearch'); }
+  else if(e) e.remove();
+}
+function updateSearchPlaceholders(){
+  const ph=currentLang==='ar'?'ابحث في هذا القسم…':'Search in this section…';
+  ['protocols','drugs','skills'].forEach(k=>{const i=document.getElementById('listSearch-'+k); if(i) i.placeholder=ph;});
+}
+
 function renderAlgorithms(){
   const ar=currentLang==='ar';
-  const card=a=>{
-    const hasHD = Boolean(ALGO_FLOWS[String(a.pdf)]);
-    return `<button class="algo-card" type="button" onclick="openImage('alg','${a.pdf}')">
-      ${hasHD ? `<span class="algo-card-badge">${ar?'مخطط HD':'HD Flow'}</span>` : ''}
+  const pl=document.getElementById('algorithmPlayer'); if(pl) pl.innerHTML='';
+  const v=document.getElementById('algorithmPageViewer'); if(v) v.innerHTML='';
+  const card=a=>`<button class="algo-card" type="button" onclick="openImage('alg','${a.pdf}')">
       <img loading="lazy" decoding="async" src="assets/algorithms/pdf-${a.pdf}.jpg" alt="">
       <span class="algo-card-title">${esc(ar?a.ar:a.en)}</span>
-      <span class="algo-page-tag">${ar?'ص '+a.printed+' · PDF '+a.pdf:'p. '+a.printed+' · PDF '+a.pdf}</span></button>`;
-  };
+      <small>PDF ${a.pdf} · ${ar?'ص':'p.'} ${a.printed}</small></button>`;
   document.getElementById('algorithmsList').innerHTML=
-    `<p class="algo-hint">${ar?'جميع الخوارزميات الـ 15 مفعلة مع أرقام الصفحات؛ اضغط أي خوارزمية لعرض المخطط التفاعلي أو التبديل لصفحة الكتاب الأصلية مع التكبير.':'All 15 algorithms are active with page numbers; tap any algorithm to view its flowchart or switch to the original zoomed manual page.'}</p>`+
+    `<p class="algo-hint">${ar?'صفحات الخوارزميات مأخوذة من الكتاب كما هي. اضغط لعرضها بملء الشاشة، ثم كبّر بإصبعين.':'Algorithm pages are taken from the manual as printed. Tap to open full screen, then pinch to zoom.'}</p>`+
     ALG_GROUPS.map(([g,a1,e1])=>{
       const items=ALGS.filter(x=>x.g===g); if(!items.length) return '';
       return `<h3 class="algo-group">${esc(ar?a1:e1)} <span>${items.length}</span></h3><div class="algo-grid">${items.map(card).join('')}</div>`;
-    }).join('');
-}
-
-let algoScale=1, curSet=null, currentOv=null;
-function ensureViewer(){
-  let o=document.getElementById('algoOverlay'); if(o) return o;
-  o=document.createElement('div'); o.id='algoOverlay'; o.className='algo-overlay hidden';
-  o.innerHTML=`
-    <div class="algo-bar">
-      <button type="button" class="algo-btn" id="algoClose">✕</button>
-      <div class="algo-bar-title"><strong id="algoTitle"></strong><small id="algoMeta"></small></div>
-      <a class="algo-btn" id="algoOpen" target="_blank" rel="noopener">⤢</a>
-    </div>
-    <div class="algo-mode-tabs" id="algoModeTabs">
-      <button type="button" class="algo-mode-tab active" id="tabFlowMode" onclick="switchAlgoMode('flow')">✨ مخطط عالي الدقة (HD)</button>
-      <button type="button" class="algo-mode-tab" id="tabImgMode" onclick="switchAlgoMode('img')">🖼️ صفحة الكتاب الأصلية</button>
-    </div>
-    <div class="algo-flow-canvas" id="algoFlowCanvas"></div>
-    <div class="algo-scroll hidden" id="algoScroll"><img id="algoImg" alt="" draggable="false"></div>
-    <div class="algo-tools">
-      <button type="button" class="algo-btn" id="algoPrev">السابق</button>
-      <button type="button" class="algo-btn" id="algoZoomOut">−</button>
-      <button type="button" class="algo-btn" id="algoZoomLabel">100%</button>
-      <button type="button" class="algo-btn" id="algoZoomIn">＋</button>
-      <button type="button" class="algo-btn" id="algoNext">التالي</button>
-    </div>`;
-  document.body.appendChild(o);
-  o.querySelector('#algoClose').onclick=closeOvButton;
-  o.querySelector('#algoZoomIn').onclick=()=>setAlgoScale(algoScale*1.35);
-  o.querySelector('#algoZoomOut').onclick=()=>setAlgoScale(algoScale/1.35);
-  o.querySelector('#algoZoomLabel').onclick=()=>setAlgoScale(1);
-  o.querySelector('#algoPrev').onclick=()=>viewerStep(-1);
-  o.querySelector('#algoNext').onclick=()=>viewerStep(1);
-  return o;
-}
-
-function switchAlgoMode(mode){
-  const flowEl = document.getElementById('algoFlowCanvas');
-  const imgEl = document.getElementById('algoScroll');
-  const tFlow = document.getElementById('tabFlowMode');
-  const tImg = document.getElementById('tabImgMode');
-  if(mode === 'flow'){
-    flowEl.classList.remove('hidden'); imgEl.classList.add('hidden');
-    tFlow.classList.add('active'); tImg.classList.remove('active');
-  } else {
-    flowEl.classList.add('hidden'); imgEl.classList.remove('hidden');
-    tFlow.classList.remove('active'); tImg.classList.add('active');
-  }
-}
-
-function setAlgoScale(s){
-  const img=document.getElementById('algoImg'); if(!img) return;
-  s=Math.min(4,Math.max(1,s));
-  algoScale=s; img.style.width=(s*100)+'%';
-  document.getElementById('algoZoomLabel').textContent=Math.round(s*100)+'%';
-}
-
-function openImage(set,key){
-  const list=VIEWSETS[set]||[], i=list.findIndex(x=>String(x.key)===String(key)); if(i<0) return;
-  const it=list[i], ar=currentLang==='ar', o=ensureViewer();
-  curSet=set; currentOv=set+':'+it.key;
-  o.querySelector('#algoImg').src=it.src;
-  o.querySelector('#algoTitle').textContent=ar?it.ar:it.en;
-  o.querySelector('#algoMeta').textContent=(ar?it.meta_ar:it.meta_en)+' · '+(i+1)+'/'+list.length;
-  o.querySelector('#algoOpen').href=it.src;
-
-  const tabs = o.querySelector('#algoModeTabs');
-  const flowCanvas = o.querySelector('#algoFlowCanvas');
-  const hdHTML = (set === 'alg') ? ALGO_FLOWS[String(it.key)] : null;
-
-  if(hdHTML){
-    tabs.classList.remove('hidden');
-    flowCanvas.innerHTML = hdHTML;
-    switchAlgoMode('flow');
-  } else {
-    tabs.classList.add('hidden');
-    flowCanvas.innerHTML = '';
-    switchAlgoMode('img');
-  }
-
-  const prev=o.querySelector('#algoPrev'), next=o.querySelector('#algoNext');
-  prev.textContent=ar?'السابق':'Prev'; next.textContent=ar?'التالي':'Next';
-  prev.disabled=i===0; next.disabled=i===list.length-1;
-  o.classList.remove('hidden'); document.body.classList.add('no-scroll');
-  setAlgoScale(1);
-}
-function viewerStep(d){
-  const list=VIEWSETS[curSet]||[], i=list.findIndex(x=>currentOv===curSet+':'+x.key), j=i+d;
-  if(i>=0&&j>=0&&j<list.length) openImage(curSet,list[j].key);
-}
-function closeOvButton(){
-  const o=document.getElementById('algoOverlay'); if(o) o.classList.add('hidden');
-  document.body.classList.remove('no-scroll'); currentOv=null;
+    }).join('')+
+    `<p class="algo-hint">${ar?'ملاحظة: صفحتا «قرار نقل ضحايا الإصابات» (ص 207) و«التقييم المتقدم للعمود الفقري» (ص 328) تظهران فارغتين في ملف الـPDF نفسه، فلم تُضافا.':'Note: the pages “Trauma Triage & Transport Decision” (p. 207) and “Advanced Spinal Assessment” (p. 328) are blank in the PDF itself, so they are not included.'}</p>`;
 }
 
 function zoneFor(kg,cm){
@@ -1525,124 +1258,346 @@ function zoneFor(kg,cm){
 }
 function renderAppendix(){
   const ar=currentLang==='ar', el=document.getElementById('appendixContent'); if(!el) return;
+  const old=el.querySelector('#zoneKg'), oldL=el.querySelector('#zoneCm');
+  const kgV=old?old.value:'', cmV=oldL?oldL.value:'';
   el.innerHTML=`
-    <div class="detail-panel">
+    <div class="detail-panel appendix-intro">
       <h2 class="detail-title">${ar?'الترميز اللوني للأطفال':'Pediatric Color Coded Appendix'}</h2>
-      <p>${ar?'ملحق الكتاب (ص 343–347 مطبوعة · PDF 344–348): اختر المنطقة اللونية أو أدخل وزن/طول الطفل.':'Book appendix (printed pp. 343–347 · PDF 344–348): select a zone or enter weight/length.'}</p>
-      <div class="zone-inputs" style="margin-top:12px;">
-        <label>${ar?'الوزن (كجم)':'Weight (kg)'}<input id="zoneKg" type="number" inputmode="decimal" min="0" step="0.1" oninput="updateZoneResult()"></label>
-        <label>${ar?'الطول (سم)':'Length (cm)'}<input id="zoneCm" type="number" inputmode="decimal" min="0" step="0.5" oninput="updateZoneResult()"></label>
+      <p>${ar?'ملحق الكتاب (ص 343–347 مطبوعة · PDF 344–348): لكل منطقة لونية جدول بالعلامات الحيوية والمعدات والجرعات حسب الوزن. المرجع الرسمي هو صفحات الكتاب المعروضة هنا كما هي.':'Book appendix (printed pp. 343–347 · PDF 344–348): each color zone has a table of vital signs, equipment and doses by weight. The official reference is the book pages shown here as printed.'}</p>
+    </div>
+    <div class="detail-panel zone-finder">
+      <h3>${ar?'تحديد المنطقة اللونية':'Find the color zone'}</h3>
+      <div class="zone-inputs">
+        <label>${ar?'الوزن (كجم)':'Weight (kg)'}<input id="zoneKg" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(kgV)}" oninput="updateZoneResult()"></label>
+        <label>${ar?'الطول (سم)':'Length (cm)'}<input id="zoneCm" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(cmV)}" oninput="updateZoneResult()"></label>
       </div>
       <div id="zoneResult" class="zone-result"></div>
     </div>
     <div class="zone-grid">${ZONES.map(z=>`<button type="button" class="zone-card" style="--zc:${z.c}" onclick="openImage('zone','${z.key}')">
       <span class="zone-dot"></span><strong>${esc(ar?z.ar:z.en)}</strong>
-      <span>${z.kg[0]}–${z.kg[1]} ${ar?'كجم':'kg'}</span><small>${z.cmt} ${ar?'سم':'cm'}</small>
-      <span class="page-badge-inline">ص ${z.pdf-1} · PDF ${z.pdf}</span></button>`).join('')}</div>`;
+      <span>${z.kg[0]}–${z.kg[1]} ${ar?'كجم':'kg'}</span><small>${ar?'الطول':'Length'} ${z.cmt} ${ar?'سم':'cm'}</small>
+      <small>${esc(ar?z.age_ar:z.age_en)}</small></button>`).join('')}</div>
+    <div class="detail-panel"><h3>${ar?'مراجع الكتاب (ص 348)':'Book references (p. 348)'}</h3>
+      <ul class="ref-list">${BOOK_REFS.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+  updateZoneResult();
 }
 function updateZoneResult(){
   const ar=currentLang==='ar', box=document.getElementById('zoneResult'); if(!box) return;
   const kg=document.getElementById('zoneKg').value, cm=document.getElementById('zoneCm').value;
-  if(kg===''&&cm===''){box.innerHTML='';return;}
+  if(kg===''&&cm===''){box.innerHTML=`<span class="muted">${ar?'أدخل الوزن أو الطول.':'Enter weight or length.'}</span>`;return;}
   const {w,l}=zoneFor(kg===''?NaN:parseFloat(kg),cm===''?NaN:parseFloat(cm));
-  const chip=(z,why)=>`<button type="button" class="zone-chip" style="--zc:${z.c}" onclick="openImage('zone','${z.key}')"><span>${esc(ar?z.ar:z.en)} — ${z.kg[0]}–${z.kg[1]} ${ar?'كجم':'kg'} (${why})</span><small>ص ${z.pdf-1} · PDF ${z.pdf}</small></button>`;
+  const chip=(z,why)=>`<button type="button" class="zone-chip" style="--zc:${z.c}" onclick="openImage('zone','${z.key}')">${esc(ar?z.ar:z.en)} — ${z.kg[0]}–${z.kg[1]} ${ar?'كجم':'kg'} <small>(${why})</small></button>`;
   let h='';
   if(w) h+=chip(w,ar?'حسب الوزن':'by weight');
   if(l) h+=chip(l,ar?'حسب الطول':'by length');
+  if(w&&l&&w.key!==l.key) h+=`<div class="zone-warn">${ar?'الوزن والطول يعطيان منطقتين مختلفتين، فراجع التوجيه الطبي.':'Weight and length give different zones — consult Medical Direction.'}</div>`;
+  if(!w&&kg!=='') h+=`<div class="zone-warn">${ar?'هذا الوزن خارج نطاقات الكتاب (أو بين منطقتين). لا تعتمد منطقة تقديرية، واستخدم الطول أو راجع التوجيه الطبي.':'This weight is outside the book’s zone ranges (or between two zones). Do not assume a zone — use length or consult Medical Direction.'}</div>`;
+  if(!l&&cm!=='') h+=`<div class="zone-warn">${ar?'هذا الطول خارج نطاقات الكتاب.':'This length is outside the book’s ranges.'}</div>`;
   box.innerHTML=h;
 }
 
-function showView(view){
-  activeView=view;
-  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+view));
-  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
-  renderActiveView();
+let algoScale=1, algoPinch=null, algoLastTap=0, curSet=null;
+function ensureViewer(){
+  let o=document.getElementById('algoOverlay'); if(o) return o;
+  o=document.createElement('div'); o.id='algoOverlay'; o.className='algo-overlay hidden';
+  o.innerHTML=`<div class="algo-bar"><button type="button" class="algo-btn" id="algoClose" aria-label="Close">✕</button>
+      <div class="algo-bar-title"><strong id="algoTitle"></strong><small id="algoMeta"></small></div>
+      <a class="algo-btn" id="algoOpen" target="_blank" rel="noopener" aria-label="Open image">⤢</a></div>
+    <div class="algo-scroll" id="algoScroll"><img id="algoImg" alt="" draggable="false"></div>
+    <div class="algo-tools"><button type="button" class="algo-btn" id="algoPrev"></button>
+      <button type="button" class="algo-btn" id="algoZoomOut" aria-label="Zoom out">−</button>
+      <button type="button" class="algo-btn" id="algoZoomLabel">100%</button>
+      <button type="button" class="algo-btn" id="algoZoomIn" aria-label="Zoom in">＋</button>
+      <button type="button" class="algo-btn" id="algoNext"></button></div>`;
+  document.body.appendChild(o);
+  const sc=o.querySelector('#algoScroll');
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  o.querySelector('#algoClose').onclick=closeOvButton;
+  o.querySelector('#algoZoomIn').onclick=()=>setAlgoScale(algoScale*1.4);
+  o.querySelector('#algoZoomOut').onclick=()=>setAlgoScale(algoScale/1.4);
+  o.querySelector('#algoZoomLabel').onclick=()=>setAlgoScale(1);
+  o.querySelector('#algoPrev').onclick=()=>viewerStep(-1);
+  o.querySelector('#algoNext').onclick=()=>viewerStep(1);
+  o.querySelector('#algoImg').onerror=function(){this.alt=currentLang==='ar'?'تعذر تحميل صورة الصفحة':'Could not load the page image';};
+  sc.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){algoPinch={d:dist(e.touches),s:algoScale};}
+    else if(e.touches.length===1){const n=Date.now(); if(n-algoLastTap<300){setAlgoScale(algoScale>1?1:2.5);algoLastTap=0;} else algoLastTap=n;}
+  },{passive:true});
+  sc.addEventListener('touchmove',e=>{
+    if(algoPinch&&e.touches.length===2){e.preventDefault();setAlgoScale(algoPinch.s*dist(e.touches)/algoPinch.d);}
+  },{passive:false});
+  sc.addEventListener('touchend',e=>{if(e.touches.length<2) algoPinch=null;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentOv) closeOvButton();});
+  return o;
 }
-function switchView(view){ showView(view); window.scrollTo({top:0,behavior:'smooth'}); }
-function goBack(){
-  if(currentProtocolId || currentDrugId || currentSkillId){
-    currentProtocolId=currentDrugId=currentSkillId=null;
-    renderActiveView();
-  } else {
-    showView('home');
+function setAlgoScale(s){
+  const sc=document.getElementById('algoScroll'), img=document.getElementById('algoImg'); if(!sc||!img) return;
+  s=Math.min(4,Math.max(1,s));
+  const cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth, cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;
+  algoScale=s; img.style.width=(s*100)+'%';
+  sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2; sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2;
+  document.getElementById('algoZoomLabel').textContent=Math.round(s*100)+'%';
+}
+function openImage(set,key){
+  const list=VIEWSETS[set]||[], i=list.findIndex(x=>String(x.key)===String(key)); if(i<0) return;
+  const it=list[i], ar=currentLang==='ar', o=ensureViewer();
+  const r=document.getElementById('recallSheet'); if(r) r.classList.add('hidden');
+  const wasOpen=!o.classList.contains('hidden');
+  curSet=set; currentOv=set+':'+it.key;
+  o.querySelector('#algoImg').src=it.src;
+  o.querySelector('#algoTitle').textContent=ar?it.ar:it.en;
+  o.querySelector('#algoMeta').textContent=(ar?it.meta_ar:it.meta_en)+' · '+(i+1)+'/'+list.length;
+  o.querySelector('#algoOpen').href=it.src;
+  const prev=o.querySelector('#algoPrev'), next=o.querySelector('#algoNext');
+  prev.textContent=ar?'السابق':'Prev'; next.textContent=ar?'التالي':'Next';
+  prev.disabled=i===0; next.disabled=i===list.length-1;
+  o.classList.remove('hidden'); document.body.classList.add('no-scroll'); fabShow(false);
+  setAlgoScale(1); o.querySelector('#algoScroll').scrollTo(0,0);
+  if(!NAV.restoring){ if(wasOpen){try{history.replaceState(navState(),'');}catch(e){}} else navPush(); }
+}
+function viewerStep(d){
+  const list=VIEWSETS[curSet]||[], i=list.findIndex(x=>currentOv===curSet+':'+x.key), j=i+d;
+  if(i>=0&&j>=0&&j<list.length) openImage(curSet,list[j].key);
+}
+function closeOverlays(){
+  const o=document.getElementById('algoOverlay'); if(o) o.classList.add('hidden');
+  const r=document.getElementById('recallSheet'); if(r) r.classList.add('hidden');
+  document.body.classList.remove('no-scroll'); currentOv=null; fabShow(true);
+}
+function closeOvButton(){
+  const had=history.state&&history.state.a;
+  closeOverlays();
+  if(had && NAV.idx>0) history.back();
+}
+function restoreOv(key){
+  if(!key) return;
+  if(key==='recall'){openRecall();return;}
+  const [set,k]=key.split(':'); openImage(set,k);
+}
+function fabShow(on){const f=document.getElementById('recallFab'); if(f) f.classList.toggle('hidden',!on);}
+
+const RECALL={tab:'drugs',queue:[],i:0,shown:false};
+const DRUG_FIELDS=[
+  ['class','الفئة','Class'],
+  ['indications','الاستطبابات','Indications'],
+  ['contraindications','موانع الاستعمال','Contraindications'],
+  ['adult_dose','جرعة البالغين','Adult dose'],
+  ['pediatric_dose','جرعة الأطفال','Pediatric dose'],
+  ['max_dose','الجرعة القصوى','Max dose'],
+  ['route','طريقة الإعطاء','Route']
+];
+const SKILL_FIELDS=[
+  ['provider_level','المستوى','Provider level'],
+  ['indications','الاستطبابات','Indications'],
+  ['objectives','الأهداف','Objectives'],
+  ['complications','المضاعفات','Complications']
+];
+const PROTOCOL_CARDS=[
+  {
+    id:'start-triage',
+    ar:'فرز الحوادث الجماعية — البالغين (START)',
+    en:'Mass Casualty Triage — Adult (START)',
+    cat_ar:'الفرز والطوارئ الجماعية',
+    cat_en:'Triage & MCI',
+    summary_ar:'تقييم المشي أولاً ← التنفس (أقل/أعلى من 30/دقيقة أو إعادة فتح المجرى) ← النبض/إعادة الامتلاء الشعري (< 2 ثانية) ← الحالة الذهنية (أوامر بسيطة).',
+    summary_en:'Walking wounded first → Respirations (< or > 30/min or airway open) → Perfusion/radial pulse (< 2s cap refill) → Mental status (follow commands).',
+    page:'ص 212 (PDF 213)',
+    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','213'),120);}
+  },
+  {
+    id:'ped-zones',
+    ar:'الترميز اللوني للأطفال (3 إلى 36 كجم)',
+    en:'Pediatric Color Zones (3 to 36 kg)',
+    cat_ar:'ملحق الأطفال',
+    cat_en:'Pediatric Appendix',
+    summary_ar:'رمادي (3–5) · وردي (6–7) · أحمر (8–9) · بنفسجي (10–11) · أصفر (12–14) · أبيض (15–18) · أزرق (19–22) · برتقالي (23–29) · أخضر (30–36 كجم).',
+    summary_en:'Gray (3–5) · Pink (6–7) · Red (8–9) · Purple (10–11) · Yellow (12–14) · White (15–18) · Blue (19–22) · Orange (23–29) · Green (30–36 kg).',
+    page:'ص 343–347 (PDF 344–348)',
+    action:()=>{closeOvButton();setTimeout(()=>switchView('appendix'),120);}
+  },
+  {
+    id:'tca-flow',
+    ar:'توقف القلب الناتج عن الإصابة (TCA)',
+    en:'Traumatic Cardiac Arrest (TCA)',
+    cat_ar:'الإصابات والإنعاش',
+    cat_en:'Trauma & Resuscitation',
+    summary_ar:'التركيز على الأسباب القابلة للتصحيح: نقص الأكسجة، استرواح الصدر الضاغط، نقص الحجم/النزف الشديد، والاندحاس القلبي مع إنعاش قلبي رئوي عالي الجودة.',
+    summary_en:'Focus on reversible causes: hypoxia, tension pneumothorax, severe hypovolemia/hemorrhage, tamponade alongside high-quality CPR.',
+    page:'ص 178 (PDF 179)',
+    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','179'),120);}
+  },
+  {
+    id:'rosc-care',
+    ar:'الرعاية بعد عودة النبض (ROSC)',
+    en:'Post-Resuscitative Care',
+    cat_ar:'القلب والإنعاش',
+    cat_en:'Cardiac & Resuscitation',
+    summary_ar:'تجنب فرط التهوية (استهداف EtCO2 وSpO2 مناسبين)، مراقبة نظم القلب وضغط الدم، وتقييم الحالة العصبية وسكر الدم والنقل الموجه.',
+    summary_en:'Avoid hyperventilation, target appropriate oxygenation/ventilation, monitor rhythm and BP, check glucose/neuro status, and transport appropriately.',
+    page:'ص 137–139 (PDF 138–140)',
+    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','138'),120);}
   }
-}
-function openProtocolSection(slug){ activeProtocolSection=slug; currentProtocolId=null; switchView('protocols'); }
-function openProtocol(id){ currentProtocolId=id; document.getElementById('protocolsList').classList.add('hidden'); renderProtocolDetail(id); window.scrollTo(0,0); }
-function openDrug(id){ currentDrugId=id; document.getElementById('drugsList').classList.add('hidden'); renderDrugDetail(id); window.scrollTo(0,0); }
-function openSkill(id){ currentSkillId=id; document.getElementById('skillsList').classList.add('hidden'); renderSkillDetail(id); window.scrollTo(0,0); }
-function closeProtocolDetail(){ currentProtocolId=null; document.getElementById('protocolsList').classList.remove('hidden'); renderProtocols(); }
-function closeDrugDetail(){ currentDrugId=null; document.getElementById('drugsList').classList.remove('hidden'); renderDrugsList(); }
-function closeSkillDetail(){ currentSkillId=null; document.getElementById('skillsList').classList.remove('hidden'); renderSkills(); }
+];
 
-function renderActiveView(){
-  if(activeView==='protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
-  if(activeView==='drugs') currentDrugId ? renderDrugDetail(currentDrugId) : renderDrugsList();
-  if(activeView==='skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
-  if(activeView==='algorithms') renderAlgorithms();
-  if(activeView==='appendix') renderAppendix();
+function fmtVal(v){
+  if(v===undefined||v===null||v==='') return '';
+  if(Array.isArray(v)) return v.map(fmtVal).filter(Boolean).join(' • ');
+  if(typeof v==='object') return Object.entries(v).map(([k,x])=>k.replace(/_/g,' ')+': '+fmtVal(x)).join(' — ');
+  return String(v);
+}
+function rcKnown(){try{return JSON.parse(localStorage.getItem('recallKnown')||'{}');}catch(e){return {};}}
+function rcSave(k){try{localStorage.setItem('recallKnown',JSON.stringify(k));}catch(e){}}
+function rcDeck(tab){
+  if(tab==='skills') return Object.values(DB.skills);
+  if(tab==='protocols') return PROTOCOL_CARDS;
+  return Object.values(DB.drugs);
+}
+function rcShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function rcBuild(){
+  const known=rcKnown()[RECALL.tab]||[];
+  const all=rcDeck(RECALL.tab), unk=all.filter(x=>!known.includes(x.id));
+  RECALL.queue=rcShuffle(unk.slice()); RECALL.i=0; RECALL.shown=false;
+}
+function ensureRecall(){
+  let o=document.getElementById('recallSheet'); if(o) return o;
+  o=document.createElement('div'); o.id='recallSheet'; o.className='recall-sheet hidden';
+  o.innerHTML=`<div class="recall-bar"><button type="button" class="algo-btn" id="rcClose" aria-label="Close">✕</button>
+    <div class="algo-bar-title"><strong id="rcTitle"></strong><small id="rcSub"></small></div></div>
+    <div class="recall-tabs" id="rcTabs"></div><div class="recall-body" id="rcBody"></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#rcClose').onclick=closeOvButton;
+  return o;
+}
+function openRecall(){
+  const o=ensureRecall(), ar=currentLang==='ar';
+  const wasOpen=!o.classList.contains('hidden');
+  currentOv='recall';
+  o.classList.remove('hidden'); document.body.classList.add('no-scroll'); fabShow(false);
+  o.querySelector('#rcTitle').textContent=ar?'تذكير سريع للمسعف':'Paramedic quick recall';
+  o.querySelector('#rcSub').textContent=ar?'للمراجعة والتذكير — المرجع الرسمي هو الأساس':'For review and recall — the official manual is primary';
+  if(!wasOpen) rcBuild();
+  renderRecall();
+  if(!NAV.restoring){ if(wasOpen){try{history.replaceState(navState(),'');}catch(e){}} else navPush(); }
+}
+function rcTab(tab){RECALL.tab=tab;rcBuild();renderRecall();}
+function renderRecall(){
+  const ar=currentLang==='ar';
+  const tabs=[
+    ['drugs','💊',ar?'الأدوية':'Drugs'],
+    ['skills','🛠️',ar?'المهارات':'Skills'],
+    ['protocols','📋',ar?'البروتوكولات':'Protocols'],
+    ['ref','⚡',ar?'جرعات سريعة':'Quick doses']
+  ];
+  document.getElementById('rcTabs').innerHTML=tabs.map(([k,ic,l])=>`<button type="button" class="rc-tab${RECALL.tab===k?' active':''}" onclick="rcTab('${k}')">${ic} ${esc(l)}</button>`).join('');
+  const body=document.getElementById('rcBody');
+  if(RECALL.tab==='ref') return renderRecallRef(body);
+  const tab=RECALL.tab, deck=rcDeck(tab), known=(rcKnown()[tab]||[]).filter(id=>deck.some(x=>x.id===id));
+  const card=RECALL.queue[RECALL.i];
+  const head=`<div class="rc-progress"><span>${ar?'عرفتها':'Known'}: <b>${known.length}</b> / ${deck.length}</span><button type="button" class="rc-link" onclick="rcReset()">${ar?'إعادة ضبط':'Reset'}</button></div>`;
+  if(!deck.length){body.innerHTML=head+`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  if(!card){
+    body.innerHTML=head+`<div class="rc-card rc-done"><div class="rc-big">🎉</div><p>${ar?'أنهيت كل البطاقات غير المحفوظة. أعد الضبط للمراجعة من جديد.':'You finished all unlearned cards. Reset to review again.'}</p><button type="button" class="rc-btn" onclick="rcReset()">${ar?'ابدأ من جديد':'Start over'}</button></div>`;
+    return;
+  }
+
+  let name='', sub='', back='', hint='', fullBtn='';
+  if(tab==='drugs'){
+    name=textOf(card,'generic_name_ar','generic_name_en',card.generic_name||card.id);
+    sub=card.generic_name && name!==card.generic_name ? card.generic_name : '';
+    hint=ar?'تذكّر: الفئة، الاستطباب، الجرعة، الموانع.':'Recall: class, indication, dose, contraindications.';
+    fullBtn=`<button type="button" class="rc-link" onclick="rcOpenFullDrug('${esc(card.id)}')">${ar?'فتح الصفحة الكاملة':'Open full page'} ›</button>`;
+    if(RECALL.shown){
+      back=DRUG_FIELDS.map(([k,a,e])=>{const v=fmtVal(card[k]); return v?`<div class="rc-line"><strong>${esc(ar?a:e)}</strong><span>${esc(v)}</span></div>`:'';}).join('')
+        +(pgText(card)?`<div class="rc-line"><strong>${esc(ar?'الكتاب':'Book')}</strong><span>${esc(ar?'ص':'p.')} ${esc(pgText(card))}</span></div>`:'');
+    }
+  }else if(tab==='skills'){
+    name=ar?(card.title_ar||card.title_en):(card.title_en||card.title_ar);
+    sub=(ar?card.title_en:card.title_ar)||'';
+    hint=ar?'تذكّر: الاستطباب، الأهداف، المضاعفات.':'Recall: indications, objectives, complications.';
+    fullBtn=`<button type="button" class="rc-link" onclick="rcOpenFullSkill('${esc(card.id)}')">${ar?'فتح الصفحة الكاملة':'Open full page'} ›</button>`;
+    if(RECALL.shown){
+      back=SKILL_FIELDS.map(([k,a,e])=>{const v=fmtVal(card[k]); return v?`<div class="rc-line"><strong>${esc(ar?a:e)}</strong><span>${esc(v)}</span></div>`:'';}).join('')
+        +(pgText(card)?`<div class="rc-line"><strong>${esc(ar?'الكتاب':'Book')}</strong><span>${esc(ar?'ص':'p.')} ${esc(pgText(card))}</span></div>`:'');
+    }
+  }else{
+    name=ar?card.ar:card.en;
+    sub=ar?card.cat_ar:card.cat_en;
+    hint=ar?'تذكّر الخطوات الأساسية والمسار الميداني قبل كشف الملخص.':'Recall key field steps and pathway before revealing summary.';
+    fullBtn=`<button type="button" class="rc-link" onclick="rcRunProtocolAction('${esc(card.id)}')">${ar?'الانتقال للقسم أو الصفحة':'Go to section / page'} ›</button>`;
+    if(RECALL.shown){
+      back=`<div class="rc-line"><strong>${esc(ar?'الملخص العملي':'Key summary')}</strong><span>${esc(ar?card.summary_ar:card.summary_en)}</span></div>
+            <div class="rc-line"><strong>${esc(ar?'المرجع':'Reference')}</strong><span>${esc(card.page)}</span></div>`;
+    }
+  }
+
+  body.innerHTML=head+`<div class="rc-card">
+    <div class="rc-count">${RECALL.i+1} / ${RECALL.queue.length}</div>
+    <div class="rc-name">${esc(name)}</div>
+    ${sub?`<div class="rc-sub">${esc(sub)}</div>`:''}
+    ${RECALL.shown?`<div class="rc-back">${back}</div>
+      <div class="rc-actions">
+        <button type="button" class="rc-btn ghost" onclick="rcAnswer(false)">↻ ${ar?'أعدها لاحقًا':'Again later'}</button>
+        <button type="button" class="rc-btn" onclick="rcAnswer(true)">✓ ${ar?'عرفتها':'Got it'}</button>
+      </div>
+      ${fullBtn}`
+     :`<button type="button" class="rc-btn big" onclick="rcReveal()">${ar?'أظهر الإجابة':'Show answer'}</button>
+       <p class="rc-hint">${esc(hint)}</p>`}
+  </div>`;
+}
+function rcReveal(){RECALL.shown=true;renderRecall();}
+function rcAnswer(knew){
+  const card=RECALL.queue[RECALL.i];
+  if(knew){const k=rcKnown(); k[RECALL.tab]=Array.from(new Set((k[RECALL.tab]||[]).concat(card.id))); rcSave(k);}
+  else RECALL.queue.push(card);
+  RECALL.i++; RECALL.shown=false; renderRecall();
+  const b=document.getElementById('rcBody'); if(b) b.scrollTo(0,0);
+}
+function rcReset(){const k=rcKnown(); k[RECALL.tab]=[]; rcSave(k); rcBuild(); renderRecall();}
+function rcOpenFullDrug(id){closeOvButton();setTimeout(()=>{switchView('drugs');openDrug(id);},140);}
+function rcOpenFullSkill(id){closeOvButton();setTimeout(()=>{switchView('skills');openSkill(id);},140);}
+function rcRunProtocolAction(id){
+  const item=PROTOCOL_CARDS.find(x=>x.id===id);
+  if(item && typeof item.action==='function') item.action();
+}
+function renderRecallRef(body){
+  const ar=currentLang==='ar';
+  const drugs=Object.values(DB.drugs).sort((a,b)=>String(a.generic_name||'').localeCompare(String(b.generic_name||'')));
+  if(!drugs.length){body.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
+  body.innerHTML=`<div class="list-search"><input type="search" id="rcRefSearch" placeholder="${ar?'ابحث عن دواء…':'Search a drug…'}" autocomplete="off" oninput="rcRefFilter()"></div>
+    <div id="rcRefList">${drugs.map(d=>`<button type="button" class="rc-ref" data-s="${esc(normAr((d.generic_name||'')+' '+(d.generic_name_ar||'')+' '+(d.class||'')))}" onclick="rcOpenFullDrug('${esc(d.id)}')">
+      <strong>${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.id))}</strong>
+      <small>${esc(d.class||'')}</small>
+      ${d.adult_dose?`<div><b>${ar?'بالغين':'Adult'}:</b> ${esc(fmtVal(d.adult_dose))}</div>`:''}
+      ${d.pediatric_dose?`<div><b>${ar?'أطفال':'Peds'}:</b> ${esc(fmtVal(d.pediatric_dose))}</div>`:''}
+      ${d.max_dose?`<div><b>${ar?'الأقصى':'Max'}:</b> ${esc(fmtVal(d.max_dose))}</div>`:''}
+      ${pgText(d)?`<small>${ar?'ص':'p.'} ${esc(pgText(d))}</small>`:''}</button>`).join('')}</div>`;
+}
+function rcRefFilter(){
+  const q=normAr(document.getElementById('rcRefSearch').value.trim());
+  document.querySelectorAll('#rcRefList .rc-ref').forEach(b=>{b.style.display=!q||b.dataset.s.includes(q)?'':'none';});
 }
 
-function filterList(kind){
-  const input=document.getElementById('listSearch-'+kind), list=document.getElementById(kind+'List');
-  if(!input||!list) return;
-  const q=input.value.trim().toLowerCase();
-  list.querySelectorAll('.list-card').forEach(c=>{
-    c.style.display=!q||c.textContent.toLowerCase().includes(q)?'':'none';
-  });
+function ensureFab(){
+  if(document.getElementById('recallFab')) return;
+  const b=document.createElement('button'); b.id='recallFab'; b.type='button'; b.className='fab-recall';
+  b.setAttribute('aria-label','Quick recall'); b.innerHTML='<span>⚡</span><small>تذكير</small>';
+  b.onclick=openRecall; document.body.appendChild(b);
 }
-
-function setupSearch(){
-  const input=document.getElementById('globalSearch');
-  const results=document.getElementById('searchResults');
-  input.addEventListener('input',()=>{
-    const q=input.value.trim().toLowerCase();
-    if(!q){results.classList.remove('show');results.innerHTML='';return;}
-    const found=[];
-    Object.values(DB.protocols).forEach(p=>{
-      if([p.title_ar,p.title_en,p.id].join(' ').toLowerCase().includes(q))
-        found.push({type:'protocol',id:p.id,title:textOf(p,'title_ar','title_en',p.id),pg:pgText(p)});
-    });
-    Object.values(DB.drugs).forEach(d=>{
-      if([d.generic_name,d.generic_name_ar,d.generic_name_en,d.class].join(' ').toLowerCase().includes(q))
-        found.push({type:'drug',id:d.id,title:textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.id),pg:pgText(d)});
-    });
-    Object.values(DB.skills).forEach(s=>{
-      if([s.title_ar,s.title_en,s.title,s.id].join(' ').toLowerCase().includes(q))
-        found.push({type:'skill',id:s.id,title:textOf(s,'title_ar','title_en',s.title||s.id),pg:pgText(s)});
-    });
-    results.innerHTML=found.length?found.slice(0,25).map(item=>`
-      <div class="search-result" onclick="openSearchResult('${item.type}','${esc(item.id)}')">
-        <div><div class="result-title">${esc(item.title)}</div><div class="result-meta">${esc(t(item.type))}${item.pg?' · ص '+esc(item.pg):''}</div></div>
-        <span class="list-arrow">‹</span></div>`).join(''):`<div class="search-result"><span class="result-meta">${esc(t('noSearch'))}</span></div>`;
-    results.classList.add('show');
-  });
-}
-function openSearchResult(type,id){
-  document.getElementById('searchResults').classList.remove('show');
-  document.getElementById('globalSearch').value='';
-  if(type==='protocol'){switchView('protocols');openProtocol(id);}
-  if(type==='drug'){switchView('drugs');openDrug(id);}
-  if(type==='skill'){switchView('skills');openSkill(id);}
-}
-
-document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('voice'));
-document.getElementById('langToggle').addEventListener('click',()=>{
-  currentLang=currentLang==='ar'?'en':'ar';
-  localStorage.setItem('lang',currentLang);
-  applyLanguage();
-});
-document.getElementById('themeToggle').addEventListener('click',()=>{
-  currentTheme=currentTheme==='dark'?'light':'dark';
-  applyTheme();
-});
 
 document.addEventListener('DOMContentLoaded',async()=>{
+  try{history.replaceState({view:'home',i:0},'');}catch(e){}
+  ensureFab();
   applyTheme();
   setupSearch();
   await loadData();
   applyLanguage();
 });
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('service-worker.js').catch(err=>console.error('SW registration failed:',err));
+  });
+}
 </script>
 </body>
 </html>
