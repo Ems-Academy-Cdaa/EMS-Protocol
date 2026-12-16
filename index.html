@@ -61,7 +61,7 @@
       font-size: calc(16px * var(--reader-scale, 1));
     }
     body[dir="ltr"] { font-family: "Inter", "Cairo", sans-serif; }
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     a { color: inherit; }
 
@@ -382,7 +382,113 @@
     .data-value { white-space: pre-wrap; }
 
     /* =====================================================================
-       المساعد الذكي (مراجعة المعلومات + التلخيص)
+       ورشة كتابة التقرير الطبي التفاعلي (PCR Writer & Trainer)
+       ===================================================================== */
+    .pcr-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pcr-preset-btn {
+      border: 1px solid var(--border);
+      background: var(--cdaa-soft);
+      color: var(--cdaa-darker);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    [data-theme="dark"] .pcr-preset-btn { color: #EAE5D3; }
+    .pcr-preset-btn:hover, .pcr-preset-btn.active {
+      background: var(--cdaa-primary);
+      color: #fff;
+      border-color: var(--cdaa-dark);
+    }
+    .pcr-field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media(min-width: 600px) {
+      .pcr-field-grid.two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .pcr-field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pcr-field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pcr-field-top label {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--cdaa-darker);
+    }
+    [data-theme="dark"] .pcr-field-top label { color: #EAE5D3; }
+    .pcr-field-actions { display: flex; align-items: center; gap: 5px; }
+    .mic-mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .mic-mini-btn.listening {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .pcr-field textarea, .pcr-field input, .pcr-field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 13.5px;
+    }
+    .pcr-field textarea { min-height: 70px; resize: vertical; }
+    .pcr-hint-note { font-size: 11.5px; color: var(--muted); }
+    .narrative-box {
+      background: var(--cdaa-soft);
+      border: 2px solid var(--cdaa-primary);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .pcr-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pcr-status-msg {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    /* =====================================================================
+       المساعد الذكي (مراجعة المعلومات + التلخيص + الصوت)
        ===================================================================== */
     .ai-modal {
       position: fixed;
@@ -449,7 +555,7 @@
       border-color: var(--cdaa-dark);
     }
     .ai-body {
-      padding: 14px 16px 20px;
+      padding: 14px 16px 12px;
       overflow: auto;
       display: flex;
       flex-direction: column;
@@ -879,6 +985,126 @@
         <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">☢️</div><h3>المواد الخطرة</h3><p>HazMat</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('special-needs')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
         <button class="home-card" type="button" onclick="switchView('appendix')"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
+        <button class="home-card" type="button" onclick="switchView('pcr')"><div class="card-icon">✍️</div><h3>كتابة التقرير PCR</h3><p>PCR &amp; Voice</p></button>
+      </div>
+    </section>
+
+    <section id="view-pcr" class="view">
+      <div class="view-top">
+        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <div>
+          <h1>كتابة التقرير الطبي التفاعلي (PCR)</h1>
+          <p>تدريب تدريجي على الحقول الكتابية + صياغة إنجليزية طبية + إملاء ونطق صوتي</p>
+        </div>
+      </div>
+
+      <div class="detail-panel">
+        <div class="provider-label">نماذج تدريبية سريعة (يمكنك التعديل بحرية أو الإملاء الصوتي):</div>
+        <div class="pcr-toolbar">
+          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('chest')">💔 ألم صدري / قلبي</button>
+          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('rta')">🚗 حادث مروري (RTA)</button>
+          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('hypo')">🍬 هبوط سكر / وعي</button>
+          <button type="button" class="pcr-preset-btn" onclick="clearPcrForm()">🧹 تفريغ الحقول</button>
+        </div>
+
+        <div class="pcr-field-grid two-col">
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrGenImp">General Impression (الانطباع العام)</label>
+              <div class="pcr-field-actions">
+                <button type="button" class="mic-mini-btn" id="mic-pcrGenImp" onclick="toggleVoiceDictation('pcrGenImp', 'ar-SA')">🎤 إملاء</button>
+              </div>
+            </div>
+            <textarea id="pcrGenImp" oninput="updatePcrOutput()" placeholder="مثال: شاب في الثلاثينات مستلقٍ على الأرض في حالة عدم ارتياح..."></textarea>
+            <span class="pcr-hint-note">وصف عام لوضع المريض وموقعه عند الوصول.</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrChiefMoI">Chief Complaint / MOI (الشكوى / الآلية)</label>
+              <div class="pcr-field-actions">
+                <button type="button" class="mic-mini-btn" id="mic-pcrChiefMoI" onclick="toggleVoiceDictation('pcrChiefMoI', 'en-US')">🎤 EN</button>
+              </div>
+            </div>
+            <textarea id="pcrChiefMoI" oninput="updatePcrOutput()" placeholder="مثال: Severe substernal chest pain أو Front-end collision"></textarea>
+            <span class="pcr-hint-note">السبب الرئيسي لطلب الإسعاف أو آلية الإصابة.</span>
+          </div>
+        </div>
+
+        <div class="pcr-field-grid two-col">
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrOpqrst">OPQRST / History &amp; Symptoms</label>
+              <div class="pcr-field-actions">
+                <button type="button" class="mic-mini-btn" id="mic-pcrOpqrst" onclick="toggleVoiceDictation('pcrOpqrst', 'en-US')">🎤 EN</button>
+              </div>
+            </div>
+            <textarea id="pcrOpqrst" oninput="updatePcrOutput()" placeholder="Onset, quality, radiation, severity, allergies, medications..."></textarea>
+            <span class="pcr-hint-note">تفاصيل الأعراض والألم والتاريخ المرضي والحساسية.</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrFieldImp">Field Impression (الانطباع الميداني)</label>
+              <div class="pcr-field-actions">
+                <button type="button" class="mic-mini-btn" id="mic-pcrFieldImp" onclick="toggleVoiceDictation('pcrFieldImp', 'en-US')">🎤 EN</button>
+              </div>
+            </div>
+            <textarea id="pcrFieldImp" oninput="updatePcrOutput()" placeholder="مثال: Suspected Acute Coronary Syndrome / Blunt Trauma"></textarea>
+            <span class="pcr-hint-note">التشخيص الميداني الأولي للمسعف.</span>
+          </div>
+        </div>
+
+        <div class="pcr-field-grid two-col">
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrVitals">Vital Signs &amp; GCS</label>
+            </div>
+            <input id="pcrVitals" type="text" oninput="updatePcrOutput()" placeholder="BP 135/85, HR 98, RR 20, SpO2 97%, GCS 15">
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrInterventions">Management &amp; Medications</label>
+            </div>
+            <input id="pcrInterventions" type="text" oninput="updatePcrOutput()" placeholder="O2 via NC, 12-lead ECG, IV access, Aspirin PO">
+          </div>
+        </div>
+
+        <div class="pcr-field-grid two-col">
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrOutcome">Patient Outcome</label>
+            </div>
+            <select id="pcrOutcome" onchange="updatePcrOutput()">
+              <option value="Improved and transported to hospital">Improved and transported to hospital</option>
+              <option value="Stable and transported to hospital">Stable and transported to hospital</option>
+              <option value="Unstable; expedited transport to hospital">Unstable; expedited transport to hospital</option>
+              <option value="Refused transport after medical advice">Refused transport after medical advice</option>
+            </select>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="pcrMdNotes">Narrative / MD Comments</label>
+              <div class="pcr-field-actions">
+                <button type="button" class="mic-mini-btn" id="mic-pcrMdNotes" onclick="toggleVoiceDictation('pcrMdNotes', 'en-US')">🎤 EN</button>
+              </div>
+            </div>
+            <input id="pcrMdNotes" type="text" oninput="updatePcrOutput()" placeholder="Additional notes or medical direction comments...">
+          </div>
+        </div>
+
+        <div class="group-title">المسودة الإنجليزية الطبية المولّدة (Clinical Narrative)</div>
+        <div id="pcrNarrativePreview" class="narrative-box"></div>
+        <div id="pcrAuditBox" class="ai-box" style="margin-top:10px;"></div>
+
+        <div class="pcr-action-bar">
+          <button type="button" class="ai-mini-btn" onclick="copyPcrNarrative()">📋 نسخ التقرير الإنجليزي</button>
+          <button type="button" class="ai-mini-btn" onclick="speakText(document.getElementById('pcrNarrativePreview').textContent, 'en-US')">🔊 نطق التقرير (EN)</button>
+          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف الصوت</button>
+        </div>
+        <div id="pcrCopyStatus" class="pcr-status-msg"></div>
       </div>
     </section>
 
@@ -929,7 +1155,7 @@
     <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
   </main>
 
-  <!-- نافذة المساعد الذكي (مراجعة المعلومات + التلخيص) -->
+  <!-- نافذة المساعد الذكي (مراجعة المعلومات + التلخيص + الصوت) -->
   <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="ai-sheet">
       <div class="ai-head">
@@ -941,7 +1167,11 @@
         <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة البيانات</button>
       </div>
       <div id="aiBody" class="ai-body"></div>
-      <div style="padding:0 16px 14px;display:flex;justify-content:flex-end;">
+      <div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="ai-mini-btn" onclick="speakAiContent()">🔊 قراءة صوتية</button>
+          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
+        </div>
         <button type="button" class="ai-mini-btn" onclick="closeAiModal();openRecall();">⚡ فتح التذكير السريع</button>
       </div>
     </div>
@@ -1060,6 +1290,190 @@ function officialPagePill(pageStr){
 }
 
 /* =====================================================================
+   المساعد الصوتي (النطق الصوتي TTS والإملاء الصوتي STT)
+   ===================================================================== */
+let activeRecognition = null;
+let activeMicFieldId = null;
+
+function speakText(text, lang){
+  if(!('speechSynthesis' in window)){
+    alert(currentLang === 'ar' ? 'المتصفح الحالي لا يدعم النطق الصوتي.' : 'Speech synthesis is not supported on this browser.');
+    return;
+  }
+  const clean = String(text || '').trim();
+  if(!clean) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = lang || (currentLang === 'ar' ? 'ar-SA' : 'en-US');
+  utter.rate = 0.96;
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if(activeRecognition){
+    try { activeRecognition.stop(); } catch(e){}
+  }
+}
+
+function toggleVoiceDictation(fieldId, langCode){
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRec){
+    alert(currentLang === 'ar' ? 'الإملاء الصوتي غير مدعوم في هذا المتصفح، يمكنك الكتابة أو استخدام القوالب الجاهزة.' : 'Voice dictation is not supported in this browser.');
+    return;
+  }
+  const btn = document.getElementById('mic-' + fieldId);
+  if(activeRecognition && activeMicFieldId === fieldId){
+    activeRecognition.stop();
+    return;
+  }
+  if(activeRecognition){
+    try { activeRecognition.stop(); } catch(e){}
+  }
+
+  const rec = new SpeechRec();
+  rec.lang = langCode || 'en-US';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  activeRecognition = rec;
+  activeMicFieldId = fieldId;
+  if(btn) btn.classList.add('listening');
+
+  rec.onresult = event => {
+    const transcript = event.results[0] && event.results[0][0] ? event.results[0][0].transcript : '';
+    const target = document.getElementById(fieldId);
+    if(target && transcript){
+      const sep = target.value.trim() ? ' ' : '';
+      target.value = target.value.trim() + sep + transcript.trim();
+      updatePcrOutput();
+    }
+  };
+  rec.onerror = rec.onend = () => {
+    if(btn) btn.classList.remove('listening');
+    if(activeMicFieldId === fieldId){
+      activeRecognition = null;
+      activeMicFieldId = null;
+    }
+  };
+  rec.start();
+}
+
+/* =====================================================================
+   مُنشئ التقرير الطبي التفاعلي (PCR Writer & Clinical English Generator)
+   ===================================================================== */
+const PCR_PRESETS = {
+  chest: {
+    gen: 'Adult male resting comfortably/anxious in sitting position, alert and oriented.',
+    chief: 'Severe substernal chest pain radiating to left arm',
+    opq: 'Onset 45 minutes ago while at rest, heavy/pressure quality (7/10), no known drug allergies, history of hypertension.',
+    field: 'Suspected Acute Coronary Syndrome / Chest Pain',
+    vitals: 'BP 142/88 mmHg, HR 96 bpm, RR 20/min, SpO2 97% (RA), GCS 15',
+    int: 'Supplemental O2 titrated, 12-lead ECG obtained, IV access established, Aspirin administered per protocol',
+    outcome: 'Improved and transported to hospital',
+    md: 'Monitored continuously en route; handover completed to ED team.'
+  },
+  rta: {
+    gen: 'Restrained driver found inside vehicle after road traffic collision, awake and alert.',
+    chief: 'Road traffic collision (front-end impact)',
+    opq: 'Impact occurred ~20 minutes prior to EMS arrival; mild neck and left shoulder discomfort, no loss of consciousness.',
+    field: 'Blunt Trauma — Road Traffic Collision',
+    vitals: 'BP 128/78 mmHg, HR 88 bpm, RR 18/min, SpO2 98%, GCS 15',
+    int: 'Cervical collar applied, spinal motion restriction/immobilization, bleeding/wound assessment completed',
+    outcome: 'Stable and transported to hospital',
+    md: 'Neurovascular status (PMS) intact prior to and after transport.'
+  },
+  hypo: {
+    gen: 'Patient found drowsy/confused at home, patent airway with adequate breathing.',
+    chief: 'Altered mental status / suspected hypoglycemia',
+    opq: 'Gradual onset over 1 hour; history of diabetes mellitus, skipped meal earlier today, no known allergies.',
+    field: 'Suspected Hypoglycemia / Altered Level of Consciousness',
+    vitals: 'BP 124/76 mmHg, HR 92 bpm, RR 16/min, SpO2 98%, RBS 48 mg/dL, GCS 13',
+    int: 'Airway maintained, blood glucose checked, dextrose/glucose administered per protocol, repeat RBS checked',
+    outcome: 'Improved and transported to hospital',
+    md: 'Mental status improved following treatment; re-evaluated en route.'
+  }
+};
+
+function loadPcrPreset(key){
+  const p = PCR_PRESETS[key];
+  if(!p) return;
+  document.getElementById('pcrGenImp').value = p.gen;
+  document.getElementById('pcrChiefMoI').value = p.chief;
+  document.getElementById('pcrOpqrst').value = p.opq;
+  document.getElementById('pcrFieldImp').value = p.field;
+  document.getElementById('pcrVitals').value = p.vitals;
+  document.getElementById('pcrInterventions').value = p.int;
+  document.getElementById('pcrOutcome').value = p.outcome;
+  document.getElementById('pcrMdNotes').value = p.md;
+  updatePcrOutput();
+}
+
+function clearPcrForm(){
+  ['pcrGenImp','pcrChiefMoI','pcrOpqrst','pcrFieldImp','pcrVitals','pcrInterventions','pcrMdNotes'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  document.getElementById('pcrCopyStatus').textContent = '';
+  updatePcrOutput();
+}
+
+function updatePcrOutput(){
+  const gen = (document.getElementById('pcrGenImp')?.value || '').trim();
+  const chief = (document.getElementById('pcrChiefMoI')?.value || '').trim();
+  const opq = (document.getElementById('pcrOpqrst')?.value || '').trim();
+  const field = (document.getElementById('pcrFieldImp')?.value || '').trim();
+  const vitals = (document.getElementById('pcrVitals')?.value || '').trim();
+  const inter = (document.getElementById('pcrInterventions')?.value || '').trim();
+  const outcome = (document.getElementById('pcrOutcome')?.value || '').trim();
+  const md = (document.getElementById('pcrMdNotes')?.value || '').trim();
+
+  const lines = [];
+  if(gen || chief){
+    lines.push(`EMS responded for a patient presenting with ${chief || 'acute complaint'}. General impression: ${gen || 'assessed on scene'}.`);
+  }
+  if(opq){
+    lines.push(`History & symptoms (OPQRST/SAMPLE): ${opq}`);
+  }
+  if(vitals){
+    lines.push(`Initial/recorded vitals: ${vitals}.`);
+  }
+  if(field){
+    lines.push(`Field impression: ${field}.`);
+  }
+  if(inter){
+    lines.push(`Prehospital management provided: ${inter}.`);
+  }
+  lines.push(`Outcome: ${outcome}.${md ? ' ' + md : ''}`);
+
+  const narrativeEl = document.getElementById('pcrNarrativePreview');
+  if(narrativeEl){
+    narrativeEl.textContent = lines.join('\n\n');
+  }
+
+  const checks = [
+    { label: 'الشكوى الرئيسية أو الآلية (Chief Complaint / MOI)', ok: Boolean(chief) },
+    { label: 'تفاصيل القصة والأعراض (OPQRST / History)', ok: Boolean(opq) },
+    { label: 'الانطباع الميداني (Field Impression)', ok: Boolean(field) },
+    { label: 'العلامات الحيوية والتدخلات (Vitals & Management)', ok: Boolean(vitals && inter) }
+  ];
+  const auditEl = document.getElementById('pcrAuditBox');
+  if(auditEl){
+    auditEl.innerHTML = '<strong>مراجعة اكتمال الحقول الكتابية للتدريب:</strong>' +
+      checks.map(c => `<div style="margin-top:4px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} ${esc(c.label)}</div>`).join('');
+  }
+}
+
+function copyPcrNarrative(){
+  const txt = document.getElementById('pcrNarrativePreview')?.textContent || '';
+  if(!txt.trim()) return;
+  navigator.clipboard?.writeText(txt).then(() => {
+    document.getElementById('pcrCopyStatus').textContent = '✓ تم نسخ التقرير الطبي الإنجليزي بنجاح.';
+  }).catch(() => {
+    document.getElementById('pcrCopyStatus').textContent = '✓ التقرير جاهز للنسخ اليدوي من المربع أعلاه.';
+  });
+}
+
+/* =====================================================================
    منطق المساعد الذكي: التلخيص ومراجعة المعلومات
    ===================================================================== */
 function getActiveContextRecord(){
@@ -1088,7 +1502,7 @@ function buildSummaryHTML(){
         <div>• عدد الأدوية المحملة: <b>${dCount}</b></div>
         <div>• عدد المهارات المحملة: <b>${sCount}</b></div>
         <div>• عدد الخوارزميات السريرية: <b>${ALGS.length}</b></div>
-        <div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة ثم اضغط «المساعد الذكي» للحصول على تلخيص فوري ومراجعة كاملة لحقوله.</div>
+        <div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة ثم اضغط «المساعد الذكي» للحصول على تلخيص فوري ومراجعة كاملة لحقوله أو قراءته صوتياً.</div>
       </div>`;
   }
   const item = ctx.item;
@@ -1145,6 +1559,10 @@ function renderAiContent(){
   if(!body) return;
   body.innerHTML = aiCurrentTab === 'summary' ? buildSummaryHTML() : buildReviewHTML();
 }
+function speakAiContent(){
+  const txt = document.getElementById('aiBody')?.innerText || '';
+  speakText(txt, currentLang === 'ar' ? 'ar-SA' : 'en-US');
+}
 function openAiModal(tab){
   if(tab) aiCurrentTab = tab;
   document.getElementById('aiTabSummary').classList.toggle('active', aiCurrentTab === 'summary');
@@ -1154,6 +1572,7 @@ function openAiModal(tab){
   fabShow(false);
 }
 function closeAiModal(){
+  stopSpeech();
   document.getElementById('aiModal').classList.add('hidden');
   if(!currentOv) fabShow(true);
 }
@@ -1833,6 +2252,7 @@ function renderActiveView(){
   if(activeView==='skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
   if(activeView==='algorithms') renderAlgorithms();
   if(activeView==='appendix') renderAppendix();
+  if(activeView==='pcr') updatePcrOutput();
 }
 
 function filterList(kind){
@@ -1899,6 +2319,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   ensureFab();
   applyTheme();
   setupSearch();
+  updatePcrOutput();
   await loadData();
   applyLanguage();
 });
