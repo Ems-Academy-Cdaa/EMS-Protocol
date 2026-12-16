@@ -14,7 +14,7 @@
   <style>
     :root {
       color-scheme: light;
-      --cdaa-primary: #988E5C;        /* RGB(152, 142, 92) */
+      --cdaa-primary: #988E5C;
       --cdaa-dark: #6E663F;
       --cdaa-darker: #464024;
       --cdaa-soft: #F6F4EC;
@@ -61,7 +61,7 @@
       font-size: calc(16px * var(--reader-scale, 1));
     }
     body[dir="ltr"] { font-family: "Inter", "Cairo", sans-serif; }
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     a { color: inherit; }
 
@@ -381,9 +381,7 @@
     .field-label { font-weight: 800; color: var(--cdaa-primary); display: block; margin: 8px 0 2px; }
     .data-value { white-space: pre-wrap; }
 
-    /* =====================================================================
-       المساعد الذكي (مراجعة المعلومات + التلخيص)
-       ===================================================================== */
+    /* المساعد الصوتي والذكي */
     .ai-modal {
       position: fixed;
       inset: 0;
@@ -398,8 +396,8 @@
     @media(min-width: 640px) { .ai-modal { align-items: center; } }
     .ai-sheet {
       width: 100%;
-      max-width: 620px;
-      max-height: 86vh;
+      max-width: 640px;
+      max-height: 88vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 5px solid var(--cdaa-primary);
@@ -430,17 +428,17 @@
     }
     .ai-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 16px 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px 0;
     }
     .ai-tab {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       border-radius: 12px;
-      padding: 9px;
-      font-size: 13px;
+      padding: 8px 6px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .ai-tab.active {
@@ -449,7 +447,7 @@
       border-color: var(--cdaa-dark);
     }
     .ai-body {
-      padding: 14px 16px 20px;
+      padding: 14px 16px 22px;
       overflow: auto;
       display: flex;
       flex-direction: column;
@@ -465,6 +463,50 @@
     }
     .ai-box strong { color: var(--cdaa-darker); display: block; margin-bottom: 4px; }
     [data-theme="dark"] .ai-box strong { color: #EAE5D3; }
+    .voice-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .voice-btn {
+      border: 0;
+      background: var(--cdaa-primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .voice-btn.listening { background: var(--red); animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .voice-textarea {
+      width: 100%;
+      min-height: 78px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      resize: vertical;
+    }
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--cdaa-primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .match-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; }
+    .match-score { background: var(--cdaa-tint); color: var(--cdaa-darker); padding: 2px 8px; border-radius: 8px; font-size: 11px; }
+    .ai-disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
     .ai-check-ok { color: var(--green); font-weight: 800; }
     .ai-check-warn { color: var(--amber); font-weight: 800; }
 
@@ -676,7 +718,7 @@
       </div>
       <div class="header-actions">
         <span class="version">V6</span>
-        <button class="header-btn" id="aiAssistantBtn" type="button">🤖 المساعد</button>
+        <button class="header-btn" id="aiAssistantBtn" type="button">🎤 المساعد</button>
         <button class="header-btn" id="langToggle" type="button">EN</button>
         <button class="header-btn" id="themeToggle" type="button">داكن</button>
       </div>
@@ -777,16 +819,17 @@
     <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
   </main>
 
-  <!-- نافذة المساعد الذكي (مراجعة المعلومات + التلخيص) -->
+  <!-- نافذة المساعد الصوتي والذكي (تقييم الحالة + تلخيص + مراجعة) -->
   <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="ai-sheet">
       <div class="ai-head">
-        <h3 id="aiModalTitle">🤖 المساعد الذكي — مراجعة وتلخيص</h3>
+        <h3 id="aiModalTitle">🎤 المساعد الصوتي والذكي</h3>
         <button type="button" class="ai-close" onclick="closeAiModal()">✕</button>
       </div>
       <div class="ai-tabs">
-        <button type="button" id="aiTabSummary" class="ai-tab active" onclick="setAiTab('summary')">📝 تلخيص المعلومات</button>
-        <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة البيانات</button>
+        <button type="button" id="aiTabVoice" class="ai-tab active" onclick="setAiTab('voice')">🎤 تقييم وترشيح صوتي</button>
+        <button type="button" id="aiTabSummary" class="ai-tab" onclick="setAiTab('summary')">📝 تلخيص</button>
+        <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة</button>
       </div>
       <div id="aiBody" class="ai-body"></div>
     </div>
@@ -813,7 +856,10 @@ let currentDrugId = null;
 let currentSkillId = null;
 let activeView = 'home';
 let activeProtocolSection = 'all';
-let aiCurrentTab = 'summary';
+let aiCurrentTab = 'voice';
+let lastVoiceInput = '';
+let recognitionInstance = null;
+let isRecognizing = false;
 
 const I18N = {
   ar: {
@@ -833,7 +879,7 @@ const I18N = {
     indications:'دواعي الاستخدام',assessment:'التقييم',interventions:'التدخلات',medications:'الأدوية',
     medical_direction:'التوجيه الطبي',notes:'ملاحظات',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',skill:'مهارة',drug:'دواء',
     noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
-    aiSmartBtn:'🤖 المساعد الذكي (تلخيص ومراجعة)'
+    aiSmartBtn:'🎤 المساعد الصوتي (تقييم / تلخيص / مراجعة)'
   },
   en: {
     subtitle:'Civil Defence & Ambulance Authority — EMS Reference',
@@ -852,7 +898,7 @@ const I18N = {
     indications:'Indications',assessment:'Assessment',interventions:'Interventions',medications:'Medications',
     medical_direction:'Medical direction',notes:'Notes',noSearch:'No matching results.',protocol:'Protocol',skill:'Skill',drug:'Drug',
     noIntervention:'No intervention data is available for this provider level.',
-    aiSmartBtn:'🤖 Smart Assistant (Summary & Review)'
+    aiSmartBtn:'🎤 Voice Assistant (Triage / Summary / Review)'
   }
 };
 
@@ -903,8 +949,127 @@ function officialPagePill(pageStr){
 }
 
 /* =====================================================================
-   منطق المساعد الذكي: التلخيص ومراجعة المعلومات
+   المساعد الصوتي والذكي: تقييم وترشيح الحالة + التلخيص + المراجعة
    ===================================================================== */
+const SYMPTOM_SYNONYMS = [
+  { words: ['توقف قلب','نبض','إنعاش','cpr','cardiac arrest','arrest','فاقد الوعي','لا يتنفس'], boost: ['cardiac','arrest','cpr','القلب','توقف'] },
+  { words: ['ألم صدر','ذبحة','جلطة','chest pain','mi','stemi','ضغط في الصدر'], boost: ['chest','coronary','cardiac','صدر','قلبي'] },
+  { words: ['ضيق تنفس','ربو','اختناق','dyspnea','asthma','shortness of breath','نفس'], boost: ['airway','respiratory','asthma','تنفس','هواء'] },
+  { words: ['نزيف','جرح','حادث','صدمة','bleeding','trauma','hemorrhage','shock','كسر'], boost: ['trauma','shock','bleeding','tourniquet','إصابات','نزف','صدمة'] },
+  { words: ['سكر','إغماء','تشنج','seizure','hypoglycemia','stroke','جلطة دماغية','دوخة'], boost: ['medical','neuro','stroke','seizure','hypoglycemia','طبي'] }
+];
+
+function evaluateCaseByQuery(queryText){
+  const q = String(queryText || '').trim().toLowerCase();
+  if(!q) return [];
+  const tokens = q.split(/[\s،,.\-_/]+/).filter(w => w.length >= 2);
+  const boostedTags = [];
+  SYMPTOM_SYNONYMS.forEach(group => {
+    if(group.words.some(w => q.includes(w))) boostedTags.push(...group.boost);
+  });
+
+  const scored = Object.values(DB.protocols).map(p => {
+    const title = textOf(p, 'title_ar', 'title_en', p.id);
+    const haystack = [
+      p.title_ar, p.title_en, p.section_ar, p.section_en, p.age_group,
+      plainText(p.indications), plainText(p.assessment), plainText(p.interventions), plainText(p.medications)
+    ].join(' ').toLowerCase();
+
+    let score = 0;
+    if(haystack.includes(q)) score += 12;
+    tokens.forEach(tok => { if(haystack.includes(tok)) score += 4; });
+    boostedTags.forEach(tag => { if(haystack.includes(tag)) score += 3; });
+
+    return { protocol: p, title, score, page: pgText(p) };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+
+  return scored;
+}
+
+function runCaseEvaluation(){
+  const ta = document.getElementById('voiceCaseInput');
+  if(!ta) return;
+  lastVoiceInput = ta.value;
+  const matches = evaluateCaseByQuery(lastVoiceInput);
+  const out = document.getElementById('voiceMatchResults');
+  if(!out) return;
+
+  if(!lastVoiceInput.trim()){
+    out.innerHTML = `<div class="ai-box">تحدث أو اكتب وصف الحالة (مثل: ألم ضاغط في الصدر مع تعرق وضيق تنفس) ليقوم المساعد بترشيح البروتوكولات الأقرب من المرجع.</div>`;
+    return;
+  }
+
+  if(!matches.length){
+    out.innerHTML = `<div class="ai-box">لم يتم العثور على تطابق مباشر مع وصف الحالة في قاعدة البيانات المحملة. جرّب كلمات أدق مثل: <b>صدر، تنفس، نزيف، صدمة، توقف قلب، سكر</b>.</div>`;
+    return;
+  }
+
+  const top = matches[0];
+  const topInd = plainText(top.protocol.indications) || plainText(top.protocol.assessment) || 'راجع تفاصيل البروتوكول الكامل';
+  out.innerHTML = `
+    <div class="ai-box">
+      <strong>الحالة المرشحة الأبرز (مقترح مرجعي أولي):</strong>
+      <div>• <b>${esc(top.title)}</b> ${top.page ? `(ص ${esc(top.page)})` : ''}</div>
+      <div style="margin-top:4px;color:var(--muted);">مؤشر التقييم: ${esc(topInd.slice(0, 180))}${topInd.length>180?'...':''}</div>
+    </div>
+    ${matches.map((m, idx) => `
+      <div class="match-card">
+        <div class="match-card-top">
+          <span>${idx + 1}. ${esc(m.title)}</span>
+          <span class="match-score">${m.page ? 'ص ' + esc(m.page) : 'مرجع'}</span>
+        </div>
+        <div style="margin-top:6px;">
+          <button type="button" class="ai-mini-btn" onclick="openMatchedProtocol('${esc(m.protocol.id)}')">فتح البروتوكول</button>
+        </div>
+      </div>`).join('')}`;
+}
+
+function openMatchedProtocol(id){
+  closeAiModal();
+  switchView('protocols');
+  openProtocol(id);
+}
+
+function toggleVoiceRecognition(){
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('voiceMicBtn');
+  if(!SpeechRec){
+    alert('المتصفح الحالي لا يدعم الإدخال الصوتي المباشر؛ يمكنك كتابة وصف الحالة في المربع النصي.');
+    return;
+  }
+  if(isRecognizing && recognitionInstance){
+    recognitionInstance.stop();
+    return;
+  }
+  recognitionInstance = new SpeechRec();
+  recognitionInstance.lang = currentLang === 'ar' ? 'ar-OM' : 'en-US';
+  recognitionInstance.interimResults = false;
+  recognitionInstance.maxAlternatives = 1;
+
+  recognitionInstance.onstart = () => {
+    isRecognizing = true;
+    if(btn){ btn.classList.add('listening'); btn.textContent = '⏹ إيقاف الاستماع...'; }
+  };
+  recognitionInstance.onresult = (event) => {
+    const transcript = event.results?.[0]?.[0]?.transcript || '';
+    const ta = document.getElementById('voiceCaseInput');
+    if(ta){
+      ta.value = (ta.value ? ta.value + ' ' : '') + transcript;
+      lastVoiceInput = ta.value;
+    }
+    runCaseEvaluation();
+  };
+  recognitionInstance.onend = () => {
+    isRecognizing = false;
+    if(btn){ btn.classList.remove('listening'); btn.textContent = '🎤 تحدث عن الحالة'; }
+  };
+  recognitionInstance.onerror = () => {
+    isRecognizing = false;
+    if(btn){ btn.classList.remove('listening'); btn.textContent = '🎤 تحدث عن الحالة'; }
+  };
+  recognitionInstance.start();
+}
+
 function getActiveContextRecord(){
   if(activeView === 'protocols' && currentProtocolId && DB.protocols[currentProtocolId]){
     return { kind: 'protocol', item: DB.protocols[currentProtocolId], title: textOf(DB.protocols[currentProtocolId], 'title_ar', 'title_en', currentProtocolId) };
@@ -918,21 +1083,24 @@ function getActiveContextRecord(){
   return null;
 }
 
+function buildVoiceTabHTML(){
+  return `
+    <div class="ai-box">
+      <strong>تقييم مبدئي وترشيح بروتوكول بالصوت أو النص</strong>
+      <div class="voice-controls" style="margin-top:8px;">
+        <button type="button" id="voiceMicBtn" class="voice-btn" onclick="toggleVoiceRecognition()">🎤 تحدث عن الحالة</button>
+        <button type="button" class="voice-btn" onclick="runCaseEvaluation()">⚡ تقييم الحالة الآن</button>
+      </div>
+      <textarea id="voiceCaseInput" class="voice-textarea" style="margin-top:10px;" placeholder="مثال: مصاب يعاني من ألم شديد في الصدر وضيق تنفس وتعرق..."> ${esc(lastVoiceInput)}</textarea>
+    </div>
+    <div id="voiceMatchResults"></div>
+    <div class="ai-disclaimer">تنبيه مرجعي: التقييم والترشيح الصوتي يستندان إلى الكلمات والأعراض المذكورة ومطابقتها مع البروتوكولات المحملة، ولا يُغنيان عن الفحص السريري أو التوجيه الطبي المعتمد.</div>`;
+}
+
 function buildSummaryHTML(){
   const ctx = getActiveContextRecord();
   if(!ctx){
-    const pCount = Object.keys(DB.protocols).length;
-    const dCount = Object.keys(DB.drugs).length;
-    const sCount = Object.keys(DB.skills).length;
-    return `
-      <div class="ai-box">
-        <strong>ملخص قاعدة بيانات المرجع (CDAA EMS V6)</strong>
-        <div>• عدد البروتوكولات المحملة: <b>${pCount}</b></div>
-        <div>• عدد الأدوية المحملة: <b>${dCount}</b></div>
-        <div>• عدد المهارات المحملة: <b>${sCount}</b></div>
-        <div>• عدد الخوارزميات السريرية: <b>${ALGS.length}</b></div>
-        <div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة ثم اضغط «المساعد الذكي» للحصول على تلخيص فوري ومراجعة كاملة لحقوله.</div>
-      </div>`;
+    return `<div class="ai-box"><strong>ملخص المرجع (CDAA EMS V6)</strong><div>• البروتوكولات: <b>${Object.keys(DB.protocols).length}</b> · الأدوية: <b>${Object.keys(DB.drugs).length}</b> · المهارات: <b>${Object.keys(DB.skills).length}</b> · الخوارزميات: <b>${ALGS.length}</b></div><div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة لعرض تلخيصه ومراجعته.</div></div>`;
   }
   const item = ctx.item;
   const pg = pgText(item) || 'غير محدد';
@@ -941,65 +1109,63 @@ function buildSummaryHTML(){
     const indText = plainText(item.indications) || 'غير محدد';
     const medText = plainText(item.medications) || 'غير محدد';
     return `
-      <div class="ai-box"><strong>العنوان والصفحة</strong><div>${esc(ctx.title)} — <b>ص ${esc(pg)}</b> (${esc(currentProvider)})</div></div>
+      <div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)} (${esc(currentProvider)})</strong></div>
       <div class="ai-box"><strong>دواعي الاستخدام</strong><div>${esc(indText.slice(0, 260))}${indText.length>260?'...':''}</div></div>
-      <div class="ai-box"><strong>أبرز التدخلات (${esc(currentProvider)})</strong><div>${esc(ivText.slice(0, 320))}${ivText.length>320?'...':''}</div></div>
-      <div class="ai-box"><strong>الأدوية المرتبطة</strong><div>${esc(medText.slice(0, 220))}${medText.length>220?'...':''}</div></div>`;
+      <div class="ai-box"><strong>التدخلات (${esc(currentProvider)})</strong><div>${esc(ivText.slice(0, 320))}${ivText.length>320?'...':''}</div></div>
+      <div class="ai-box"><strong>الأدوية</strong><div>${esc(medText.slice(0, 220))}${medText.length>220?'...':''}</div></div>`;
   }
   const fields = Object.entries(item)
     .filter(([k]) => !['id','generic_name_ar','generic_name_en','title_ar','title_en'].includes(k))
     .map(([k,v]) => `<div>• <b>${esc(prettyKey(k))}:</b> ${esc(plainText(v).slice(0, 180))}</div>`).join('');
-  return `
-    <div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)}</strong>${fields || '<div>لا توجد تفاصيل نصية إضافية.</div>'}</div>`;
+  return `<div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)}</strong>${fields || '<div>لا توجد تفاصيل نصية إضافية.</div>'}</div>`;
 }
 
 function buildReviewHTML(){
   const ctx = getActiveContextRecord();
   if(!ctx){
-    const missingPgProtocols = Object.values(DB.protocols).filter(p => !pgText(p)).length;
-    const missingPgDrugs = Object.values(DB.drugs).filter(d => !pgText(d)).length;
-    const missingPgSkills = Object.values(DB.skills).filter(s => !pgText(s)).length;
-    return `
-      <div class="ai-box">
-        <strong>مراجعة شاملة لجودة بيانات المرجع</strong>
-        <div>• البروتوكولات بدون رقم صفحة: <span class="${missingPgProtocols?'ai-check-warn':'ai-check-ok'}">${missingPgProtocols}</span></div>
-        <div>• الأدوية بدون رقم صفحة: <span class="${missingPgDrugs?'ai-check-warn':'ai-check-ok'}">${missingPgDrugs}</span></div>
-        <div>• المهارات بدون رقم صفحة: <span class="${missingPgSkills?'ai-check-warn':'ai-check-ok'}">${missingPgSkills}</span></div>
-      </div>`;
+    const mP = Object.values(DB.protocols).filter(p => !pgText(p)).length;
+    const mD = Object.values(DB.drugs).filter(d => !pgText(d)).length;
+    const mS = Object.values(DB.skills).filter(s => !pgText(s)).length;
+    return `<div class="ai-box"><strong>مراجعة أرقام الصفحات في البيانات</strong><div>• بروتوكولات بدون صفحة: <span class="${mP?'ai-check-warn':'ai-check-ok'}">${mP}</span></div><div>• أدوية بدون صفحة: <span class="${mD?'ai-check-warn':'ai-check-ok'}">${mD}</span></div><div>• مهارات بدون صفحة: <span class="${mS?'ai-check-warn':'ai-check-ok'}">${mS}</span></div></div>`;
   }
   const item = ctx.item;
-  const checks = [];
-  checks.push({ label: 'رقم الصفحة (Printed / PDF)', ok: Boolean(pgText(item)), note: pgText(item) || 'ينقص رقم الصفحة' });
+  const checks = [{ label: 'رقم الصفحة', ok: Boolean(pgText(item)), note: pgText(item) || 'ينقص رقم الصفحة' }];
   if(ctx.kind === 'protocol'){
-    checks.push({ label: 'دواعي الاستخدام (Indications)', ok: Boolean(plainText(item.indications)), note: plainText(item.indications) ? 'متوفر' : 'غير مذكور' });
-    checks.push({ label: 'التقييم (Assessment)', ok: Boolean(plainText(item.assessment)), note: plainText(item.assessment) ? 'متوفر' : 'غير مذكور' });
+    checks.push({ label: 'دواعي الاستخدام', ok: Boolean(plainText(item.indications)), note: plainText(item.indications) ? 'متوفر' : 'غير مذكور' });
+    checks.push({ label: 'التقييم', ok: Boolean(plainText(item.assessment)), note: plainText(item.assessment) ? 'متوفر' : 'غير مذكور' });
     checks.push({ label: `التدخلات (${currentProvider})`, ok: Boolean(plainText((item.interventions || {})[currentProvider])), note: plainText((item.interventions || {})[currentProvider]) ? 'متوفر' : 'غير متوفر لهذا المستوى' });
-    checks.push({ label: 'الأدوية (Medications)', ok: Boolean(plainText(item.medications)), note: plainText(item.medications) ? 'متوفر' : 'غير مذكور' });
+    checks.push({ label: 'الأدوية', ok: Boolean(plainText(item.medications)), note: plainText(item.medications) ? 'متوفر' : 'غير مذكور' });
   }
-  return `
-    <div class="ai-box">
-      <strong>مراجعة سجل: ${esc(ctx.title)}</strong>
-      ${checks.map(c => `<div style="margin-top:6px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} <b>${esc(c.label)}:</b> ${esc(c.note)}</div>`).join('')}
-    </div>`;
+  return `<div class="ai-box"><strong>مراجعة: ${esc(ctx.title)}</strong>${checks.map(c => `<div style="margin-top:6px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} <b>${esc(c.label)}:</b> ${esc(c.note)}</div>`).join('')}</div>`;
 }
 
 function renderAiContent(){
   const body = document.getElementById('aiBody');
   if(!body) return;
-  body.innerHTML = aiCurrentTab === 'summary' ? buildSummaryHTML() : buildReviewHTML();
+  if(aiCurrentTab === 'voice'){
+    body.innerHTML = buildVoiceTabHTML();
+    if(lastVoiceInput.trim()) runCaseEvaluation();
+  } else if(aiCurrentTab === 'summary'){
+    body.innerHTML = buildSummaryHTML();
+  } else {
+    body.innerHTML = buildReviewHTML();
+  }
 }
 function openAiModal(tab){
   if(tab) aiCurrentTab = tab;
+  document.getElementById('aiTabVoice').classList.toggle('active', aiCurrentTab === 'voice');
   document.getElementById('aiTabSummary').classList.toggle('active', aiCurrentTab === 'summary');
   document.getElementById('aiTabReview').classList.toggle('active', aiCurrentTab === 'review');
   renderAiContent();
   document.getElementById('aiModal').classList.remove('hidden');
 }
 function closeAiModal(){
+  if(isRecognizing && recognitionInstance) recognitionInstance.stop();
   document.getElementById('aiModal').classList.add('hidden');
 }
 function setAiTab(tab){
   aiCurrentTab = tab;
+  document.getElementById('aiTabVoice').classList.toggle('active', tab === 'voice');
   document.getElementById('aiTabSummary').classList.toggle('active', tab === 'summary');
   document.getElementById('aiTabReview').classList.toggle('active', tab === 'review');
   renderAiContent();
@@ -1016,7 +1182,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
   });
-  document.getElementById('aiAssistantBtn').textContent = currentLang === 'ar' ? '🤖 المساعد' : '🤖 AI';
+  document.getElementById('aiAssistantBtn').textContent = currentLang === 'ar' ? '🎤 المساعد' : '🎤 Voice';
   document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
   document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? (currentLang==='ar'?'فاتح':'Light') : (currentLang==='ar'?'داكن':'Dark');
   renderActiveView();
@@ -1182,80 +1348,23 @@ function renderSkillDetail(id){
   </div>`;
 }
 
+/* خوارزميات كاملة مع مخططات HD للخوارزميات الأساسية وصفحة الكتاب الأصلية لجميع الخوارزميات */
 const ALGO_FLOWS = {
-  '123': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 122 · PDF Page 123</span>
-      <div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box critical"><h4>1. Start High-Quality CPR Immediately</h4><ul><li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li><li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li></ul></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box"><h4>2. Rhythm Shockable? (VF / pVT)</h4></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">YES — SHOCKABLE</span><div class="flow-box critical"><h4>Shock &amp; Resume CPR (2 min)</h4><ul><li>Biphasic 120–200J • CPR 2 min • IV/IO access</li><li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li><li><strong>Amiodarone</strong> 300 mg IV/IO (repeat 150 mg)</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">NO — ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR (2 min)</h4><ul><li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li><li>CPR 2 min • IV/IO • Treat H's &amp; T's</li></ul></div></div>
-      </div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box success"><h4>ROSC Achieved</h4><p>Post-Resuscitative Care — Printed Page 137 (PDF 138)</p></div>
-    </div>`,
-  '125': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 124 · PDF Page 125</span>
-      <div class="flow-box start"><h4>PEDIATRIC BLS ALGORITHM (SINGLE RESCUER)</h4><p>Scene Safety • Tap &amp; Shout • Check Breathing &amp; Pulse (≤10 sec)</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • Use AED/Defibrillator</li></ul></div></div>
-      </div>
-    </div>`,
-  '127': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 126 · PDF Page 127</span>
-      <div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST ALGORITHM</h4><p>High-Quality CPR • Oxygen • Airway • Monitor/AED</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 J/kg → 4 J/kg → ≥4 J/kg</h4><ul><li>Resume CPR 2 min • <strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Amiodarone</strong> 5 mg/kg IV/IO bolus</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min • Treat H's &amp; T's</li></ul></div></div>
-      </div>
-    </div>`,
-  '129': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 128 · PDF Page 129</span>
-      <div class="flow-box start"><h4>ADULT BRADYCARDIA ALGORITHM</h4><p>Assess ABCs • O2 • ECG Monitor • IV Access</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Immediate Treatment</h4><ul><li><strong>Atropine 1 mg</strong> IV q3–5min (Max 3 mg)</li><li>Or <strong>TCP</strong> / <strong>Epinephrine</strong> 2–10 mcg/min</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals • Consult Medical Direction</li></ul></div></div>
-      </div>
-    </div>`,
-  '131': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 130 · PDF Page 131</span>
-      <div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • Cardiac Monitor</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">HR &lt;60 w/ POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Atropine</strong> 0.02 mg/kg IV/IO if indicated</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation • Monitor</li></ul></div></div>
-      </div>
-    </div>`,
-  '134': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 133 · PDF Page 134</span>
-      <div class="flow-box start"><h4>ADULT TACHYCARDIA WITH A PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Management</h4><ul><li>Narrow regular: Vagal → <strong>Adenosine</strong> 6 mg IV (then 12 mg)</li></ul></div></div>
-      </div>
-    </div>`,
-  '138': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 137 · PDF Page 138</span>
-      <div class="flow-box start"><h4>ADULT POST-RESUSCITATIVE CARE (ROSC)</h4><p>Optimize Oxygenation, Ventilation &amp; Perfusion</p></div>
-      <div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Targeted temperature &amp; rapid transport</li></ul></div>
-    </div>`,
-  '179': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 178 · PDF Page 179</span>
-      <div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Assessment • Control Life-Threatening Hemorrhage</p></div>
-      <div class="flow-box critical"><h4>Simultaneous Trauma Resuscitation</h4><ul><li>Hemorrhage control • Airway &amp; decompression if indicated</li><li>CPR + resuscitation • Expedited transport</li></ul></div>
-    </div>`
+  '123': `<div class="flow-container"><span class="flow-header-page">Printed Page 122 · PDF Page 123</span><div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-arrow"></div><div class="flow-box critical"><h4>1. Start High-Quality CPR</h4><ul><li>5–6 cm depth, 100–120/min, full recoil, minimal interruptions</li><li>O2 • Attach Defibrillator/AED</li></ul></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock &amp; CPR 2 min</h4><ul><li>Biphasic 120–200J • IV/IO</li><li>Epinephrine 1 mg IV/IO q3–5min (after 2nd shock)</li><li>Amiodarone 300 mg (then 150 mg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR 2 min</h4><ul><li>Epinephrine 1 mg IV/IO q3–5min</li><li>Treat H's &amp; T's</li></ul></div></div></div></div>`,
+  '125': `<div class="flow-container"><span class="flow-header-page">Printed Page 124 · PDF Page 125</span><div class="flow-box start"><h4>PEDIATRIC BLS (SINGLE RESCUER)</h4><p>Scene Safety • Check Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • AED</li></ul></div></div></div></div>`,
+  '127': `<div class="flow-container"><span class="flow-header-page">Printed Page 126 · PDF Page 127</span><div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST</h4><p>High-Quality CPR • O2 • Airway • Monitor/AED</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 → 4 → ≥4 J/kg</h4><ul><li>CPR 2 min • Epinephrine 0.01 mg/kg IV/IO q3–5min</li><li>Amiodarone 5 mg/kg IV/IO</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li>Epinephrine 0.01 mg/kg IV/IO q3–5min • H's &amp; T's</li></ul></div></div></div></div>`,
+  '129': `<div class="flow-container"><span class="flow-header-page">Printed Page 128 · PDF Page 129</span><div class="flow-box start"><h4>ADULT BRADYCARDIA</h4><p>ABCs • O2 • ECG • IV Access</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Treat Immediately</h4><ul><li>Atropine 1 mg IV q3–5min (Max 3 mg)</li><li>Or TCP / Epinephrine 2–10 mcg/min</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals</li></ul></div></div></div></div>`,
+  '131': `<div class="flow-container"><span class="flow-header-page">Printed Page 130 · PDF Page 131</span><div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA</h4><p>Airway &amp; Ventilation • O2 • Monitor</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">HR &lt;60 POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li>Epinephrine 0.01 mg/kg IV/IO q3–5min</li><li>Atropine 0.02 mg/kg IV/IO if indicated</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation</li></ul></div></div></div></div>`,
+  '134': `<div class="flow-container"><span class="flow-header-page">Printed Page 133 · PDF Page 134</span><div class="flow-box start"><h4>ADULT TACHYCARDIA WITH PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Therapy</h4><ul><li>Narrow regular: Vagal → Adenosine 6 mg (then 12 mg)</li></ul></div></div></div></div>`,
+  '136': `<div class="flow-container"><span class="flow-header-page">Printed Page 135 · PDF Page 136</span><div class="flow-box start"><h4>PEDIATRIC TACHYCARDIA WITH PULSE</h4><p>ABCs • O2 • Monitor • Evaluate Perfusion</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Cardioversion / Pacing</h4><ul><li>Synchronized cardioversion 0.5–1 J/kg (then 2 J/kg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Vagal / Adenosine</h4><ul><li>Adenosine 0.1 mg/kg rapid IV/IO (Max 6 mg; 2nd dose 0.2 mg/kg Max 12 mg)</li></ul></div></div></div></div>`,
+  '138': `<div class="flow-container"><span class="flow-header-page">Printed Page 137 · PDF Page 138</span><div class="flow-box start"><h4>ADULT POST-ROSC CARE</h4><p>Ventilation, Oxygenation &amp; Hemodynamics</p></div><div class="flow-box success"><h4>Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Rapid transport</li></ul></div></div>`,
+  '140': `<div class="flow-container"><span class="flow-header-page">Printed Page 139 · PDF Page 140</span><div class="flow-box start"><h4>PEDIATRIC POST-ROSC CARE</h4><p>Maintain Oxygenation, Ventilation &amp; Perfusion</p></div><div class="flow-box success"><h4>Priorities</h4><ul><li>Avoid hypoxia &amp; hyperventilation • Correct hypoglycemia</li><li>Treat shock/hypotension • Rapid transport</li></ul></div></div>`,
+  '93': `<div class="flow-container"><span class="flow-header-page">Printed Page 92 · PDF Page 93</span><div class="flow-box start"><h4>SHOCK MANAGEMENT OVERVIEW</h4><p>Hypovolemic • Cardiogenic • Obstructive • Distributive</p></div><div class="flow-box warning"><h4>Core Field Actions</h4><ul><li>O2 • Vascular access (IV/IO) • Control bleeding</li><li>Fluid bolus per protocol • Vasopressors/inotropes as indicated</li></ul></div></div>`,
+  '101': `<div class="flow-container"><span class="flow-header-page">Printed Page 100 · PDF Page 101</span><div class="flow-box start"><h4>TOURNIQUET &amp; HEMOSTATIC AGENT FLOW</h4><p>Life-Threatening Extremity / Junctional Hemorrhage</p></div><div class="flow-box critical"><h4>Decision Steps</h4><ul><li>Direct pressure → Apply Tourniquet proximal to bleeding if uncontrolled</li><li>Use hemostatic dressing for wound packing where indicated</li></ul></div></div>`,
+  '179': `<div class="flow-container"><span class="flow-header-page">Printed Page 178 · PDF Page 179</span><div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Trauma Assessment &amp; Bleeding Control</p></div><div class="flow-box critical"><h4>Immediate Actions</h4><ul><li>Control hemorrhage • Airway &amp; decompression if indicated</li><li>CPR + volume resuscitation • Expedited transport</li></ul></div></div>`,
+  '207': `<div class="flow-container"><span class="flow-header-page">Printed Page 206 · PDF Page 207</span><div class="flow-box start"><h4>NATIONAL FIELD TRIAGE GUIDELINE</h4><p>Injury Severity &amp; Transport Destination Decision</p></div><div class="flow-box warning"><h4>Steps 1–4</h4><ul><li>Vital signs &amp; GCS • Anatomy of injury • Mechanism • Special patients</li></ul></div></div>`,
+  '213': `<div class="flow-container"><span class="flow-header-page">Printed Page 212 · PDF Page 213</span><div class="flow-box start"><h4>ADULT MCI TRIAGE (START)</h4><p>RPM: Respirations • Perfusion • Mental Status</p></div><div class="flow-box critical"><h4>Categories</h4><ul><li>Red (Immediate) • Yellow (Delayed) • Green (Minor) • Black (Deceased/Expectant)</li></ul></div></div>`,
+  '214': `<div class="flow-container"><span class="flow-header-page">Printed Page 213 · PDF Page 214</span><div class="flow-box start"><h4>PEDIATRIC MCI TRIAGE</h4><p>JumpSTART / Pediatric Triage Principles</p></div><div class="flow-box warning"><h4>Key Steps</h4><ul><li>Assess walking/breathing/pulse/mental status • Tag &amp; prioritize transport</li></ul></div></div>`
 };
 
 const ALGS = [
@@ -1310,7 +1419,7 @@ function renderAlgorithms(){
       <span class="algo-page-tag">${ar?'ص '+a.printed+' · PDF '+a.pdf:'p. '+a.printed+' · PDF '+a.pdf}</span></button>`;
   };
   document.getElementById('algorithmsList').innerHTML=
-    `<p class="algo-hint">${ar?'كل بطاقة توضح رقم الصفحة المطبوعة ورقم صفحة PDF. اضغط لعرض المخطط التفاعلي عالي الدقة أو صورة الكتاب الأصلية.':'Each card displays the printed page and PDF page number. Tap to view HD flowcharts or the original manual page.'}</p>`+
+    `<p class="algo-hint">${ar?'جميع الخوارزميات الـ 15 مفعلة مع أرقام الصفحات؛ اضغط أي خوارزمية لعرض المخطط التفاعلي أو التبديل لصفحة الكتاب الأصلية مع التكبير.':'All 15 algorithms are active with page numbers; tap any algorithm to view its flowchart or switch to the original zoomed manual page.'}</p>`+
     ALG_GROUPS.map(([g,a1,e1])=>{
       const items=ALGS.filter(x=>x.g===g); if(!items.length) return '';
       return `<h3 class="algo-group">${esc(ar?a1:e1)} <span>${items.length}</span></h3><div class="algo-grid">${items.map(card).join('')}</div>`;
@@ -1517,7 +1626,7 @@ function openSearchResult(type,id){
   if(type==='skill'){switchView('skills');openSkill(id);}
 }
 
-document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('summary'));
+document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('voice'));
 document.getElementById('langToggle').addEventListener('click',()=>{
   currentLang=currentLang==='ar'?'en':'ar';
   localStorage.setItem('lang',currentLang);
