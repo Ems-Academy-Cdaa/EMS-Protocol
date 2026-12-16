@@ -14,21 +14,20 @@
   <style>
     :root{
       --reader-scale:1;
-      --navy:#06275b;
-      --navy-2:#031b46;
-      --teal:#0757b8;
+      --navy:#123B5D;
+      --navy-2:#0B263D;
+      --teal:#087E8B;
       --teal-soft:#E8F5F5;
       --gold:#D5AE67;
-      --red:#e20d25;
-      --bg:#dce9fb;
-      --surface:#f8fbff;
-      --surface-2:#eaf2ff;
-      --text:#071b3d;
-      --muted:#536987;
-      --border:#c6d8f2;
+      --bg:#F4F7F9;
+      --surface:#FFFFFF;
+      --surface-2:#EEF3F6;
+      --text:#162632;
+      --muted:#5A6D7C;
+      --border:#DCE5EC;
       --danger:#B84242;
       --success:#18845B;
-      --shadow:0 7px 18px rgba(3,27,70,.16);
+      --shadow:0 10px 30px rgba(12,35,55,.07);
       --radius:20px;
       --header-height:66px;
     }
@@ -39,7 +38,6 @@
       --teal:#43B9C0;
       --teal-soft:#173A40;
       --gold:#D5AE67;
-      --red:#F16B75;
       --bg:#0C1822;
       --surface:#142532;
       --surface-2:#1A303F;
@@ -54,15 +52,12 @@
     html{scroll-behavior:smooth}
     body{
       margin:0;
-      background:linear-gradient(180deg,#d9e8fb 0%,#eef5ff 52%,#d9e8fb 100%);
+      background:var(--bg);
       color:var(--text);
       font-family:"Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif;
       font-size:calc(16px * var(--reader-scale,1));
       line-height:1.65;
       min-height:100vh;
-    }
-    [data-theme="dark"] body{
-      background:linear-gradient(180deg,#09131c 0%,#0c1822 55%,#09131c 100%);
     }
     body[dir="ltr"]{font-family:"Inter","Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif}
     button,input,select{font:inherit}
@@ -71,23 +66,23 @@
 
     .app-header{
       position:sticky;top:0;z-index:50;
-      background:linear-gradient(110deg,#031943,#073a83);
+      background:linear-gradient(120deg,var(--navy-2),var(--navy));
       color:#fff;
-      box-shadow:0 5px 22px rgba(8,35,55,.18);
+      box-shadow:0 6px 24px rgba(8,35,55,.16);
     }
     .header-inner{
       max-width:1180px;margin:auto;min-height:var(--header-height);
-      padding:8px 15px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;
     }
     .brand{display:flex;align-items:center;gap:12px;min-width:0}
     .brand-mark{
-      width:44px;height:44px;border-radius:50%;
-      background:transparent;color:#fff;border:2px solid #d9eaff;
-      display:grid;place-items:center;font-family:Inter,Arial,sans-serif;
-      font-size:12px;font-weight:900;letter-spacing:.6px;flex:none;
+      width:42px;height:42px;border-radius:13px;
+      background:linear-gradient(135deg,var(--gold),#b88d42);
+      color:var(--navy-2);display:grid;place-items:center;font-family:Inter,Arial,sans-serif;
+      font-weight:800;font-size:13px;letter-spacing:.4px;flex:none;
     }
-    .brand-name{font-size:20px;font-weight:900;line-height:1.2}
-    .brand-sub{font-size:10px;color:rgba(255,255,255,.76);margin-top:2px}
+    .brand-name{font-weight:800;font-size:16px;line-height:1.2}
+    .brand-sub{font-size:11px;color:rgba(255,255,255,.76);margin-top:2px}
     .header-actions{display:flex;align-items:center;gap:8px;flex:none}
     .header-btn{
       border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);
@@ -95,58 +90,27 @@
     }
     .header-btn:hover{background:rgba(255,255,255,.22)}
     .version{
-      font-size:11px;color:#fff;background:rgba(226,13,37,.22);
-      border:1px solid rgba(255,255,255,.3);padding:5px 9px;border-radius:30px;
-      white-space:nowrap;font-weight:800;
+      font-size:11px;color:var(--gold);background:rgba(213,174,103,.14);
+      border:1px solid rgba(213,174,103,.35);padding:5px 9px;border-radius:30px;white-space:nowrap;
     }
 
-    .page-shell{max-width:560px;margin:0 auto;padding:8px 10px 108px}
-    @media(min-width:600px){.page-shell{padding-top:15px}}
+    .page-shell{max-width:1180px;margin:auto;padding:18px 16px 104px}
+    .welcome{
+      background:linear-gradient(135deg,var(--navy-2),var(--navy) 65%,#0c5b66);
+      color:#fff;border-radius:24px;padding:24px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .welcome h1{margin:0 0 6px;font-size:clamp(22px,3vw,30px);font-weight:800}
+    .welcome p{margin:0;color:rgba(255,255,255,.84);max-width:680px;font-size:14px}
 
-    .reference-hero{
-      position:relative;overflow:hidden;border-radius:22px;margin:0 -2px 12px;
-      padding:22px 15px 13px;min-height:225px;
-      background:radial-gradient(ellipse at 18% 5%,rgba(29,111,207,.65),transparent 44%),
-                 linear-gradient(145deg,#041c4d 0%,#073c83 62%,#0b5fa5 100%);
-      box-shadow:0 8px 20px rgba(0,24,65,.22);border:1px solid rgba(255,255,255,.18);color:#fff;
-    }
-    @media(min-width:600px){.reference-hero{min-height:245px;padding:25px}}
-    .reference-hero:before{
-      content:"";position:absolute;inset:0;
-      background:linear-gradient(145deg,transparent 48%,rgba(115,179,255,.14) 49%,transparent 51%);
-      pointer-events:none;
-    }
-    .reference-hero:after{
-      content:"";position:absolute;inset-inline-end:12px;bottom:0;width:46%;height:62px;
-      background:linear-gradient(0deg,rgba(8,25,60,.55),transparent);
-      clip-path:polygon(0 100%,0 70%,12% 70%,12% 35%,20% 35%,20% 65%,29% 65%,29% 20%,39% 20%,39% 57%,50% 57%,50% 0,61% 0,61% 58%,75% 58%,75% 28%,84% 28%,84% 100%);
-      opacity:.7;pointer-events:none;
-    }
-    .hero-brand-row{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
-    .medical-star{
-      width:66px;height:66px;display:grid;place-items:center;color:#fff;
-      font-size:54px;text-shadow:0 2px 9px #69a9ff;flex:none;
-    }
-    .hero-brand-copy{min-width:0}
-    .hero-title-line{display:flex;align-items:center;gap:10px}
-    .hero-title-line h1{font:900 clamp(25px,7vw,35px)/1 Inter,Arial,sans-serif;margin:0;color:#fff;letter-spacing:-.8px}
-    .hero-v6{background:#e20d25;color:#fff;border-radius:10px;padding:5px 9px;font:900 16px Inter,sans-serif}
-    .hero-en{font:800 clamp(10px,2.8vw,14px)/1.4 Inter,sans-serif;color:#fff;margin-top:7px;white-space:nowrap}
-    .hero-ar{font-size:19px;font-weight:900;color:#fff;margin-top:5px}
-    .reference-hero>p{position:relative;z-index:2;font-size:13px;color:#e5efff;margin:11px 0 0;text-align:center}
-    .hero-cityline{position:relative;z-index:1;color:#8bbcff;opacity:.65;font-size:22px;letter-spacing:6px;margin-top:3px;text-align:center}
-
-    .search-wrap{position:relative;margin:11px 0 14px}
+    .search-wrap{position:relative;margin:16px 0 22px}
     .search-box{
       display:flex;align-items:center;gap:10px;background:var(--surface);
-      border:2px solid var(--border);border-radius:30px;padding:0 14px;
-      box-shadow:0 4px 12px rgba(5,39,91,.12);min-height:49px;
+      border:1px solid var(--border);border-radius:16px;padding:4px 14px;box-shadow:var(--shadow);
     }
-    .search-icon{font-size:24px;color:var(--navy)}
-    .search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 0;font-size:15px;min-height:45px}
+    .search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 4px;font-size:15px}
     .search-results{
       position:absolute;z-index:30;top:calc(100% + 8px);inset-inline:0;
-      background:var(--surface);border:1px solid var(--border);border-radius:15px;
+      background:var(--surface);border:1px solid var(--border);border-radius:16px;
       box-shadow:var(--shadow);max-height:360px;overflow:auto;display:none;
     }
     .search-results.show{display:block}
@@ -159,40 +123,29 @@
     .result-title{font-weight:700;font-size:14px}
     .result-meta{font-size:11px;color:var(--muted)}
 
-    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 3px 9px}
-    .section-heading h2{font-size:17px;margin:0;font-weight:900;color:var(--text)}
-
-    .home-grid.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+    .section-heading h2{margin:0;font-size:18px;font-weight:800}
+    .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(min-width:720px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
     .home-card{
-      position:relative;text-align:center;min-height:123px;padding:9px 5px 10px;
-      border-radius:15px;border:1px solid var(--border);
-      background:linear-gradient(155deg,var(--surface) 0%,var(--surface-2) 100%);
-      box-shadow:0 4px 9px rgba(4,36,86,.12);transition:.18s;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text);
+      border:1px solid var(--border);background:var(--surface);color:var(--text);
+      border-radius:var(--radius);padding:18px 16px;text-align:start;box-shadow:var(--shadow);
+      transition:transform .16s ease,border-color .16s ease;display:flex;flex-direction:column;gap:8px;
     }
-    @media(min-width:600px){.home-card{min-height:138px}.home-card h3{font-size:14px}}
-    @media(max-width:370px){.home-card{min-height:112px}.home-card h3{font-size:11px}.home-card p{font-size:10px}.hero-ar{font-size:17px}}
     .home-card:hover{transform:translateY(-2px);border-color:var(--teal)}
-    .home-card .card-icon{width:auto;height:43px;background:transparent;border:0;margin:0 0 4px;font-size:30px;display:grid;place-items:center}
-    .home-card h3{font-size:12px;line-height:1.35;font-weight:900;margin:0 0 1px}
-    .home-card p{font:700 11px/1.3 Inter,"Cairo",sans-serif;color:var(--muted);margin:0}
+    .card-icon{width:42px;height:42px;border-radius:13px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:20px;font-weight:800}
+    .home-card h3{margin:0;font-size:16px;font-weight:800}
+    .home-card p{margin:0;color:var(--muted);font-size:12px}
 
     .view{display:none;animation:fadeIn .2s ease}
     .view.active{display:block}
     @keyframes fadeIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-    .view-top{
-      display:flex;align-items:center;gap:12px;
-      background:linear-gradient(110deg,#031943,#073a83);color:#fff;
-      border-radius:0 0 17px 17px;margin:-8px -10px 14px;padding:14px 13px;min-height:64px;
-    }
-    .view-top h1{font-size:19px;margin:0;font-weight:800;color:#fff}
-    .view-top p{font-size:12px;color:rgba(255,255,255,.78);margin:2px 0 0}
-    .back-btn{
-      border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);
-      color:#fff;border-radius:12px;padding:8px 13px;font-weight:700;flex:none;
-    }
-    .detail-panel .back-btn{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+    .view-top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .view-top h1{margin:0;font-size:22px;font-weight:800}
+    .view-top p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .back-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:8px 14px;font-weight:700}
+    .back-btn:hover{background:var(--surface-2)}
 
     .list-search{margin:6px 0 14px}
     .list-search input{
@@ -202,25 +155,21 @@
     }
     .list-search input:focus{outline:2px solid var(--teal);outline-offset:1px}
 
-    .list-grid{display:grid;grid-template-columns:1fr;gap:8px}
+    .list-grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:720px){.list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .list-card{
-      background:linear-gradient(145deg,var(--surface),var(--surface-2));
-      border:1px solid var(--border);border-radius:16px;padding:13px;
-      cursor:pointer;transition:.18s;display:flex;align-items:center;gap:13px;
-      box-shadow:0 3px 9px rgba(3,31,78,.10);text-align:start;color:var(--text);width:100%;
+      border:1px solid var(--border);background:var(--surface);color:var(--text);
+      border-radius:16px;padding:14px 16px;text-align:start;display:flex;align-items:center;
+      justify-content:space-between;gap:12px;box-shadow:var(--shadow);
     }
-    .list-card:hover{border-color:var(--teal);transform:translateY(-2px)}
-    .list-icon{width:42px;height:42px;border-radius:14px;background:var(--surface-2);color:var(--teal);display:grid;place-items:center;font-size:20px;flex:none}
-    .list-main{min-width:0;flex:1}
-    .list-main strong{display:block;font-size:14px}
-    .list-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .list-card:hover{border-color:var(--teal)}
+    .list-main strong{display:block;font-size:15px}
+    .list-main small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
     .list-arrow{color:var(--muted);font-size:18px}
+    .group-title{margin:22px 0 10px;font-size:15px;font-weight:800;color:var(--teal);border-bottom:1px solid var(--border);padding-bottom:6px}
 
-    .group-title{font-size:15px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
-    .group-title:before{content:"";width:4px;height:19px;border-radius:5px;background:var(--gold)}
-
-    .detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
-    .detail-title{font-size:21px;font-weight:800;margin:10px 0 12px;line-height:1.4}
+    .detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .detail-title{margin:10px 0 12px;font-size:21px;font-weight:800;line-height:1.4}
     .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
     .meta-pill{background:var(--surface-2);border:1px solid var(--border);padding:5px 10px;border-radius:30px;font-size:11px;color:var(--muted);font-weight:700}
 
@@ -280,16 +229,13 @@
 
     .bottom-nav{
       position:fixed;z-index:40;bottom:0;inset-inline:0;
-      background:rgba(248,251,255,.97);border-top:1px solid var(--border);
-      box-shadow:0 -5px 18px rgba(4,31,76,.15);
-      padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-      backdrop-filter:blur(15px);display:flex;justify-content:center;
+      background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+      border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));
     }
-    [data-theme="dark"] .bottom-nav{background:rgba(20,37,50,.96)}
-    .nav-inner{width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-    .nav-item{border:0;background:transparent;color:var(--text);padding:4px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:800}
-    .nav-item .nav-icon{font-size:22px;line-height:1.2}
-    .nav-item.active{color:var(--teal);background:var(--surface-2)}
+    [data-theme="dark"] .bottom-nav{background:rgba(20,37,50,.94)}
+    .nav-inner{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .nav-item{border:0;background:transparent;color:var(--muted);padding:6px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700}
+    .nav-item.active{color:var(--teal);background:var(--teal-soft)}
 
     .algo-hint{color:var(--muted);font-size:13px;margin:4px 0 12px}
     .algo-group{margin:18px 2px 8px;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px}
@@ -346,7 +292,7 @@
     .ref-list{margin:0;padding-inline-start:20px;font-size:13px;line-height:1.8;color:var(--text);direction:ltr;text-align:left}
 
     .fab-recall{
-      position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:900;
+      position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:900;
       width:58px;height:58px;border-radius:50%;border:2px solid #D5AE67;
       background:linear-gradient(135deg,#0d7aa0,#123B5D);color:#fff;
       box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;flex-direction:column;
@@ -365,11 +311,11 @@
     .rc-tab{
       flex:1;white-space:nowrap;padding:10px 8px;border-radius:12px;
       border:1px solid var(--border);background:var(--surface);color:var(--text);
-      font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;
+      font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;
     }
     .rc-tab.active{background:#123B5D;color:#fff;border-color:#123B5D}
     .recall-body{flex:1;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 24px)}
-    .rc-progress{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px;gap:8px;flex-wrap:wrap}
+    .rc-progress{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
     .rc-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 16px;box-shadow:var(--shadow);text-align:center}
     .rc-count{font-size:12px;color:var(--muted)}
     .rc-name{font-size:22px;font-weight:800;margin:10px 0 4px;word-break:break-word}
@@ -416,22 +362,14 @@
 
   <main class="page-shell">
     <section id="view-home" class="view active">
-      <div class="welcome reference-hero">
-        <div class="hero-brand-row">
-          <div class="medical-star" aria-hidden="true">✚</div>
-          <div class="hero-brand-copy">
-            <div class="hero-title-line"><h1>CDAA EMS</h1><span class="hero-v6">V6</span></div>
-            <div class="hero-en">EMERGENCY MEDICAL REFERENCE</div>
-            <div class="hero-ar">المرجع الطبي الإسعافي</div>
-          </div>
-        </div>
+      <div class="welcome">
+        <h1>CDAA EMS</h1>
         <p data-i18n="welcomeText">مرجعك الإسعافي للوصول السريع إلى البروتوكولات والأدوية والمهارات.</p>
-        <div class="hero-cityline" aria-hidden="true">⌂　⌂　⌂　⌂　⌂　⌂　⌂</div>
       </div>
 
       <div class="search-wrap">
         <div class="search-box">
-          <span class="search-icon">⌕</span>
+          <span>⌕</span>
           <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن حالة أو دواء أو مهارة...">
         </div>
         <div id="searchResults" class="search-results" role="listbox"></div>
@@ -441,7 +379,7 @@
         <h2 data-i18n="quickAccess">الوصول السريع</h2>
       </div>
 
-      <div class="home-grid reference-grid">
+      <div class="home-grid">
         <button class="home-card" type="button" onclick="openProtocolSection('cardiac')"><div class="card-icon">❤️</div><h3>القلب والطوارئ</h3><p>Cardiac</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('medical')"><div class="card-icon">🩺</div><h3>الحالات الطبية</h3><p>Medical</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('trauma')"><div class="card-icon">🩹</div><h3>الإصابات</h3><p>Trauma</p></button>
@@ -585,10 +523,10 @@
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
-      <button class="nav-item" data-view="favorites" onclick="switchView('favorites')"><span class="nav-icon">☆</span><span>المفضلة</span></button>
-      <button class="nav-item" data-view="recent" onclick="switchView('recent')"><span class="nav-icon">◷</span><span>أخيرة</span></button>
-      <button class="nav-item" data-view="settings" onclick="switchView('settings')"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+      <button class="nav-item active" data-view="home" onclick="switchView('home')"><span>⌂</span><span>الرئيسية</span></button>
+      <button class="nav-item" data-view="favorites" onclick="switchView('favorites')"><span>☆</span><span>المفضلة</span></button>
+      <button class="nav-item" data-view="recent" onclick="switchView('recent')"><span>◷</span><span>أخيرة</span></button>
+      <button class="nav-item" data-view="settings" onclick="switchView('settings')"><span>⚙</span><span>الإعدادات</span></button>
     </div>
   </nav>
 
@@ -602,6 +540,8 @@ let currentProvider = 'Paramedic';
 let currentProtocolId = null;
 let currentDrugId = null;
 let currentSkillId = null;
+let currentAlgorithmId = null;
+let currentAlgorithmStep = 0;
 let activeView = 'home';
 let activeProtocolSection = 'all';
 
@@ -849,7 +789,6 @@ function renderProtocols(){
       <div class="list-grid">${protocols.map(p=>{
         const name=esc(textOf(p,'title_ar','title_en',p.name || p.id));
         return `<button class="list-card" type="button" onclick="openProtocol('${esc(p.id)}')">
-          <span class="list-icon">${esc(section.icon || '📋')}</span>
           <span class="list-main"><strong>${name}</strong><small>${esc(t('page'))}: ${esc(pgText(p)||'—')}</small></span>
           <span class="list-arrow">‹</span></button>`;
       }).join('')}</div>`;
@@ -897,7 +836,7 @@ function renderDrugsList(){
   container.innerHTML=`<div class="list-grid">${drugs.map(d=>{
     const name=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || d.id);
     return `<button class="list-card" onclick="openDrug('${esc(d.id)}')" type="button">
-      <span class="list-icon">💊</span><span class="list-main"><strong>${esc(name)}</strong>
+      <span class="list-main"><strong>${esc(name)}</strong>
       <small>${esc(d.class || d.drug_class || '')}${pgText(d)?' · '+esc(t('page'))+': '+esc(pgText(d)):''}</small></span>
       <span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
@@ -924,7 +863,7 @@ function renderSkills(){
   container.innerHTML=`<div class="list-grid">${skills.map(s=>{
     const title=textOf(s,'title_ar','title_en',s.title || s.name || s.id);
     return `<button class="list-card" onclick="openSkill('${esc(s.id)}')" type="button">
-      <span class="list-icon">🩺</span><span class="list-main"><strong>${esc(title)}</strong>
+      <span class="list-main"><strong>${esc(title)}</strong>
       <small>${esc(s.category || '')}${pgText(s)?' · '+esc(t('page'))+': '+esc(pgText(s)):''}</small></span><span class="list-arrow">‹</span></button>`;
   }).join('')}</div>`;
 }
@@ -1392,53 +1331,6 @@ const SKILL_FIELDS=[
   ['objectives','الأهداف','Objectives'],
   ['complications','المضاعفات','Complications']
 ];
-const PROTOCOL_CARDS=[
-  {
-    id:'start-triage',
-    ar:'فرز الحوادث الجماعية — البالغين (START)',
-    en:'Mass Casualty Triage — Adult (START)',
-    cat_ar:'الفرز والطوارئ الجماعية',
-    cat_en:'Triage & MCI',
-    summary_ar:'تقييم المشي أولاً ← التنفس (أقل/أعلى من 30/دقيقة أو إعادة فتح المجرى) ← النبض/إعادة الامتلاء الشعري (< 2 ثانية) ← الحالة الذهنية (أوامر بسيطة).',
-    summary_en:'Walking wounded first → Respirations (< or > 30/min or airway open) → Perfusion/radial pulse (< 2s cap refill) → Mental status (follow commands).',
-    page:'ص 212 (PDF 213)',
-    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','213'),120);}
-  },
-  {
-    id:'ped-zones',
-    ar:'الترميز اللوني للأطفال (3 إلى 36 كجم)',
-    en:'Pediatric Color Zones (3 to 36 kg)',
-    cat_ar:'ملحق الأطفال',
-    cat_en:'Pediatric Appendix',
-    summary_ar:'رمادي (3–5) · وردي (6–7) · أحمر (8–9) · بنفسجي (10–11) · أصفر (12–14) · أبيض (15–18) · أزرق (19–22) · برتقالي (23–29) · أخضر (30–36 كجم).',
-    summary_en:'Gray (3–5) · Pink (6–7) · Red (8–9) · Purple (10–11) · Yellow (12–14) · White (15–18) · Blue (19–22) · Orange (23–29) · Green (30–36 kg).',
-    page:'ص 343–347 (PDF 344–348)',
-    action:()=>{closeOvButton();setTimeout(()=>switchView('appendix'),120);}
-  },
-  {
-    id:'tca-flow',
-    ar:'توقف القلب الناتج عن الإصابة (TCA)',
-    en:'Traumatic Cardiac Arrest (TCA)',
-    cat_ar:'الإصابات والإنعاش',
-    cat_en:'Trauma & Resuscitation',
-    summary_ar:'التركيز على الأسباب القابلة للتصحيح: نقص الأكسجة، استرواح الصدر الضاغط، نقص الحجم/النزف الشديد، والاندحاس القلبي مع إنعاش قلبي رئوي عالي الجودة.',
-    summary_en:'Focus on reversible causes: hypoxia, tension pneumothorax, severe hypovolemia/hemorrhage, tamponade alongside high-quality CPR.',
-    page:'ص 178 (PDF 179)',
-    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','179'),120);}
-  },
-  {
-    id:'rosc-care',
-    ar:'الرعاية بعد عودة النبض (ROSC)',
-    en:'Post-Resuscitative Care',
-    cat_ar:'القلب والإنعاش',
-    cat_en:'Cardiac & Resuscitation',
-    summary_ar:'تجنب فرط التهوية (استهداف EtCO2 وSpO2 مناسبين)، مراقبة نظم القلب وضغط الدم، وتقييم الحالة العصبية وسكر الدم والنقل الموجه.',
-    summary_en:'Avoid hyperventilation, target appropriate oxygenation/ventilation, monitor rhythm and BP, check glucose/neuro status, and transport appropriately.',
-    page:'ص 137–139 (PDF 138–140)',
-    action:()=>{closeOvButton();setTimeout(()=>openImage('alg','138'),120);}
-  }
-];
-
 function fmtVal(v){
   if(v===undefined||v===null||v==='') return '';
   if(Array.isArray(v)) return v.map(fmtVal).filter(Boolean).join(' • ');
@@ -1447,11 +1339,7 @@ function fmtVal(v){
 }
 function rcKnown(){try{return JSON.parse(localStorage.getItem('recallKnown')||'{}');}catch(e){return {};}}
 function rcSave(k){try{localStorage.setItem('recallKnown',JSON.stringify(k));}catch(e){}}
-function rcDeck(tab){
-  if(tab==='skills') return Object.values(DB.skills);
-  if(tab==='protocols') return PROTOCOL_CARDS;
-  return Object.values(DB.drugs);
-}
+function rcDeck(tab){return Object.values(tab==='skills'?DB.skills:DB.drugs);}
 function rcShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function rcBuild(){
   const known=rcKnown()[RECALL.tab]||[];
@@ -1482,54 +1370,32 @@ function openRecall(){
 function rcTab(tab){RECALL.tab=tab;rcBuild();renderRecall();}
 function renderRecall(){
   const ar=currentLang==='ar';
-  const tabs=[
-    ['drugs','💊',ar?'الأدوية':'Drugs'],
-    ['skills','🛠️',ar?'المهارات':'Skills'],
-    ['protocols','📋',ar?'البروتوكولات':'Protocols'],
-    ['ref','⚡',ar?'جرعات سريعة':'Quick doses']
-  ];
+  const tabs=[['drugs','💊',ar?'الأدوية':'Drugs'],['skills','🛠️',ar?'المهارات':'Skills'],['ref','⚡',ar?'جرعات سريعة':'Quick doses']];
   document.getElementById('rcTabs').innerHTML=tabs.map(([k,ic,l])=>`<button type="button" class="rc-tab${RECALL.tab===k?' active':''}" onclick="rcTab('${k}')">${ic} ${esc(l)}</button>`).join('');
   const body=document.getElementById('rcBody');
   if(RECALL.tab==='ref') return renderRecallRef(body);
   const tab=RECALL.tab, deck=rcDeck(tab), known=(rcKnown()[tab]||[]).filter(id=>deck.some(x=>x.id===id));
   const card=RECALL.queue[RECALL.i];
   const head=`<div class="rc-progress"><span>${ar?'عرفتها':'Known'}: <b>${known.length}</b> / ${deck.length}</span><button type="button" class="rc-link" onclick="rcReset()">${ar?'إعادة ضبط':'Reset'}</button></div>`;
-  if(!deck.length){body.innerHTML=head+`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
   if(!card){
     body.innerHTML=head+`<div class="rc-card rc-done"><div class="rc-big">🎉</div><p>${ar?'أنهيت كل البطاقات غير المحفوظة. أعد الضبط للمراجعة من جديد.':'You finished all unlearned cards. Reset to review again.'}</p><button type="button" class="rc-btn" onclick="rcReset()">${ar?'ابدأ من جديد':'Start over'}</button></div>`;
     return;
   }
-
-  let name='', sub='', back='', hint='', fullBtn='';
-  if(tab==='drugs'){
-    name=textOf(card,'generic_name_ar','generic_name_en',card.generic_name||card.id);
-    sub=card.generic_name && name!==card.generic_name ? card.generic_name : '';
-    hint=ar?'تذكّر: الفئة، الاستطباب، الجرعة، الموانع.':'Recall: class, indication, dose, contraindications.';
-    fullBtn=`<button type="button" class="rc-link" onclick="rcOpenFullDrug('${esc(card.id)}')">${ar?'فتح الصفحة الكاملة':'Open full page'} ›</button>`;
-    if(RECALL.shown){
-      back=DRUG_FIELDS.map(([k,a,e])=>{const v=fmtVal(card[k]); return v?`<div class="rc-line"><strong>${esc(ar?a:e)}</strong><span>${esc(v)}</span></div>`:'';}).join('')
-        +(pgText(card)?`<div class="rc-line"><strong>${esc(ar?'الكتاب':'Book')}</strong><span>${esc(ar?'ص':'p.')} ${esc(pgText(card))}</span></div>`:'');
-    }
-  }else if(tab==='skills'){
-    name=ar?(card.title_ar||card.title_en):(card.title_en||card.title_ar);
-    sub=(ar?card.title_en:card.title_ar)||'';
-    hint=ar?'تذكّر: الاستطباب، الأهداف، المضاعفات.':'Recall: indications, objectives, complications.';
-    fullBtn=`<button type="button" class="rc-link" onclick="rcOpenFullSkill('${esc(card.id)}')">${ar?'فتح الصفحة الكاملة':'Open full page'} ›</button>`;
-    if(RECALL.shown){
-      back=SKILL_FIELDS.map(([k,a,e])=>{const v=fmtVal(card[k]); return v?`<div class="rc-line"><strong>${esc(ar?a:e)}</strong><span>${esc(v)}</span></div>`:'';}).join('')
-        +(pgText(card)?`<div class="rc-line"><strong>${esc(ar?'الكتاب':'Book')}</strong><span>${esc(ar?'ص':'p.')} ${esc(pgText(card))}</span></div>`:'');
-    }
-  }else{
-    name=ar?card.ar:card.en;
-    sub=ar?card.cat_ar:card.cat_en;
-    hint=ar?'تذكّر الخطوات الأساسية والمسار الميداني قبل كشف الملخص.':'Recall key field steps and pathway before revealing summary.';
-    fullBtn=`<button type="button" class="rc-link" onclick="rcRunProtocolAction('${esc(card.id)}')">${ar?'الانتقال للقسم أو الصفحة':'Go to section / page'} ›</button>`;
-    if(RECALL.shown){
-      back=`<div class="rc-line"><strong>${esc(ar?'الملخص العملي':'Key summary')}</strong><span>${esc(ar?card.summary_ar:card.summary_en)}</span></div>
-            <div class="rc-line"><strong>${esc(ar?'المرجع':'Reference')}</strong><span>${esc(card.page)}</span></div>`;
-    }
+  const name=tab==='drugs'
+    ? textOf(card,'generic_name_ar','generic_name_en',card.generic_name||card.id)
+    : (ar?(card.title_ar||card.title_en):(card.title_en||card.title_ar));
+  const sub=tab==='drugs'
+    ? (card.generic_name && name!==card.generic_name ? card.generic_name : '')
+    : ((ar?card.title_en:card.title_ar)||'');
+  const fields=tab==='drugs'?DRUG_FIELDS:SKILL_FIELDS;
+  let back='';
+  if(RECALL.shown){
+    back=fields.map(([k,a,e])=>{const v=fmtVal(card[k]); return v?`<div class="rc-line"><strong>${esc(ar?a:e)}</strong><span>${esc(v)}</span></div>`:'';}).join('')
+      +(pgText(card)?`<div class="rc-line"><strong>${esc(ar?'الكتاب':'Book')}</strong><span>${esc(ar?'ص':'p.')} ${esc(pgText(card))}</span></div>`:'');
   }
-
+  const hint=tab==='drugs'
+    ? (ar?'تذكّر: الفئة، الاستطباب، الجرعة، الموانع.':'Recall: class, indication, dose, contraindications.')
+    : (ar?'تذكّر: الاستطباب، الأهداف، المضاعفات.':'Recall: indications, objectives, complications.');
   body.innerHTML=head+`<div class="rc-card">
     <div class="rc-count">${RECALL.i+1} / ${RECALL.queue.length}</div>
     <div class="rc-name">${esc(name)}</div>
@@ -1539,7 +1405,7 @@ function renderRecall(){
         <button type="button" class="rc-btn ghost" onclick="rcAnswer(false)">↻ ${ar?'أعدها لاحقًا':'Again later'}</button>
         <button type="button" class="rc-btn" onclick="rcAnswer(true)">✓ ${ar?'عرفتها':'Got it'}</button>
       </div>
-      ${fullBtn}`
+      <button type="button" class="rc-link" onclick="rcOpenFull('${tab}','${esc(card.id)}')">${ar?'فتح الصفحة الكاملة':'Open full page'} ›</button>`
      :`<button type="button" class="rc-btn big" onclick="rcReveal()">${ar?'أظهر الإجابة':'Show answer'}</button>
        <p class="rc-hint">${esc(hint)}</p>`}
   </div>`;
@@ -1553,18 +1419,12 @@ function rcAnswer(knew){
   const b=document.getElementById('rcBody'); if(b) b.scrollTo(0,0);
 }
 function rcReset(){const k=rcKnown(); k[RECALL.tab]=[]; rcSave(k); rcBuild(); renderRecall();}
-function rcOpenFullDrug(id){closeOvButton();setTimeout(()=>{switchView('drugs');openDrug(id);},140);}
-function rcOpenFullSkill(id){closeOvButton();setTimeout(()=>{switchView('skills');openSkill(id);},140);}
-function rcRunProtocolAction(id){
-  const item=PROTOCOL_CARDS.find(x=>x.id===id);
-  if(item && typeof item.action==='function') item.action();
-}
+function rcOpenFull(tab,id){closeOvButton();setTimeout(()=>{switchView(tab);if(tab==='drugs')openDrug(id);else openSkill(id);},140);}
 function renderRecallRef(body){
   const ar=currentLang==='ar';
   const drugs=Object.values(DB.drugs).sort((a,b)=>String(a.generic_name||'').localeCompare(String(b.generic_name||'')));
-  if(!drugs.length){body.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
   body.innerHTML=`<div class="list-search"><input type="search" id="rcRefSearch" placeholder="${ar?'ابحث عن دواء…':'Search a drug…'}" autocomplete="off" oninput="rcRefFilter()"></div>
-    <div id="rcRefList">${drugs.map(d=>`<button type="button" class="rc-ref" data-s="${esc(normAr((d.generic_name||'')+' '+(d.generic_name_ar||'')+' '+(d.class||'')))}" onclick="rcOpenFullDrug('${esc(d.id)}')">
+    <div id="rcRefList">${drugs.map(d=>`<button type="button" class="rc-ref" data-s="${esc(normAr((d.generic_name||'')+' '+(d.generic_name_ar||'')+' '+(d.class||'')))}" onclick="rcOpenFull('drugs','${esc(d.id)}')">
       <strong>${esc(textOf(d,'generic_name_ar','generic_name_en',d.generic_name||d.id))}</strong>
       <small>${esc(d.class||'')}</small>
       ${d.adult_dose?`<div><b>${ar?'بالغين':'Adult'}:</b> ${esc(fmtVal(d.adult_dose))}</div>`:''}
