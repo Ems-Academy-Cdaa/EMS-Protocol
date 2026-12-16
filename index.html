@@ -30,7 +30,6 @@
       --border: #DDD7C2;
       --danger: #B83232;
       --shadow: 0 8px 22px rgba(70, 64, 36, 0.10);
-      --radius: 18px;
     }
 
     [data-theme="dark"] {
@@ -79,16 +78,16 @@
       max-width: 720px;
       margin: auto;
       min-height: 68px;
-      padding: 8px 15px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo-wrap {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 2px solid #EAE5D3;
@@ -100,18 +99,19 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-size: 17px; font-weight: 900; line-height: 1.2; }
+    .brand-name { font-size: 16.5px; font-weight: 900; line-height: 1.2; }
     .brand-sub { font-size: 10px; color: rgba(255, 255, 255, 0.9); margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .header-btn {
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border-radius: 11px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 800;
     }
+    .header-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .version {
       font-size: 10px;
       background: rgba(255, 255, 255, 0.16);
@@ -310,6 +310,7 @@
       font-size: 11px;
       font-weight: 800;
     }
+    [data-theme="dark"] .page-badge-inline { color: var(--text); }
     .list-arrow { color: var(--cdaa-primary); font-size: 20px; font-weight: 900; }
 
     .group-title {
@@ -332,7 +333,7 @@
       margin-bottom: 14px;
     }
     .detail-title { font-size: 21px; font-weight: 900; margin: 0 0 10px; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; align-items: center; }
     .meta-pill {
       background: var(--cdaa-soft);
       border: 1px solid var(--border);
@@ -343,6 +344,17 @@
       color: var(--cdaa-darker);
     }
     [data-theme="dark"] .meta-pill { color: var(--text); }
+
+    .ai-mini-btn {
+      background: var(--cdaa-primary);
+      color: #fff;
+      border: 0;
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ai-mini-btn:hover { background: var(--cdaa-dark); }
 
     .provider-wrap { padding: 13px; background: var(--cdaa-soft); border: 1px solid var(--border); border-radius: 14px; margin: 14px 0; }
     .provider-label { font-size: 12px; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
@@ -369,27 +381,92 @@
     .field-label { font-weight: 800; color: var(--cdaa-primary); display: block; margin: 8px 0 2px; }
     .data-value { white-space: pre-wrap; }
 
-    .empty-state, .loading-state, .error-state {
-      padding: 28px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      color: var(--muted);
-      font-size: 13.5px;
+    /* =====================================================================
+       المساعد الذكي (مراجعة المعلومات + التلخيص)
+       ===================================================================== */
+    .ai-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(20, 18, 12, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
     }
-    .error-state { color: var(--danger); }
-    .list-search { margin: 6px 0 14px; }
-    .list-search input {
+    @media(min-width: 640px) { .ai-modal { align-items: center; } }
+    .ai-sheet {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
+      max-width: 620px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--cdaa-primary);
+      border-radius: 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-head {
+      padding: 14px 16px;
+      background: var(--cdaa-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-head h3 { margin: 0; font-size: 16px; font-weight: 900; color: var(--cdaa-darker); }
+    [data-theme="dark"] .ai-head h3 { color: var(--text); }
+    .ai-close {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 15px;
-      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-weight: 800;
     }
+    .ai-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 16px 0;
+    }
+    .ai-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .ai-tab.active {
+      background: var(--cdaa-primary);
+      color: #fff;
+      border-color: var(--cdaa-dark);
+    }
+    .ai-body {
+      padding: 14px 16px 20px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ai-box {
+      background: var(--cdaa-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .ai-box strong { color: var(--cdaa-darker); display: block; margin-bottom: 4px; }
+    [data-theme="dark"] .ai-box strong { color: #EAE5D3; }
+    .ai-check-ok { color: var(--green); font-weight: 800; }
+    .ai-check-warn { color: var(--amber); font-weight: 800; }
 
     /* الخوارزميات */
     .algo-hint { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
@@ -423,7 +500,6 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
     .algo-card img {
       width: 100%;
@@ -578,6 +654,10 @@
     .settings-row strong { color: var(--cdaa-primary); }
     .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
     .author-panel { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--cdaa-soft); display: flex; flex-direction: column; gap: 3px; }
+    .empty-state, .loading-state, .error-state { padding: 28px; text-align: center; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); font-size: 13.5px; }
+    .error-state { color: var(--danger); }
+    .list-search { margin: 6px 0 14px; }
+    .list-search input { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; box-shadow: var(--shadow); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -596,6 +676,7 @@
       </div>
       <div class="header-actions">
         <span class="version">V6</span>
+        <button class="header-btn" id="aiAssistantBtn" type="button">🤖 المساعد</button>
         <button class="header-btn" id="langToggle" type="button">EN</button>
         <button class="header-btn" id="themeToggle" type="button">داكن</button>
       </div>
@@ -696,6 +777,21 @@
     <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
   </main>
 
+  <!-- نافذة المساعد الذكي (مراجعة المعلومات + التلخيص) -->
+  <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="ai-sheet">
+      <div class="ai-head">
+        <h3 id="aiModalTitle">🤖 المساعد الذكي — مراجعة وتلخيص</h3>
+        <button type="button" class="ai-close" onclick="closeAiModal()">✕</button>
+      </div>
+      <div class="ai-tabs">
+        <button type="button" id="aiTabSummary" class="ai-tab active" onclick="setAiTab('summary')">📝 تلخيص المعلومات</button>
+        <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة البيانات</button>
+      </div>
+      <div id="aiBody" class="ai-body"></div>
+    </div>
+  </div>
+
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
@@ -717,6 +813,7 @@ let currentDrugId = null;
 let currentSkillId = null;
 let activeView = 'home';
 let activeProtocolSection = 'all';
+let aiCurrentTab = 'summary';
 
 const I18N = {
   ar: {
@@ -735,7 +832,8 @@ const I18N = {
     page:'الصفحة',age:'الفئة العمرية',provider:'مستوى مقدم الرعاية',EMT:'مسعف (EMT)',AEMT:'مسعف متقدم (AEMT)',Paramedic:'مسعف (Paramedic)',
     indications:'دواعي الاستخدام',assessment:'التقييم',interventions:'التدخلات',medications:'الأدوية',
     medical_direction:'التوجيه الطبي',notes:'ملاحظات',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',skill:'مهارة',drug:'دواء',
-    noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.'
+    noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
+    aiSmartBtn:'🤖 المساعد الذكي (تلخيص ومراجعة)'
   },
   en: {
     subtitle:'Civil Defence & Ambulance Authority — EMS Reference',
@@ -753,7 +851,8 @@ const I18N = {
     page:'Page',age:'Age group',provider:'Provider level',EMT:'EMT',AEMT:'AEMT',Paramedic:'Paramedic',
     indications:'Indications',assessment:'Assessment',interventions:'Interventions',medications:'Medications',
     medical_direction:'Medical direction',notes:'Notes',noSearch:'No matching results.',protocol:'Protocol',skill:'Skill',drug:'Drug',
-    noIntervention:'No intervention data is available for this provider level.'
+    noIntervention:'No intervention data is available for this provider level.',
+    aiSmartBtn:'🤖 Smart Assistant (Summary & Review)'
   }
 };
 
@@ -767,6 +866,12 @@ function textOf(obj, arKey, enKey, fallback=''){
 }
 function esc(value){
   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+}
+function plainText(val){
+  if(val === null || val === undefined || val === '') return '';
+  if(Array.isArray(val)) return val.map(plainText).filter(Boolean).join(' • ');
+  if(typeof val === 'object') return Object.values(val).map(plainText).filter(Boolean).join(' • ');
+  return String(val).replace(/\s+/g, ' ').trim();
 }
 function displayValue(value){
   if(value === null || value === undefined || value === '') return '';
@@ -794,7 +899,110 @@ function pgText(o){
 }
 function officialPagePill(pageStr){
   if(!pageStr) return '';
-  return `<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pageStr)}</span></div>`;
+  return `<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pageStr)}</span><button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button></div>`;
+}
+
+/* =====================================================================
+   منطق المساعد الذكي: التلخيص ومراجعة المعلومات
+   ===================================================================== */
+function getActiveContextRecord(){
+  if(activeView === 'protocols' && currentProtocolId && DB.protocols[currentProtocolId]){
+    return { kind: 'protocol', item: DB.protocols[currentProtocolId], title: textOf(DB.protocols[currentProtocolId], 'title_ar', 'title_en', currentProtocolId) };
+  }
+  if(activeView === 'drugs' && currentDrugId && DB.drugs[currentDrugId]){
+    return { kind: 'drug', item: DB.drugs[currentDrugId], title: textOf(DB.drugs[currentDrugId], 'generic_name_ar', 'generic_name_en', DB.drugs[currentDrugId].generic_name || currentDrugId) };
+  }
+  if(activeView === 'skills' && currentSkillId && DB.skills[currentSkillId]){
+    return { kind: 'skill', item: DB.skills[currentSkillId], title: textOf(DB.skills[currentSkillId], 'title_ar', 'title_en', DB.skills[currentSkillId].title || currentSkillId) };
+  }
+  return null;
+}
+
+function buildSummaryHTML(){
+  const ctx = getActiveContextRecord();
+  if(!ctx){
+    const pCount = Object.keys(DB.protocols).length;
+    const dCount = Object.keys(DB.drugs).length;
+    const sCount = Object.keys(DB.skills).length;
+    return `
+      <div class="ai-box">
+        <strong>ملخص قاعدة بيانات المرجع (CDAA EMS V6)</strong>
+        <div>• عدد البروتوكولات المحملة: <b>${pCount}</b></div>
+        <div>• عدد الأدوية المحملة: <b>${dCount}</b></div>
+        <div>• عدد المهارات المحملة: <b>${sCount}</b></div>
+        <div>• عدد الخوارزميات السريرية: <b>${ALGS.length}</b></div>
+        <div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة ثم اضغط «المساعد الذكي» للحصول على تلخيص فوري ومراجعة كاملة لحقوله.</div>
+      </div>`;
+  }
+  const item = ctx.item;
+  const pg = pgText(item) || 'غير محدد';
+  if(ctx.kind === 'protocol'){
+    const ivText = plainText((item.interventions || {})[currentProvider]) || 'غير متوفر لهذا المستوى';
+    const indText = plainText(item.indications) || 'غير محدد';
+    const medText = plainText(item.medications) || 'غير محدد';
+    return `
+      <div class="ai-box"><strong>العنوان والصفحة</strong><div>${esc(ctx.title)} — <b>ص ${esc(pg)}</b> (${esc(currentProvider)})</div></div>
+      <div class="ai-box"><strong>دواعي الاستخدام</strong><div>${esc(indText.slice(0, 260))}${indText.length>260?'...':''}</div></div>
+      <div class="ai-box"><strong>أبرز التدخلات (${esc(currentProvider)})</strong><div>${esc(ivText.slice(0, 320))}${ivText.length>320?'...':''}</div></div>
+      <div class="ai-box"><strong>الأدوية المرتبطة</strong><div>${esc(medText.slice(0, 220))}${medText.length>220?'...':''}</div></div>`;
+  }
+  const fields = Object.entries(item)
+    .filter(([k]) => !['id','generic_name_ar','generic_name_en','title_ar','title_en'].includes(k))
+    .map(([k,v]) => `<div>• <b>${esc(prettyKey(k))}:</b> ${esc(plainText(v).slice(0, 180))}</div>`).join('');
+  return `
+    <div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)}</strong>${fields || '<div>لا توجد تفاصيل نصية إضافية.</div>'}</div>`;
+}
+
+function buildReviewHTML(){
+  const ctx = getActiveContextRecord();
+  if(!ctx){
+    const missingPgProtocols = Object.values(DB.protocols).filter(p => !pgText(p)).length;
+    const missingPgDrugs = Object.values(DB.drugs).filter(d => !pgText(d)).length;
+    const missingPgSkills = Object.values(DB.skills).filter(s => !pgText(s)).length;
+    return `
+      <div class="ai-box">
+        <strong>مراجعة شاملة لجودة بيانات المرجع</strong>
+        <div>• البروتوكولات بدون رقم صفحة: <span class="${missingPgProtocols?'ai-check-warn':'ai-check-ok'}">${missingPgProtocols}</span></div>
+        <div>• الأدوية بدون رقم صفحة: <span class="${missingPgDrugs?'ai-check-warn':'ai-check-ok'}">${missingPgDrugs}</span></div>
+        <div>• المهارات بدون رقم صفحة: <span class="${missingPgSkills?'ai-check-warn':'ai-check-ok'}">${missingPgSkills}</span></div>
+      </div>`;
+  }
+  const item = ctx.item;
+  const checks = [];
+  checks.push({ label: 'رقم الصفحة (Printed / PDF)', ok: Boolean(pgText(item)), note: pgText(item) || 'ينقص رقم الصفحة' });
+  if(ctx.kind === 'protocol'){
+    checks.push({ label: 'دواعي الاستخدام (Indications)', ok: Boolean(plainText(item.indications)), note: plainText(item.indications) ? 'متوفر' : 'غير مذكور' });
+    checks.push({ label: 'التقييم (Assessment)', ok: Boolean(plainText(item.assessment)), note: plainText(item.assessment) ? 'متوفر' : 'غير مذكور' });
+    checks.push({ label: `التدخلات (${currentProvider})`, ok: Boolean(plainText((item.interventions || {})[currentProvider])), note: plainText((item.interventions || {})[currentProvider]) ? 'متوفر' : 'غير متوفر لهذا المستوى' });
+    checks.push({ label: 'الأدوية (Medications)', ok: Boolean(plainText(item.medications)), note: plainText(item.medications) ? 'متوفر' : 'غير مذكور' });
+  }
+  return `
+    <div class="ai-box">
+      <strong>مراجعة سجل: ${esc(ctx.title)}</strong>
+      ${checks.map(c => `<div style="margin-top:6px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} <b>${esc(c.label)}:</b> ${esc(c.note)}</div>`).join('')}
+    </div>`;
+}
+
+function renderAiContent(){
+  const body = document.getElementById('aiBody');
+  if(!body) return;
+  body.innerHTML = aiCurrentTab === 'summary' ? buildSummaryHTML() : buildReviewHTML();
+}
+function openAiModal(tab){
+  if(tab) aiCurrentTab = tab;
+  document.getElementById('aiTabSummary').classList.toggle('active', aiCurrentTab === 'summary');
+  document.getElementById('aiTabReview').classList.toggle('active', aiCurrentTab === 'review');
+  renderAiContent();
+  document.getElementById('aiModal').classList.remove('hidden');
+}
+function closeAiModal(){
+  document.getElementById('aiModal').classList.add('hidden');
+}
+function setAiTab(tab){
+  aiCurrentTab = tab;
+  document.getElementById('aiTabSummary').classList.toggle('active', tab === 'summary');
+  document.getElementById('aiTabReview').classList.toggle('active', tab === 'review');
+  renderAiContent();
 }
 
 function applyLanguage(){
@@ -808,6 +1016,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
   });
+  document.getElementById('aiAssistantBtn').textContent = currentLang === 'ar' ? '🤖 المساعد' : '🤖 AI';
   document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
   document.getElementById('themeToggle').textContent = currentTheme === 'dark' ? (currentLang==='ar'?'فاتح':'Light') : (currentLang==='ar'?'داكن':'Dark');
   renderActiveView();
@@ -905,6 +1114,7 @@ function renderProtocolDetail(id){
     <div class="meta-row">
       ${p.age_group ? `<span class="meta-pill">${esc(t('age'))}: ${esc(p.age_group)}</span>`:''}
       ${pgText(p) ? `<span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pgText(p))}</span>`:''}
+      <button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button>
     </div>
     <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
       ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
@@ -972,225 +1182,79 @@ function renderSkillDetail(id){
   </div>`;
 }
 
-/* =====================================================================
-   مخططات الخوارزميات الانسيابية عالية الوضوح (HD Flowcharts) + أرقام الصفحات
-   ===================================================================== */
 const ALGO_FLOWS = {
   '123': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 122 · PDF Page 123</span>
-      <div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing & Pulse (≤10 sec)</p></div>
+      <div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div>
       <div class="flow-arrow"></div>
-      <div class="flow-box critical">
-        <h4>1. Start High-Quality CPR Immediately</h4>
-        <ul>
-          <li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li>
-          <li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li>
-        </ul>
-      </div>
+      <div class="flow-box critical"><h4>1. Start High-Quality CPR Immediately</h4><ul><li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li><li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li></ul></div>
       <div class="flow-arrow"></div>
       <div class="flow-box"><h4>2. Rhythm Shockable? (VF / pVT)</h4></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">YES — SHOCKABLE</span>
-          <div class="flow-box critical">
-            <h4>Shock &amp; Resume CPR (2 min)</h4>
-            <ul>
-              <li>Biphasic 120–200J (or max device dose)</li>
-              <li>CPR immediately for 2 min • IV/IO access</li>
-              <li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li>
-              <li><strong>Amiodarone</strong> 300 mg IV/IO (repeat 150 mg)</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">NO — ASYSTOLE / PEA</span>
-          <div class="flow-box warning">
-            <h4>Epinephrine ASAP &amp; CPR (2 min)</h4>
-            <ul>
-              <li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li>
-              <li>CPR for 2 min • IV/IO access</li>
-              <li>Treat reversible causes (H's &amp; T's)</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">YES — SHOCKABLE</span><div class="flow-box critical"><h4>Shock &amp; Resume CPR (2 min)</h4><ul><li>Biphasic 120–200J • CPR 2 min • IV/IO access</li><li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li><li><strong>Amiodarone</strong> 300 mg IV/IO (repeat 150 mg)</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">NO — ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR (2 min)</h4><ul><li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li><li>CPR 2 min • IV/IO • Treat H's &amp; T's</li></ul></div></div>
       </div>
       <div class="flow-arrow"></div>
-      <div class="flow-box success"><h4>ROSC Achieved</h4><p>Go to Post-Resuscitative Care — Printed Page 137 (PDF 138)</p></div>
+      <div class="flow-box success"><h4>ROSC Achieved</h4><p>Post-Resuscitative Care — Printed Page 137 (PDF 138)</p></div>
     </div>`,
   '125': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 124 · PDF Page 125</span>
       <div class="flow-box start"><h4>PEDIATRIC BLS ALGORITHM (SINGLE RESCUER)</h4><p>Scene Safety • Tap &amp; Shout • Check Breathing &amp; Pulse (≤10 sec)</p></div>
       <div class="flow-arrow"></div>
-      <div class="flow-box warning"><h4>Normal Breathing &amp; Pulse Present?</h4><p>If YES: Monitor until EMS arrives • If NO breathing or only gasping, check pulse</p></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">PULSE PRESENT (HR &lt;60 w/ Poor Perfusion)</span>
-          <div class="flow-box critical">
-            <h4>Start Compressions + Rescue Breaths</h4>
-            <ul>
-              <li>1 breath every 2–3 sec (20–30/min)</li>
-              <li>If HR &lt;60 with poor perfusion despite O2: start CPR</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">NO PULSE</span>
-          <div class="flow-box critical">
-            <h4>High-Quality Pediatric CPR</h4>
-            <ul>
-              <li>1 rescuer: 30:2 • 2+ rescuers: 15:2</li>
-              <li>Depth: ~4 cm (infant) / ~5 cm (child)</li>
-              <li>Use AED / Defibrillator as soon as available</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • Use AED/Defibrillator</li></ul></div></div>
       </div>
     </div>`,
   '127': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 126 · PDF Page 127</span>
-      <div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST ALGORITHM</h4><p>High-Quality CPR • Oxygen • Bag-Valve-Mask / Airway • Monitor/AED</p></div>
+      <div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST ALGORITHM</h4><p>High-Quality CPR • Oxygen • Airway • Monitor/AED</p></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">VF / pVT (SHOCKABLE)</span>
-          <div class="flow-box critical">
-            <h4>Shock 2 J/kg → 4 J/kg → ≥4 J/kg (Max 10 J/kg)</h4>
-            <ul>
-              <li>Resume CPR 2 min immediately after each shock</li>
-              <li><strong>Epinephrine</strong> 0.01 mg/kg (0.1 mL/kg of 1:10,000) IV/IO q3–5min</li>
-              <li><strong>Amiodarone</strong> 5 mg/kg IV/IO bolus (up to 3 doses)</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">ASYSTOLE / PEA</span>
-          <div class="flow-box warning">
-            <h4>CPR 2 min • Epinephrine ASAP</h4>
-            <ul>
-              <li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li>
-              <li>Identify &amp; treat reversible causes (H's &amp; T's)</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 J/kg → 4 J/kg → ≥4 J/kg</h4><ul><li>Resume CPR 2 min • <strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Amiodarone</strong> 5 mg/kg IV/IO bolus</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min • Treat H's &amp; T's</li></ul></div></div>
       </div>
     </div>`,
   '129': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 128 · PDF Page 129</span>
-      <div class="flow-box start"><h4>ADULT BRADYCARDIA ALGORITHM</h4><p>Assess Airway, Breathing, Circulation • O2 • ECG Monitor • IV Access</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box warning"><h4>Poor Perfusion Present?</h4><p>Hypotension • Altered Mental Status • Shock • Chest Discomfort • Acute HF</p></div>
+      <div class="flow-box start"><h4>ADULT BRADYCARDIA ALGORITHM</h4><p>Assess ABCs • O2 • ECG Monitor • IV Access</p></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">YES — UNSTABLE</span>
-          <div class="flow-box critical">
-            <h4>Treat Immediately</h4>
-            <ul>
-              <li><strong>Atropine 1 mg</strong> IV q3–5min (Max 3 mg)</li>
-              <li>Or <strong>Transcutaneous Pacing (TCP)</strong></li>
-              <li>Or <strong>Epinephrine</strong> 2–10 mcg/min infusion</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">NO — STABLE</span>
-          <div class="flow-box success">
-            <h4>Observe &amp; Monitor</h4>
-            <ul>
-              <li>Continuous ECG &amp; vitals • Keep pacing pads ready</li>
-              <li>Transport &amp; consult Medical Direction</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Immediate Treatment</h4><ul><li><strong>Atropine 1 mg</strong> IV q3–5min (Max 3 mg)</li><li>Or <strong>TCP</strong> / <strong>Epinephrine</strong> 2–10 mcg/min</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals • Consult Medical Direction</li></ul></div></div>
       </div>
     </div>`,
   '131': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 130 · PDF Page 131</span>
-      <div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • Give Oxygen • Attach Cardiac Monitor</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box warning"><h4>HR &lt; 60/min WITH Poor Perfusion Despite O2/Ventilation?</h4></div>
+      <div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • Cardiac Monitor</p></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">YES</span>
-          <div class="flow-box critical">
-            <h4>Start CPR + Epinephrine</h4>
-            <ul>
-              <li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li>
-              <li><strong>Atropine</strong> 0.02 mg/kg IV/IO if increased vagal tone / AV block</li>
-              <li>Consider pacing if refractory</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">NO</span>
-          <div class="flow-box success">
-            <h4>Support &amp; Transport</h4>
-            <ul>
-              <li>Maintain airway &amp; oxygenation • Monitor closely</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">HR &lt;60 w/ POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Atropine</strong> 0.02 mg/kg IV/IO if indicated</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation • Monitor</li></ul></div></div>
       </div>
     </div>`,
   '134': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 133 · PDF Page 134</span>
-      <div class="flow-box start"><h4>ADULT TACHYCARDIA WITH A PULSE</h4><p>Typically HR ≥ 150 bpm • Assess ABCs • O2 • 12-Lead ECG • IV Access</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box warning"><h4>Is Patient Unstable?</h4><p>Hypotension • Altered Mental Status • Shock • Ischemic Chest Pain • Acute HF</p></div>
+      <div class="flow-box start"><h4>ADULT TACHYCARDIA WITH A PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div>
       <div class="flow-split">
-        <div class="flow-branch">
-          <span class="branch-pill yes">YES — UNSTABLE</span>
-          <div class="flow-box critical">
-            <h4>Synchronized Cardioversion</h4>
-            <ul>
-              <li>Sedate if conscious &amp; time permits</li>
-              <li>Narrow regular: 50–100J • Wide/irregular: per protocol</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-branch">
-          <span class="branch-pill no">NO — STABLE</span>
-          <div class="flow-box success">
-            <h4>Narrow vs Wide QRS</h4>
-            <ul>
-              <li>Narrow regular: Vagal maneuvers → <strong>Adenosine</strong> 6 mg IV (then 12 mg)</li>
-              <li>Wide complex: Consult Medical Direction / Antiarrhythmic</li>
-            </ul>
-          </div>
-        </div>
+        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div>
+        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Management</h4><ul><li>Narrow regular: Vagal → <strong>Adenosine</strong> 6 mg IV (then 12 mg)</li></ul></div></div>
       </div>
     </div>`,
   '138': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 137 · PDF Page 138</span>
-      <div class="flow-box start"><h4>ADULT POST-RESUSCITATIVE CARE (ROSC)</h4><p>Optimize Ventilation &amp; Oxygenation • Hemodynamic Stabilization</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box success">
-        <h4>Key Post-ROSC Priorities</h4>
-        <ul>
-          <li>Avoid hyperoxia (titrate SpO2 92–98%) &amp; avoid hyperventilation (ETCO2 35–40 mmHg)</li>
-          <li>Obtain 12-Lead ECG • Treat hypotension (Fluid bolus / Vasopressor infusion)</li>
-          <li>Targeted Temperature Management / Neurologic assessment • Rapid transport</li>
-        </ul>
-      </div>
+      <div class="flow-box start"><h4>ADULT POST-RESUSCITATIVE CARE (ROSC)</h4><p>Optimize Oxygenation, Ventilation &amp; Perfusion</p></div>
+      <div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Targeted temperature &amp; rapid transport</li></ul></div>
     </div>`,
   '179': `
     <div class="flow-container">
       <span class="flow-header-page">Printed Page 178 · PDF Page 179</span>
-      <div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Assessment • Control Life-Threatening Hemorrhage Immediately</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box critical">
-        <h4>Simultaneous Trauma Resuscitation</h4>
-        <ul>
-          <li>Hemorrhage control (Tourniquet / Direct pressure / Hemostatic dressing)</li>
-          <li>Airway &amp; oxygenation • Needle/Finger decompression if tension pneumothorax suspected</li>
-          <li>CPR + IV/IO fluid resuscitation per protocol • Expedited transport</li>
-        </ul>
-      </div>
+      <div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Assessment • Control Life-Threatening Hemorrhage</p></div>
+      <div class="flow-box critical"><h4>Simultaneous Trauma Resuscitation</h4><ul><li>Hemorrhage control • Airway &amp; decompression if indicated</li><li>CPR + resuscitation • Expedited transport</li></ul></div>
     </div>`
 };
 
@@ -1214,15 +1278,15 @@ const ALGS = [
 const ALG_GROUPS=[['cardiac','القلب والإنعاش','Cardiac & Resuscitation'],['shock','الصدمة والنزف','Shock & Bleeding'],['trauma','الإصابات','Trauma'],['triage','الفرز','Triage']];
 
 const ZONES = [
-  {key:'gray',c:'#6b7280',ar:'رمادي',en:'Gray',kg:[3,5],cm:[0,59.5],age_ar:'0–3 أشهر',age_en:'0–3 months',cmt:'< 59.5',pdf:344},
-  {key:'pink',c:'#d9468f',ar:'وردي',en:'Pink',kg:[6,7],cm:[59.5,66.5],age_ar:'3–6 أشهر',age_en:'3–6 months',cmt:'59.5–66.5',pdf:344},
-  {key:'red',c:'#d32f2f',ar:'أحمر',en:'Red',kg:[8,9],cm:[66.5,74],age_ar:'7–10 أشهر',age_en:'7–10 months',cmt:'66.5–74',pdf:345},
-  {key:'purple',c:'#6a3fa0',ar:'بنفسجي',en:'Purple',kg:[10,11],cm:[74,84.5],age_ar:'11–18 شهراً',age_en:'11–18 months',cmt:'74–84.5',pdf:345},
-  {key:'yellow',c:'#e6b800',ar:'أصفر',en:'Yellow',kg:[12,14],cm:[84.5,97.5],age_ar:'19–35 شهراً',age_en:'19–35 months',cmt:'84.5–97.5',pdf:346},
-  {key:'white',c:'#9aa5b1',ar:'أبيض',en:'White',kg:[15,18],cm:[97.5,110],age_ar:'3–4 سنوات',age_en:'3–4 years',cmt:'97.5–110',pdf:346},
-  {key:'blue',c:'#1f78c1',ar:'أزرق',en:'Blue',kg:[19,22],cm:[110,122],age_ar:'5–6 سنوات',age_en:'5–6 years',cmt:'110–122',pdf:347},
-  {key:'orange',c:'#ee7d1a',ar:'برتقالي',en:'Orange',kg:[23,29],cm:[122,137],age_ar:'7–9 سنوات',age_en:'7–9 years',cmt:'122–137',pdf:347},
-  {key:'green',c:'#2e9e5b',ar:'أخضر',en:'Green',kg:[30,36],cm:[137,150],age_ar:'10–12 سنة',age_en:'10–12 years',cmt:'137–150',pdf:348}
+  {key:'gray',c:'#6b7280',ar:'رمادي',en:'Gray',kg:[3,5],cm:[0,59.5],cmt:'< 59.5',pdf:344},
+  {key:'pink',c:'#d9468f',ar:'وردي',en:'Pink',kg:[6,7],cm:[59.5,66.5],cmt:'59.5–66.5',pdf:344},
+  {key:'red',c:'#d32f2f',ar:'أحمر',en:'Red',kg:[8,9],cm:[66.5,74],cmt:'66.5–74',pdf:345},
+  {key:'purple',c:'#6a3fa0',ar:'بنفسجي',en:'Purple',kg:[10,11],cm:[74,84.5],cmt:'74–84.5',pdf:345},
+  {key:'yellow',c:'#e6b800',ar:'أصفر',en:'Yellow',kg:[12,14],cm:[84.5,97.5],cmt:'84.5–97.5',pdf:346},
+  {key:'white',c:'#9aa5b1',ar:'أبيض',en:'White',kg:[15,18],cm:[97.5,110],cmt:'97.5–110',pdf:346},
+  {key:'blue',c:'#1f78c1',ar:'أزرق',en:'Blue',kg:[19,22],cm:[110,122],cmt:'110–122',pdf:347},
+  {key:'orange',c:'#ee7d1a',ar:'برتقالي',en:'Orange',kg:[23,29],cm:[122,137],cmt:'122–137',pdf:347},
+  {key:'green',c:'#2e9e5b',ar:'أخضر',en:'Green',kg:[30,36],cm:[137,150],cmt:'137–150',pdf:348}
 ];
 
 const VIEWSETS={};
@@ -1453,6 +1517,7 @@ function openSearchResult(type,id){
   if(type==='skill'){switchView('skills');openSkill(id);}
 }
 
+document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('summary'));
 document.getElementById('langToggle').addEventListener('click',()=>{
   currentLang=currentLang==='ar'?'en':'ar';
   localStorage.setItem('lang',currentLang);
