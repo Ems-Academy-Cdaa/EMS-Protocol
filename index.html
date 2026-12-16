@@ -382,12 +382,12 @@
     .data-value { white-space: pre-wrap; }
 
     /* =====================================================================
-       ورشة كتابة التقرير الطبي التفاعلي (PCR Writer & Trainer)
+       ورشة كتابة التقرير PCR (مبنية على PCR Written Descriptions.pdf فقط)
        ===================================================================== */
     .pcr-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
     }
     .pcr-preset-btn {
@@ -395,7 +395,7 @@
       background: var(--cdaa-soft);
       color: var(--cdaa-darker);
       border-radius: 12px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 800;
     }
@@ -405,10 +405,30 @@
       color: #fff;
       border-color: var(--cdaa-dark);
     }
+    .pcr-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .pcr-mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .pcr-mode-btn.active {
+      background: var(--cdaa-primary);
+      color: #fff;
+      border-color: var(--cdaa-dark);
+    }
     .pcr-field-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 11px;
       margin-top: 10px;
     }
     @media(min-width: 600px) {
@@ -450,7 +470,7 @@
       color: #fff;
       border-color: var(--red);
     }
-    .pcr-field textarea, .pcr-field input, .pcr-field select {
+    .pcr-field textarea, .pcr-field input {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -459,14 +479,14 @@
       padding: 8px 10px;
       font-size: 13.5px;
     }
-    .pcr-field textarea { min-height: 70px; resize: vertical; }
+    .pcr-field textarea { min-height: 68px; resize: vertical; }
     .pcr-hint-note { font-size: 11.5px; color: var(--muted); }
     .narrative-box {
       background: var(--cdaa-soft);
       border: 2px solid var(--cdaa-primary);
       border-radius: 16px;
       padding: 14px;
-      margin-top: 12px;
+      margin-top: 10px;
       direction: ltr;
       text-align: left;
       font-family: "Inter", sans-serif;
@@ -487,9 +507,7 @@
       color: var(--green);
     }
 
-    /* =====================================================================
-       المساعد الذكي (مراجعة المعلومات + التلخيص + الصوت)
-       ===================================================================== */
+    /* المساعد الذكي */
     .ai-modal {
       position: fixed;
       inset: 0;
@@ -574,9 +592,7 @@
     .ai-check-ok { color: var(--green); font-weight: 800; }
     .ai-check-warn { color: var(--amber); font-weight: 800; }
 
-    /* =====================================================================
-       زر «تذكير» العائم ونافذة التذكير السريع بنفس الهوية
-       ===================================================================== */
+    /* زر «تذكير» العائم ونافذة التذكير السريع بنفس الهوية */
     .fab-recall {
       position: fixed;
       inset-inline-start: 14px;
@@ -985,124 +1001,210 @@
         <button class="home-card" type="button" onclick="openProtocolSection('hazmat')"><div class="card-icon">☢️</div><h3>المواد الخطرة</h3><p>HazMat</p></button>
         <button class="home-card" type="button" onclick="openProtocolSection('special-needs')"><div class="card-icon">⭐</div><h3>ذوو الاحتياجات الخاصة</h3><p>Special Needs</p></button>
         <button class="home-card" type="button" onclick="switchView('appendix')"><div class="card-icon">📄</div><h3>الملاحق</h3><p>Appendix</p></button>
-        <button class="home-card" type="button" onclick="switchView('pcr')"><div class="card-icon">✍️</div><h3>كتابة التقرير PCR</h3><p>PCR &amp; Voice</p></button>
+        <button class="home-card" type="button" onclick="switchView('pcr')"><div class="card-icon">✍️</div><h3>كتابة PCR</h3><p>Written PCR</p></button>
       </div>
     </section>
 
+    <!-- قسم كتابة التقرير PCR بناءً على PCR Written Descriptions.pdf فقط -->
     <section id="view-pcr" class="view">
       <div class="view-top">
         <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
         <div>
-          <h1>كتابة التقرير الطبي التفاعلي (PCR)</h1>
-          <p>تدريب تدريجي على الحقول الكتابية + صياغة إنجليزية طبية + إملاء ونطق صوتي</p>
+          <h1>كتابة التقرير PCR (Written Descriptions)</h1>
+          <p>General Impression · Chief Complaint/MOI · HPI · SAMPLE · Field Impression · Narrative</p>
         </div>
       </div>
 
       <div class="detail-panel">
-        <div class="provider-label">نماذج تدريبية سريعة (يمكنك التعديل بحرية أو الإملاء الصوتي):</div>
+        <div class="provider-label">اختر سيناريو تدريبياً (6 سيناريوهات متنوعة) أو اكتب / أملِ صوتياً:</div>
         <div class="pcr-toolbar">
-          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('chest')">💔 ألم صدري / قلبي</button>
-          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('rta')">🚗 حادث مروري (RTA)</button>
-          <button type="button" class="pcr-preset-btn" onclick="loadPcrPreset('hypo')">🍬 هبوط سكر / وعي</button>
-          <button type="button" class="pcr-preset-btn" onclick="clearPcrForm()">🧹 تفريغ الحقول</button>
+          <button type="button" class="pcr-preset-btn active" id="preset-s1" onclick="loadPcrScenario('s1')">1. ألم صدري (OPQRST)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s2" onclick="loadPcrScenario('s2')">2. إغماء / سكر (No Pain)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s3" onclick="loadPcrScenario('s3')">3. رضوض بدون ألم (Trauma No Pain)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s4" onclick="loadPcrScenario('s4')">4. ألم بطني حاد (OPQRST)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s5" onclick="loadPcrScenario('s5')">5. ضيق نفس (Medical No Pain)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s6" onclick="loadPcrScenario('s6')">6. كسر/ألم طرف (OPQRST)</button>
+          <button type="button" class="pcr-preset-btn" onclick="clearPcrForm()">🧹 تفريغ</button>
         </div>
 
+        <!-- General Impression & Chief Complaint / MOI -->
         <div class="pcr-field-grid two-col">
           <div class="pcr-field">
             <div class="pcr-field-top">
-              <label for="pcrGenImp">General Impression (الانطباع العام)</label>
+              <label for="fGeneralImp">General Impression</label>
               <div class="pcr-field-actions">
-                <button type="button" class="mic-mini-btn" id="mic-pcrGenImp" onclick="toggleVoiceDictation('pcrGenImp', 'ar-SA')">🎤 إملاء</button>
+                <button type="button" class="mic-mini-btn" id="mic-fGeneralImp" onclick="toggleVoiceDictation('fGeneralImp', 'en-US')">🎤</button>
               </div>
             </div>
-            <textarea id="pcrGenImp" oninput="updatePcrOutput()" placeholder="مثال: شاب في الثلاثينات مستلقٍ على الأرض في حالة عدم ارتياح..."></textarea>
-            <span class="pcr-hint-note">وصف عام لوضع المريض وموقعه عند الوصول.</span>
+            <textarea id="fGeneralImp" oninput="buildPcrNarrative()"></textarea>
+            <span class="pcr-hint-note">How does the patient look (Stable/Unstable, Sick/Not Sick), age and position?</span>
           </div>
 
           <div class="pcr-field">
             <div class="pcr-field-top">
-              <label for="pcrChiefMoI">Chief Complaint / MOI (الشكوى / الآلية)</label>
+              <label for="fChiefMoi">Chief Complaint / MOI</label>
               <div class="pcr-field-actions">
-                <button type="button" class="mic-mini-btn" id="mic-pcrChiefMoI" onclick="toggleVoiceDictation('pcrChiefMoI', 'en-US')">🎤 EN</button>
+                <button type="button" class="mic-mini-btn" id="mic-fChiefMoi" onclick="toggleVoiceDictation('fChiefMoi', 'en-US')">🎤</button>
               </div>
             </div>
-            <textarea id="pcrChiefMoI" oninput="updatePcrOutput()" placeholder="مثال: Severe substernal chest pain أو Front-end collision"></textarea>
-            <span class="pcr-hint-note">السبب الرئيسي لطلب الإسعاف أو آلية الإصابة.</span>
+            <textarea id="fChiefMoi" oninput="buildPcrNarrative()"></textarea>
+            <span class="pcr-hint-note">What is the reason that caused a patient to call EMS?</span>
           </div>
         </div>
 
+        <!-- History of Present Illness Mode Selector -->
+        <div class="group-title">History of Present Illness</div>
+        <div class="pcr-mode-switch">
+          <button type="button" class="pcr-mode-btn active" id="hpiBtnPain" onclick="setHpiMode('pain')">Medical Pain (OPQRST History)</button>
+          <button type="button" class="pcr-mode-btn" id="hpiBtnNoPain" onclick="setHpiMode('nopain')">Medical / Trauma No Pain</button>
+        </div>
+
+        <!-- No Pain Block -->
+        <div id="hpiNoPainBox" class="pcr-field hidden">
+          <div class="pcr-field-top">
+            <label for="fNoPainDesc">Medical No Pain / Trauma No Pain — Describe what patient has</label>
+            <button type="button" class="mic-mini-btn" id="mic-fNoPainDesc" onclick="toggleVoiceDictation('fNoPainDesc', 'en-US')">🎤</button>
+          </div>
+          <textarea id="fNoPainDesc" oninput="buildPcrNarrative()"></textarea>
+          <span class="pcr-hint-note">Describe what the patient has when there is no pain (medical or trauma).</span>
+        </div>
+
+        <!-- OPQRST Block -->
+        <div id="hpiPainBox">
+          <div class="pcr-field-grid two-col">
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fOnset">Onset</label>
+                <button type="button" class="mic-mini-btn" id="mic-fOnset" onclick="toggleVoiceDictation('fOnset', 'en-US')">🎤</button>
+              </div>
+              <input id="fOnset" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">What were you doing when the pain or problem began?</span>
+            </div>
+
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fProvocation">Provocation</label>
+                <button type="button" class="mic-mini-btn" id="mic-fProvocation" onclick="toggleVoiceDictation('fProvocation', 'en-US')">🎤</button>
+              </div>
+              <input id="fProvocation" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">Does anything trigger it or make it feel better?</span>
+            </div>
+
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fQuality">Quality</label>
+                <button type="button" class="mic-mini-btn" id="mic-fQuality" onclick="toggleVoiceDictation('fQuality', 'en-US')">🎤</button>
+              </div>
+              <input id="fQuality" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">Can you describe the pain or problem?</span>
+            </div>
+
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fRegionRadiation">Region, Radiation</label>
+                <button type="button" class="mic-mini-btn" id="mic-fRegionRadiation" onclick="toggleVoiceDictation('fRegionRadiation', 'en-US')">🎤</button>
+              </div>
+              <input id="fRegionRadiation" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">Where is it and does it shoot or spread anywhere?</span>
+            </div>
+
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fSeverity">Severity (0–10)</label>
+                <button type="button" class="mic-mini-btn" id="mic-fSeverity" onclick="toggleVoiceDictation('fSeverity', 'en-US')">🎤</button>
+              </div>
+              <input id="fSeverity" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">0 = no pain/problem, 10 = worst imaginable right now.</span>
+            </div>
+
+            <div class="pcr-field">
+              <div class="pcr-field-top">
+                <label for="fTime">Time</label>
+                <button type="button" class="mic-mini-btn" id="mic-fTime" onclick="toggleVoiceDictation('fTime', 'en-US')">🎤</button>
+              </div>
+              <input id="fTime" type="text" oninput="buildPcrNarrative()">
+              <span class="pcr-hint-note">When did it start and has it changed since started?</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAMPLE History -->
+        <div class="group-title">SAMPLE History</div>
         <div class="pcr-field-grid two-col">
           <div class="pcr-field">
             <div class="pcr-field-top">
-              <label for="pcrOpqrst">OPQRST / History &amp; Symptoms</label>
-              <div class="pcr-field-actions">
-                <button type="button" class="mic-mini-btn" id="mic-pcrOpqrst" onclick="toggleVoiceDictation('pcrOpqrst', 'en-US')">🎤 EN</button>
-              </div>
+              <label for="fSignsSymptoms">Signs &amp; Symptoms</label>
+              <button type="button" class="mic-mini-btn" id="mic-fSignsSymptoms" onclick="toggleVoiceDictation('fSignsSymptoms', 'en-US')">🎤</button>
             </div>
-            <textarea id="pcrOpqrst" oninput="updatePcrOutput()" placeholder="Onset, quality, radiation, severity, allergies, medications..."></textarea>
-            <span class="pcr-hint-note">تفاصيل الأعراض والألم والتاريخ المرضي والحساسية.</span>
+            <input id="fSignsSymptoms" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">What is wrong? (Present illness details)</span>
           </div>
 
           <div class="pcr-field">
             <div class="pcr-field-top">
-              <label for="pcrFieldImp">Field Impression (الانطباع الميداني)</label>
-              <div class="pcr-field-actions">
-                <button type="button" class="mic-mini-btn" id="mic-pcrFieldImp" onclick="toggleVoiceDictation('pcrFieldImp', 'en-US')">🎤 EN</button>
-              </div>
+              <label for="fAllergies">Allergies</label>
+              <button type="button" class="mic-mini-btn" id="mic-fAllergies" onclick="toggleVoiceDictation('fAllergies', 'en-US')">🎤</button>
             </div>
-            <textarea id="pcrFieldImp" oninput="updatePcrOutput()" placeholder="مثال: Suspected Acute Coronary Syndrome / Blunt Trauma"></textarea>
-            <span class="pcr-hint-note">التشخيص الميداني الأولي للمسعف.</span>
+            <input id="fAllergies" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">Any allergy from medicine, food, or medical ID tag?</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="fMedications">Medications</label>
+              <button type="button" class="mic-mini-btn" id="mic-fMedications" onclick="toggleVoiceDictation('fMedications', 'en-US')">🎤</button>
+            </div>
+            <input id="fMedications" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">Current or supposed medications / medical ID tag.</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="fPastMedical">Past Medical History</label>
+              <button type="button" class="mic-mini-btn" id="mic-fPastMedical" onclick="toggleVoiceDictation('fPastMedical', 'en-US')">🎤</button>
+            </div>
+            <input id="fPastMedical" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">Previous or ongoing medical problems.</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="fLastOralIntake">Last Oral Intake</label>
+              <button type="button" class="mic-mini-btn" id="mic-fLastOralIntake" onclick="toggleVoiceDictation('fLastOralIntake', 'en-US')">🎤</button>
+            </div>
+            <input id="fLastOralIntake" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">When did you last eat or drink, and what?</span>
+          </div>
+
+          <div class="pcr-field">
+            <div class="pcr-field-top">
+              <label for="fEvent">Event</label>
+              <button type="button" class="mic-mini-btn" id="mic-fEvent" onclick="toggleVoiceDictation('fEvent', 'en-US')">🎤</button>
+            </div>
+            <input id="fEvent" type="text" oninput="buildPcrNarrative()">
+            <span class="pcr-hint-note">What sequence of events led to today's problem?</span>
           </div>
         </div>
 
-        <div class="pcr-field-grid two-col">
-          <div class="pcr-field">
-            <div class="pcr-field-top">
-              <label for="pcrVitals">Vital Signs &amp; GCS</label>
-            </div>
-            <input id="pcrVitals" type="text" oninput="updatePcrOutput()" placeholder="BP 135/85, HR 98, RR 20, SpO2 97%, GCS 15">
+        <!-- FIELD IMPRESSION -->
+        <div class="pcr-field" style="margin-top:12px;">
+          <div class="pcr-field-top">
+            <label for="fFieldImp">FIELD IMPRESSION</label>
+            <button type="button" class="mic-mini-btn" id="mic-fFieldImp" onclick="toggleVoiceDictation('fFieldImp', 'en-US')">🎤</button>
           </div>
-
-          <div class="pcr-field">
-            <div class="pcr-field-top">
-              <label for="pcrInterventions">Management &amp; Medications</label>
-            </div>
-            <input id="pcrInterventions" type="text" oninput="updatePcrOutput()" placeholder="O2 via NC, 12-lead ECG, IV access, Aspirin PO">
-          </div>
+          <textarea id="fFieldImp" oninput="buildPcrNarrative()"></textarea>
+          <span class="pcr-hint-note">Opinion formed which is outcome of the assessment and management process.</span>
         </div>
 
-        <div class="pcr-field-grid two-col">
-          <div class="pcr-field">
-            <div class="pcr-field-top">
-              <label for="pcrOutcome">Patient Outcome</label>
-            </div>
-            <select id="pcrOutcome" onchange="updatePcrOutput()">
-              <option value="Improved and transported to hospital">Improved and transported to hospital</option>
-              <option value="Stable and transported to hospital">Stable and transported to hospital</option>
-              <option value="Unstable; expedited transport to hospital">Unstable; expedited transport to hospital</option>
-              <option value="Refused transport after medical advice">Refused transport after medical advice</option>
-            </select>
-          </div>
-
-          <div class="pcr-field">
-            <div class="pcr-field-top">
-              <label for="pcrMdNotes">Narrative / MD Comments</label>
-              <div class="pcr-field-actions">
-                <button type="button" class="mic-mini-btn" id="mic-pcrMdNotes" onclick="toggleVoiceDictation('pcrMdNotes', 'en-US')">🎤 EN</button>
-              </div>
-            </div>
-            <input id="pcrMdNotes" type="text" oninput="updatePcrOutput()" placeholder="Additional notes or medical direction comments...">
-          </div>
-        </div>
-
-        <div class="group-title">المسودة الإنجليزية الطبية المولّدة (Clinical Narrative)</div>
+        <!-- Narrative -->
+        <div class="group-title">Narrative</div>
         <div id="pcrNarrativePreview" class="narrative-box"></div>
         <div id="pcrAuditBox" class="ai-box" style="margin-top:10px;"></div>
 
         <div class="pcr-action-bar">
-          <button type="button" class="ai-mini-btn" onclick="copyPcrNarrative()">📋 نسخ التقرير الإنجليزي</button>
-          <button type="button" class="ai-mini-btn" onclick="speakText(document.getElementById('pcrNarrativePreview').textContent, 'en-US')">🔊 نطق التقرير (EN)</button>
-          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف الصوت</button>
+          <button type="button" class="ai-mini-btn" onclick="copyPcrNarrative()">📋 نسخ Narrative</button>
+          <button type="button" class="ai-mini-btn" onclick="speakText(document.getElementById('pcrNarrativePreview').textContent, 'en-US')">🔊 نطق Narrative</button>
+          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
         </div>
         <div id="pcrCopyStatus" class="pcr-status-msg"></div>
       </div>
@@ -1199,6 +1301,7 @@ let currentSkillId = null;
 let activeView = 'home';
 let activeProtocolSection = 'all';
 let aiCurrentTab = 'summary';
+let hpiMode = 'pain';
 
 const I18N = {
   ar: {
@@ -1319,7 +1422,7 @@ function stopSpeech(){
 function toggleVoiceDictation(fieldId, langCode){
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SpeechRec){
-    alert(currentLang === 'ar' ? 'الإملاء الصوتي غير مدعوم في هذا المتصفح، يمكنك الكتابة أو استخدام القوالب الجاهزة.' : 'Voice dictation is not supported in this browser.');
+    alert(currentLang === 'ar' ? 'الإملاء الصوتي غير مدعوم في هذا المتصفح.' : 'Voice dictation is not supported in this browser.');
     return;
   }
   const btn = document.getElementById('mic-' + fieldId);
@@ -1345,7 +1448,7 @@ function toggleVoiceDictation(fieldId, langCode){
     if(target && transcript){
       const sep = target.value.trim() ? ' ' : '';
       target.value = target.value.trim() + sep + transcript.trim();
-      updatePcrOutput();
+      buildPcrNarrative();
     }
   };
   rec.onerror = rec.onend = () => {
@@ -1359,106 +1462,219 @@ function toggleVoiceDictation(fieldId, langCode){
 }
 
 /* =====================================================================
-   مُنشئ التقرير الطبي التفاعلي (PCR Writer & Clinical English Generator)
+   كتابة PCR حسب PCR Written Descriptions.pdf فقط + 6 سيناريوهات تدريبية
    ===================================================================== */
-const PCR_PRESETS = {
-  chest: {
-    gen: 'Adult male resting comfortably/anxious in sitting position, alert and oriented.',
-    chief: 'Severe substernal chest pain radiating to left arm',
-    opq: 'Onset 45 minutes ago while at rest, heavy/pressure quality (7/10), no known drug allergies, history of hypertension.',
-    field: 'Suspected Acute Coronary Syndrome / Chest Pain',
-    vitals: 'BP 142/88 mmHg, HR 96 bpm, RR 20/min, SpO2 97% (RA), GCS 15',
-    int: 'Supplemental O2 titrated, 12-lead ECG obtained, IV access established, Aspirin administered per protocol',
-    outcome: 'Improved and transported to hospital',
-    md: 'Monitored continuously en route; handover completed to ED team.'
+const PCR_SCENARIOS = {
+  s1: {
+    mode: 'pain',
+    general: '54-year-old male, appears sick and unstable, sitting upright in distress.',
+    chief: 'Severe chest pain causing patient/family to call EMS.',
+    nopain: '',
+    onset: 'Watching TV at home when chest pain began.',
+    provocation: 'Triggered by mild movement; rest does not relieve it.',
+    quality: 'Heavy, squeezing pressure.',
+    region: 'Substernal chest, radiating to left shoulder and inner left arm.',
+    severity: '8/10 right now.',
+    time: 'Started 30 minutes ago and has remained constant/worsening.',
+    signs: 'Diaphoresis, nausea, and chest pressure.',
+    allergies: 'No known drug or food allergies.',
+    medications: 'Atorvastatin and Amlodipine daily.',
+    past: 'Hypertension and hyperlipidemia.',
+    intake: 'Light tea and toast 3 hours ago.',
+    event: 'Sudden heavy chest pressure after dinner/TV watching prompted emergency call.',
+    fieldImp: 'Suspected acute coronary syndrome / cardiac chest pain requiring immediate care and transport.'
   },
-  rta: {
-    gen: 'Restrained driver found inside vehicle after road traffic collision, awake and alert.',
-    chief: 'Road traffic collision (front-end impact)',
-    opq: 'Impact occurred ~20 minutes prior to EMS arrival; mild neck and left shoulder discomfort, no loss of consciousness.',
-    field: 'Blunt Trauma — Road Traffic Collision',
-    vitals: 'BP 128/78 mmHg, HR 88 bpm, RR 18/min, SpO2 98%, GCS 15',
-    int: 'Cervical collar applied, spinal motion restriction/immobilization, bleeding/wound assessment completed',
-    outcome: 'Stable and transported to hospital',
-    md: 'Neurovascular status (PMS) intact prior to and after transport.'
+  s2: {
+    mode: 'nopain',
+    general: '41-year-old female, sick, currently alert but pale, seated on couch.',
+    chief: 'Sudden dizziness and near-syncope prompting EMS call.',
+    nopain: 'Patient has no pain; reports lightheadedness, weakness, and feeling faint without injury.',
+    onset: '', provocation: '', quality: '', region: '', severity: '', time: '',
+    signs: 'Pale skin, dizziness, shakiness, no pain.',
+    allergies: 'NKDA.',
+    medications: 'Insulin / oral hypoglycemic agent.',
+    past: 'Diabetes mellitus.',
+    intake: 'Skipped breakfast; last intake 14 hours ago (water).',
+    event: 'Fasting/missed meal led to dizziness and weakness at home.',
+    fieldImp: 'Suspected hypoglycemia / metabolic weakness without pain.'
   },
-  hypo: {
-    gen: 'Patient found drowsy/confused at home, patent airway with adequate breathing.',
-    chief: 'Altered mental status / suspected hypoglycemia',
-    opq: 'Gradual onset over 1 hour; history of diabetes mellitus, skipped meal earlier today, no known allergies.',
-    field: 'Suspected Hypoglycemia / Altered Level of Consciousness',
-    vitals: 'BP 124/76 mmHg, HR 92 bpm, RR 16/min, SpO2 98%, RBS 48 mg/dL, GCS 13',
-    int: 'Airway maintained, blood glucose checked, dextrose/glucose administered per protocol, repeat RBS checked',
-    outcome: 'Improved and transported to hospital',
-    md: 'Mental status improved following treatment; re-evaluated en route.'
+  s3: {
+    mode: 'nopain',
+    general: '28-year-old male, stable and not sick, sitting on roadside curb.',
+    chief: 'Minor slip and fall with no pain, family called EMS for checkup.',
+    nopain: 'Trauma without pain: patient reports a minor slip/bump with no pain anywhere and no bleeding.',
+    onset: '', provocation: '', quality: '', region: '', severity: '', time: '',
+    signs: 'No pain, no deformity or visible bleeding.',
+    allergies: 'None reported.',
+    medications: 'None.',
+    past: 'Healthy, no chronic medical problems.',
+    intake: 'Water 1 hour ago.',
+    event: 'Slipped on wet tile floor and regained balance without pain.',
+    fieldImp: 'Minor trauma without pain; full assessment completed.'
+  },
+  s4: {
+    mode: 'pain',
+    general: '36-year-old female, appears sick and uncomfortable, lying on side.',
+    chief: 'Sudden severe flank/abdominal pain prompting EMS call.',
+    nopain: '',
+    onset: 'Walking indoors when sharp pain started.',
+    provocation: 'Restless; no position completely relieves it.',
+    quality: 'Sharp, colicky pain.',
+    region: 'Right flank radiating toward lower abdomen/groin.',
+    severity: '7/10 currently.',
+    time: 'Began 1 hour ago in waves.',
+    signs: 'Flank pain and mild nausea.',
+    allergies: 'Penicillin allergy.',
+    medications: 'None regular.',
+    past: 'History of kidney stones.',
+    intake: 'Water 2 hours ago.',
+    event: 'Sudden onset of right flank pain led to calling EMS.',
+    fieldImp: 'Suspected renal colic / acute abdominal-flank pain.'
+  },
+  s5: {
+    mode: 'nopain',
+    general: '63-year-old male, sick and unstable, sitting leaning forward.',
+    chief: 'Shortness of breath causing patient to call EMS.',
+    nopain: 'Medical condition without pain: patient experiences difficulty breathing without chest pain.',
+    onset: '', provocation: '', quality: '', region: '', severity: '', time: '',
+    signs: 'Shortness of breath, using accessory muscles, no pain.',
+    allergies: 'No known allergies.',
+    medications: 'Inhaler as needed.',
+    past: 'Asthma / COPD.',
+    intake: 'Soup 4 hours ago.',
+    event: 'Gradual worsening of shortness of breath before calling EMS.',
+    fieldImp: 'Acute respiratory distress without pain.'
+  },
+  s6: {
+    mode: 'pain',
+    general: '19-year-old male, stable, sitting on bench supporting right forearm.',
+    chief: 'Right forearm pain after falling on outstretched hand.',
+    nopain: '',
+    onset: 'Playing sports/walking when fall occurred.',
+    provocation: 'Any movement of forearm increases pain; splinting/support eases it.',
+    quality: 'Aching and throbbing pain.',
+    region: 'Right distal forearm, localized to wrist/forearm.',
+    severity: '6/10 at rest.',
+    time: 'Started 40 minutes ago and persists when moved.',
+    signs: 'Localized swelling and pain on movement.',
+    allergies: 'No known allergies.',
+    medications: 'None.',
+    past: 'No prior medical problems.',
+    intake: 'Juice and sandwich 2 hours ago.',
+    event: 'Fall onto outstretched hand caused right forearm pain.',
+    fieldImp: 'Suspected right forearm musculoskeletal injury / fracture.'
   }
 };
 
-function loadPcrPreset(key){
-  const p = PCR_PRESETS[key];
-  if(!p) return;
-  document.getElementById('pcrGenImp').value = p.gen;
-  document.getElementById('pcrChiefMoI').value = p.chief;
-  document.getElementById('pcrOpqrst').value = p.opq;
-  document.getElementById('pcrFieldImp').value = p.field;
-  document.getElementById('pcrVitals').value = p.vitals;
-  document.getElementById('pcrInterventions').value = p.int;
-  document.getElementById('pcrOutcome').value = p.outcome;
-  document.getElementById('pcrMdNotes').value = p.md;
-  updatePcrOutput();
+function setHpiMode(mode){
+  hpiMode = mode;
+  document.getElementById('hpiBtnPain').classList.toggle('active', mode === 'pain');
+  document.getElementById('hpiBtnNoPain').classList.toggle('active', mode === 'nopain');
+  document.getElementById('hpiPainBox').classList.toggle('hidden', mode !== 'pain');
+  document.getElementById('hpiNoPainBox').classList.toggle('hidden', mode !== 'nopain');
+  buildPcrNarrative();
+}
+
+function loadPcrScenario(key){
+  const s = PCR_SCENARIOS[key];
+  if(!s) return;
+  document.querySelectorAll('.pcr-toolbar .pcr-preset-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('preset-' + key);
+  if(activeBtn) activeBtn.classList.add('active');
+
+  document.getElementById('fGeneralImp').value = s.general;
+  document.getElementById('fChiefMoi').value = s.chief;
+  document.getElementById('fNoPainDesc').value = s.nopain;
+  document.getElementById('fOnset').value = s.onset;
+  document.getElementById('fProvocation').value = s.provocation;
+  document.getElementById('fQuality').value = s.quality;
+  document.getElementById('fRegionRadiation').value = s.region;
+  document.getElementById('fSeverity').value = s.severity;
+  document.getElementById('fTime').value = s.time;
+  document.getElementById('fSignsSymptoms').value = s.signs;
+  document.getElementById('fAllergies').value = s.allergies;
+  document.getElementById('fMedications').value = s.medications;
+  document.getElementById('fPastMedical').value = s.past;
+  document.getElementById('fLastOralIntake').value = s.intake;
+  document.getElementById('fEvent').value = s.event;
+  document.getElementById('fFieldImp').value = s.fieldImp;
+  setHpiMode(s.mode);
 }
 
 function clearPcrForm(){
-  ['pcrGenImp','pcrChiefMoI','pcrOpqrst','pcrFieldImp','pcrVitals','pcrInterventions','pcrMdNotes'].forEach(id => {
+  document.querySelectorAll('.pcr-toolbar .pcr-preset-btn').forEach(b => b.classList.remove('active'));
+  ['fGeneralImp','fChiefMoi','fNoPainDesc','fOnset','fProvocation','fQuality','fRegionRadiation','fSeverity','fTime',
+   'fSignsSymptoms','fAllergies','fMedications','fPastMedical','fLastOralIntake','fEvent','fFieldImp'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.value = '';
   });
   document.getElementById('pcrCopyStatus').textContent = '';
-  updatePcrOutput();
+  buildPcrNarrative();
 }
 
-function updatePcrOutput(){
-  const gen = (document.getElementById('pcrGenImp')?.value || '').trim();
-  const chief = (document.getElementById('pcrChiefMoI')?.value || '').trim();
-  const opq = (document.getElementById('pcrOpqrst')?.value || '').trim();
-  const field = (document.getElementById('pcrFieldImp')?.value || '').trim();
-  const vitals = (document.getElementById('pcrVitals')?.value || '').trim();
-  const inter = (document.getElementById('pcrInterventions')?.value || '').trim();
-  const outcome = (document.getElementById('pcrOutcome')?.value || '').trim();
-  const md = (document.getElementById('pcrMdNotes')?.value || '').trim();
+function buildPcrNarrative(){
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const general = v('fGeneralImp');
+  const chief = v('fChiefMoi');
+  const noPain = v('fNoPainDesc');
+  const onset = v('fOnset');
+  const prov = v('fProvocation');
+  const qual = v('fQuality');
+  const reg = v('fRegionRadiation');
+  const sev = v('fSeverity');
+  const time = v('fTime');
+  const signs = v('fSignsSymptoms');
+  const alg = v('fAllergies');
+  const meds = v('fMedications');
+  const pmh = v('fPastMedical');
+  const loi = v('fLastOralIntake');
+  const ev = v('fEvent');
+  const fieldImp = v('fFieldImp');
 
-  const lines = [];
-  if(gen || chief){
-    lines.push(`EMS responded for a patient presenting with ${chief || 'acute complaint'}. General impression: ${gen || 'assessed on scene'}.`);
+  const parts = [];
+  if(general || chief){
+    parts.push(`General Impression: ${general || 'Not specified'}. Chief Complaint / MOI: ${chief || 'Not specified'}.`);
   }
-  if(opq){
-    lines.push(`History & symptoms (OPQRST/SAMPLE): ${opq}`);
-  }
-  if(vitals){
-    lines.push(`Initial/recorded vitals: ${vitals}.`);
-  }
-  if(field){
-    lines.push(`Field impression: ${field}.`);
-  }
-  if(inter){
-    lines.push(`Prehospital management provided: ${inter}.`);
-  }
-  lines.push(`Outcome: ${outcome}.${md ? ' ' + md : ''}`);
-
-  const narrativeEl = document.getElementById('pcrNarrativePreview');
-  if(narrativeEl){
-    narrativeEl.textContent = lines.join('\n\n');
+  if(hpiMode === 'nopain'){
+    if(noPain) parts.push(`History of Present Illness (No Pain): ${noPain}`);
+  } else {
+    const opq = [
+      onset ? `Onset: ${onset}` : '',
+      prov ? `Provocation: ${prov}` : '',
+      qual ? `Quality: ${qual}` : '',
+      reg ? `Region/Radiation: ${reg}` : '',
+      sev ? `Severity: ${sev}` : '',
+      time ? `Time: ${time}` : ''
+    ].filter(Boolean).join('; ');
+    if(opq) parts.push(`History of Present Illness (OPQRST): ${opq}.`);
   }
 
+  const sample = [
+    signs ? `S: ${signs}` : '',
+    alg ? `A: ${alg}` : '',
+    meds ? `M: ${meds}` : '',
+    pmh ? `P: ${pmh}` : '',
+    loi ? `L: ${loi}` : '',
+    ev ? `E: ${ev}` : ''
+  ].filter(Boolean).join(' | ');
+  if(sample) parts.push(`SAMPLE: ${sample}.`);
+
+  if(fieldImp) parts.push(`Field Impression: ${fieldImp}`);
+
+  const preview = document.getElementById('pcrNarrativePreview');
+  if(preview) preview.textContent = parts.join('\n\n');
+
+  const hpiReady = hpiMode === 'nopain' ? Boolean(noPain) : Boolean(onset || qual || reg || sev || time);
+  const sampleReady = Boolean(signs || alg || meds || pmh || loi || ev);
   const checks = [
-    { label: 'الشكوى الرئيسية أو الآلية (Chief Complaint / MOI)', ok: Boolean(chief) },
-    { label: 'تفاصيل القصة والأعراض (OPQRST / History)', ok: Boolean(opq) },
-    { label: 'الانطباع الميداني (Field Impression)', ok: Boolean(field) },
-    { label: 'العلامات الحيوية والتدخلات (Vitals & Management)', ok: Boolean(vitals && inter) }
+    { label: 'General Impression & Chief Complaint / MOI', ok: Boolean(general && chief) },
+    { label: hpiMode === 'nopain' ? 'HPI (Medical / Trauma No Pain)' : 'HPI (Medical Pain — OPQRST)', ok: hpiReady },
+    { label: 'SAMPLE History', ok: sampleReady },
+    { label: 'FIELD IMPRESSION', ok: Boolean(fieldImp) }
   ];
-  const auditEl = document.getElementById('pcrAuditBox');
-  if(auditEl){
-    auditEl.innerHTML = '<strong>مراجعة اكتمال الحقول الكتابية للتدريب:</strong>' +
+  const audit = document.getElementById('pcrAuditBox');
+  if(audit){
+    audit.innerHTML = '<strong>مراجعة الحقول الكتابية المعتمدة:</strong>' +
       checks.map(c => `<div style="margin-top:4px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} ${esc(c.label)}</div>`).join('');
   }
 }
@@ -1467,14 +1683,14 @@ function copyPcrNarrative(){
   const txt = document.getElementById('pcrNarrativePreview')?.textContent || '';
   if(!txt.trim()) return;
   navigator.clipboard?.writeText(txt).then(() => {
-    document.getElementById('pcrCopyStatus').textContent = '✓ تم نسخ التقرير الطبي الإنجليزي بنجاح.';
+    document.getElementById('pcrCopyStatus').textContent = '✓ تم نسخ Narrative بنجاح.';
   }).catch(() => {
-    document.getElementById('pcrCopyStatus').textContent = '✓ التقرير جاهز للنسخ اليدوي من المربع أعلاه.';
+    document.getElementById('pcrCopyStatus').textContent = '✓ النص جاهز للنسخ من مربع Narrative.';
   });
 }
 
 /* =====================================================================
-   منطق المساعد الذكي: التلخيص ومراجعة المعلومات
+   المساعد الذكي: التلخيص ومراجعة المعلومات
    ===================================================================== */
 function getActiveContextRecord(){
   if(activeView === 'protocols' && currentProtocolId && DB.protocols[currentProtocolId]){
@@ -2252,7 +2468,7 @@ function renderActiveView(){
   if(activeView==='skills') currentSkillId ? renderSkillDetail(currentSkillId) : renderSkills();
   if(activeView==='algorithms') renderAlgorithms();
   if(activeView==='appendix') renderAppendix();
-  if(activeView==='pcr') updatePcrOutput();
+  if(activeView==='pcr') buildPcrNarrative();
 }
 
 function filterList(kind){
@@ -2319,7 +2535,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   ensureFab();
   applyTheme();
   setupSearch();
-  updatePcrOutput();
+  loadPcrScenario('s1');
   await loadData();
   applyLanguage();
 });
