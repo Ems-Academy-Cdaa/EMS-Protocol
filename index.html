@@ -14,7 +14,7 @@
   <style>
     :root {
       color-scheme: light;
-      --cdaa-primary: #988E5C;        /* RGB(152, 142, 92) */
+      --cdaa-primary: #988E5C;
       --cdaa-dark: #6E663F;
       --cdaa-darker: #464024;
       --cdaa-soft: #F6F4EC;
@@ -267,7 +267,6 @@
       font-weight: 800;
       flex: none;
     }
-    .detail-panel .back-btn { background: var(--cdaa-soft); color: var(--cdaa-darker); border-color: var(--border); margin-bottom: 12px; }
 
     .list-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .list-card {
@@ -350,7 +349,7 @@
       color: #fff;
       border: 0;
       border-radius: 20px;
-      padding: 5px 13px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 800;
     }
@@ -381,15 +380,8 @@
     .field-label { font-weight: 800; color: var(--cdaa-primary); display: block; margin: 8px 0 2px; }
     .data-value { white-space: pre-wrap; }
 
-    /* =====================================================================
-       ورشة كتابة التقرير PCR (مبنية على PCR Written Descriptions.pdf فقط)
-       ===================================================================== */
-    .pcr-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    /* PCR */
+    .pcr-toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .pcr-preset-btn {
       border: 1px solid var(--border);
       background: var(--cdaa-soft);
@@ -405,12 +397,7 @@
       color: #fff;
       border-color: var(--cdaa-dark);
     }
-    .pcr-mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
+    .pcr-mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
     .pcr-mode-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -420,20 +407,9 @@
       font-size: 12.5px;
       font-weight: 800;
     }
-    .pcr-mode-btn.active {
-      background: var(--cdaa-primary);
-      color: #fff;
-      border-color: var(--cdaa-dark);
-    }
-    .pcr-field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-      margin-top: 10px;
-    }
-    @media(min-width: 600px) {
-      .pcr-field-grid.two-col { grid-template-columns: 1fr 1fr; }
-    }
+    .pcr-mode-btn.active { background: var(--cdaa-primary); color: #fff; border-color: var(--cdaa-dark); }
+    .pcr-field-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 10px; }
+    @media(min-width: 600px) { .pcr-field-grid.two-col { grid-template-columns: 1fr 1fr; } }
     .pcr-field {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -443,17 +419,8 @@
       flex-direction: column;
       gap: 6px;
     }
-    .pcr-field-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .pcr-field-top label {
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--cdaa-darker);
-    }
+    .pcr-field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pcr-field-top label { font-weight: 800; font-size: 13px; color: var(--cdaa-darker); }
     [data-theme="dark"] .pcr-field-top label { color: #EAE5D3; }
     .pcr-field-actions { display: flex; align-items: center; gap: 5px; }
     .mic-mini-btn {
@@ -465,11 +432,7 @@
       font-size: 11px;
       font-weight: 800;
     }
-    .mic-mini-btn.listening {
-      background: var(--red);
-      color: #fff;
-      border-color: var(--red);
-    }
+    .mic-mini-btn.listening { background: var(--red); color: #fff; border-color: var(--red); }
     .pcr-field textarea, .pcr-field input {
       width: 100%;
       border: 1px solid var(--border);
@@ -494,18 +457,8 @@
       line-height: 1.7;
       white-space: pre-wrap;
     }
-    .pcr-action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .pcr-status-msg {
-      margin-top: 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--green);
-    }
+    .pcr-action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pcr-status-msg { margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--green); }
 
     /* المساعد الذكي */
     .ai-modal {
@@ -522,8 +475,8 @@
     @media(min-width: 640px) { .ai-modal { align-items: center; } }
     .ai-sheet {
       width: 100%;
-      max-width: 620px;
-      max-height: 86vh;
+      max-width: 640px;
+      max-height: 88vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 5px solid var(--cdaa-primary);
@@ -554,8 +507,8 @@
     }
     .ai-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       padding: 10px 16px 0;
     }
     .ai-tab {
@@ -563,15 +516,11 @@
       background: var(--surface-2);
       color: var(--text);
       border-radius: 12px;
-      padding: 9px;
-      font-size: 13px;
+      padding: 9px 6px;
+      font-size: 12px;
       font-weight: 800;
     }
-    .ai-tab.active {
-      background: var(--cdaa-primary);
-      color: #fff;
-      border-color: var(--cdaa-dark);
-    }
+    .ai-tab.active { background: var(--cdaa-primary); color: #fff; border-color: var(--cdaa-dark); }
     .ai-body {
       padding: 14px 16px 12px;
       overflow: auto;
@@ -592,7 +541,7 @@
     .ai-check-ok { color: var(--green); font-weight: 800; }
     .ai-check-warn { color: var(--amber); font-weight: 800; }
 
-    /* زر «تذكير» العائم ونافذة التذكير السريع بنفس الهوية */
+    /* تذكير سريع */
     .fab-recall {
       position: fixed;
       inset-inline-start: 14px;
@@ -636,12 +585,7 @@
       background: linear-gradient(115deg, var(--cdaa-darker), var(--cdaa-primary));
       color: #fff;
     }
-    .recall-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 10px 12px 0;
-      overflow-x: auto;
-    }
+    .recall-tabs { display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; }
     .rc-tab {
       flex: 1;
       white-space: nowrap;
@@ -653,25 +597,9 @@
       font-weight: 800;
       font-size: 13px;
     }
-    .rc-tab.active {
-      background: var(--cdaa-primary);
-      color: #fff;
-      border-color: var(--cdaa-dark);
-    }
-    .recall-body {
-      flex: 1;
-      overflow: auto;
-      padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 24px);
-    }
-    .rc-progress {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
+    .rc-tab.active { background: var(--cdaa-primary); color: #fff; border-color: var(--cdaa-dark); }
+    .recall-body { flex: 1; overflow: auto; padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 24px); }
+    .rc-progress { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
     .rc-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -700,25 +628,10 @@
     .rc-line strong { font-size: 12px; color: var(--cdaa-darker); }
     [data-theme="dark"] .rc-line strong { color: #EAE5D3; }
     .rc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
-    .rc-btn {
-      padding: 13px;
-      border-radius: 14px;
-      border: 0;
-      background: var(--cdaa-primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 14.5px;
-    }
+    .rc-btn { padding: 13px; border-radius: 14px; border: 0; background: var(--cdaa-primary); color: #fff; font-weight: 800; font-size: 14.5px; }
     .rc-btn.ghost { background: var(--cdaa-soft); color: var(--text); border: 1px solid var(--border); }
     .rc-btn.big { width: 100%; margin-top: 16px; padding: 16px; font-size: 16px; }
-    .rc-link {
-      background: none;
-      border: 0;
-      color: var(--cdaa-darker);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 8px;
-    }
+    .rc-link { background: none; border: 0; color: var(--cdaa-darker); font-weight: 800; font-size: 13px; padding: 8px; }
     [data-theme="dark"] .rc-link { color: #EAE5D3; }
     .rc-big { font-size: 44px; }
     .rc-ref {
@@ -827,49 +740,16 @@
       padding: 0 11px;
     }
     .algo-btn:disabled { opacity: 0.35; }
-    .algo-mode-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--cdaa-soft);
-      border-bottom: 1px solid var(--border);
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .algo-mode-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 20px;
-      padding: 6px 16px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
+    .algo-mode-tabs { display: flex; gap: 8px; padding: 8px 12px; background: var(--cdaa-soft); border-bottom: 1px solid var(--border); justify-content: center; flex-wrap: wrap; }
+    .algo-mode-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 20px; padding: 6px 16px; font-size: 12.5px; font-weight: 800; }
     .algo-mode-tab.active { background: var(--cdaa-primary); color: #fff; border-color: var(--cdaa-dark); }
     .algo-scroll { flex: 1; overflow: auto; background: #FFFFFF; direction: ltr; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
     .algo-scroll img { display: block; width: 100%; height: auto; margin: 0 auto; filter: contrast(1.12) saturate(1.05); }
     .algo-flow-canvas { flex: 1; overflow: auto; padding: 18px 14px 40px; background: var(--bg); direction: ltr; text-align: center; }
 
     .flow-container { max-width: 560px; margin: 0 auto; }
-    .flow-header-page {
-      display: inline-block;
-      margin-bottom: 10px;
-      background: var(--cdaa-tint);
-      color: var(--cdaa-darker);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 3px 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .flow-box {
-      background: var(--surface);
-      border: 2px solid var(--cdaa-primary);
-      border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      text-align: left;
-    }
+    .flow-header-page { display: inline-block; margin-bottom: 10px; background: var(--cdaa-tint); color: var(--cdaa-darker); border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; font-size: 11.5px; font-weight: 800; }
+    .flow-box { background: var(--surface); border: 2px solid var(--cdaa-primary); border-radius: 14px; padding: 13px 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); text-align: left; }
     .flow-box.start { background: linear-gradient(135deg, var(--cdaa-darker), var(--cdaa-primary)); color: #fff; border-color: var(--cdaa-darker); text-align: center; }
     .flow-box.critical { border-color: var(--red); background: #FEF2F2; color: #1F2937; }
     .flow-box.warning { border-color: var(--amber); background: #FFFBEB; color: #1F2937; }
@@ -886,13 +766,7 @@
     .branch-pill.yes { background: var(--green); }
     .branch-pill.no { background: var(--red); }
 
-    .algo-tools {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px);
-      background: var(--cdaa-darker);
-    }
+    .algo-tools { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--cdaa-darker); }
     body.no-scroll { overflow: hidden; }
 
     .zone-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1008,7 +882,7 @@
     <!-- قسم كتابة التقرير PCR بناءً على PCR Written Descriptions.pdf فقط -->
     <section id="view-pcr" class="view">
       <div class="view-top">
-        <button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button>
+        <button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button>
         <div>
           <h1>كتابة التقرير PCR (Written Descriptions)</h1>
           <p>General Impression · Chief Complaint/MOI · HPI · SAMPLE · Field Impression · Narrative</p>
@@ -1027,7 +901,6 @@
           <button type="button" class="pcr-preset-btn" onclick="clearPcrForm()">🧹 تفريغ</button>
         </div>
 
-        <!-- General Impression & Chief Complaint / MOI -->
         <div class="pcr-field-grid two-col">
           <div class="pcr-field">
             <div class="pcr-field-top">
@@ -1052,14 +925,12 @@
           </div>
         </div>
 
-        <!-- History of Present Illness Mode Selector -->
         <div class="group-title">History of Present Illness</div>
         <div class="pcr-mode-switch">
           <button type="button" class="pcr-mode-btn active" id="hpiBtnPain" onclick="setHpiMode('pain')">Medical Pain (OPQRST History)</button>
           <button type="button" class="pcr-mode-btn" id="hpiBtnNoPain" onclick="setHpiMode('nopain')">Medical / Trauma No Pain</button>
         </div>
 
-        <!-- No Pain Block -->
         <div id="hpiNoPainBox" class="pcr-field hidden">
           <div class="pcr-field-top">
             <label for="fNoPainDesc">Medical No Pain / Trauma No Pain — Describe what patient has</label>
@@ -1069,7 +940,6 @@
           <span class="pcr-hint-note">Describe what the patient has when there is no pain (medical or trauma).</span>
         </div>
 
-        <!-- OPQRST Block -->
         <div id="hpiPainBox">
           <div class="pcr-field-grid two-col">
             <div class="pcr-field">
@@ -1128,7 +998,6 @@
           </div>
         </div>
 
-        <!-- SAMPLE History -->
         <div class="group-title">SAMPLE History</div>
         <div class="pcr-field-grid two-col">
           <div class="pcr-field">
@@ -1186,7 +1055,6 @@
           </div>
         </div>
 
-        <!-- FIELD IMPRESSION -->
         <div class="pcr-field" style="margin-top:12px;">
           <div class="pcr-field-top">
             <label for="fFieldImp">FIELD IMPRESSION</label>
@@ -1196,7 +1064,6 @@
           <span class="pcr-hint-note">Opinion formed which is outcome of the assessment and management process.</span>
         </div>
 
-        <!-- Narrative -->
         <div class="group-title">Narrative</div>
         <div id="pcrNarrativePreview" class="narrative-box"></div>
         <div id="pcrAuditBox" class="ai-box" style="margin-top:10px;"></div>
@@ -1204,6 +1071,7 @@
         <div class="pcr-action-bar">
           <button type="button" class="ai-mini-btn" onclick="copyPcrNarrative()">📋 نسخ Narrative</button>
           <button type="button" class="ai-mini-btn" onclick="speakText(document.getElementById('pcrNarrativePreview').textContent, 'en-US')">🔊 نطق Narrative</button>
+          <button type="button" class="ai-mini-btn" onclick="openAiModal('audit')">🤖 تدقيق المساعد</button>
           <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
         </div>
         <div id="pcrCopyStatus" class="pcr-status-msg"></div>
@@ -1211,38 +1079,38 @@
     </section>
 
     <section id="view-protocols" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر البروتوكول المطلوب.</p></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 id="protocolsHeading" data-i18n="protocols">البروتوكولات</h1><p id="protocolsSubheading" data-i18n="protocolsIntro">اختر البروتوكول المطلوب.</p></div></div>
       <div id="searchBar-protocols" class="list-search"><input type="search" id="listSearch-protocols" oninput="filterList('protocols')" autocomplete="off"></div>
       <div id="protocolsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="protocolDetail"></div>
     </section>
 
     <section id="view-drugs" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="drugs">الأدوية</h1><p data-i18n="drugsIntro">معلومات الأدوية والجرعات المعتمدة.</p></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="drugs">الأدوية</h1><p data-i18n="drugsIntro">معلومات الأدوية والجرعات المعتمدة.</p></div></div>
       <div id="searchBar-drugs" class="list-search"><input type="search" id="listSearch-drugs" oninput="filterList('drugs')" autocomplete="off"></div>
       <div id="drugsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="drugDetail"></div>
     </section>
 
     <section id="view-skills" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="skills">المهارات</h1><p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="skills">المهارات</h1><p data-i18n="skillsIntro">المهارات والإجراءات الإسعافية.</p></div></div>
       <div id="searchBar-skills" class="list-search"><input type="search" id="listSearch-skills" oninput="filterList('skills')" autocomplete="off"></div>
       <div id="skillsList" class="loading-state" data-i18n="loading">جارٍ تحميل البيانات...</div>
       <div id="skillDetail"></div>
     </section>
 
     <section id="view-algorithms" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">مخططات اتخاذ القرار السريري عالية الدقة مع أرقام الصفحات.</p></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="algorithms">الخوارزميات</h1><p data-i18n="algorithmsIntro">مخططات اتخاذ القرار السريري عالية الدقة مع أرقام الصفحات.</p></div></div>
       <div id="algorithmsList"></div>
     </section>
 
     <section id="view-appendix" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الملاحق</h1><p>الترميز اللوني للأطفال — ص 343–347 مطبوعة (PDF 344–348)</p></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()">رجوع</button><div><h1>الملاحق</h1><p>الترميز اللوني للأطفال — ص 343–347 مطبوعة (PDF 344–348)</p></div></div>
       <div id="appendixContent"></div>
     </section>
 
     <section id="view-about" class="view">
-      <div class="view-top"><button class="back-btn" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="about">حول التطبيق</h1></div></div>
+      <div class="view-top"><button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button><div><h1 data-i18n="about">حول التطبيق</h1></div></div>
       <div class="about-card">
         <h2>CDAA EMS Protocol</h2>
         <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية — هيئة الدفاع المدني والإسعاف.</p>
@@ -1252,29 +1120,31 @@
       </div>
     </section>
 
-    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>المفضلة</h1></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
-    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>آخر العناصر</h1></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
-    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
+    <section id="view-favorites" class="view"><div class="view-top"><button class="back-btn" type="button" onclick="goBack()">رجوع</button><div><h1>المفضلة</h1></div></div><div class="empty-state">لا توجد عناصر محفوظة حالياً.</div></section>
+    <section id="view-recent" class="view"><div class="view-top"><button class="back-btn" type="button" onclick="goBack()">رجوع</button><div><h1>آخر العناصر</h1></div></div><div class="empty-state">ستظهر هنا العناصر التي تمت زيارتها.</div></section>
+    <section id="view-settings" class="view"><div class="view-top"><button class="back-btn" type="button" onclick="goBack()">رجوع</button><div><h1>الإعدادات</h1></div></div><div class="settings-card"><button class="settings-row" onclick="document.getElementById('langToggle').click()"><span>🌐 اللغة / Language</span><strong>تغيير ›</strong></button><button class="settings-row" onclick="document.getElementById('themeToggle').click()"><span>◐ المظهر الليلي</span><strong>تغيير ›</strong></button><div class="settings-row"><span>🔤 حجم الخط</span><select aria-label="حجم الخط" onchange="document.documentElement.style.setProperty('--reader-scale',this.value)"><option value="1">عادي</option><option value="1.08">كبير</option><option value="1.16">كبير جداً</option></select></div><button class="settings-row" onclick="switchView('about')"><span>ℹ️ حول التطبيق</span><strong>›</strong></button><div class="settings-row"><span>إعداد هذا المرجع</span><strong>سمير العويسي</strong></div></div></section>
   </main>
 
-  <!-- نافذة المساعد الذكي (مراجعة المعلومات + التلخيص + الصوت) -->
+  <!-- نافذة المساعد الذكي العملية -->
   <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="ai-sheet">
       <div class="ai-head">
-        <h3 id="aiModalTitle">🤖 المساعد الذكي — مراجعة وتلخيص</h3>
+        <h3 id="aiModalTitle">🤖 المساعد الميداني الذكي</h3>
         <button type="button" class="ai-close" onclick="closeAiModal()">✕</button>
       </div>
       <div class="ai-tabs">
-        <button type="button" id="aiTabSummary" class="ai-tab active" onclick="setAiTab('summary')">📝 تلخيص المعلومات</button>
-        <button type="button" id="aiTabReview" class="ai-tab" onclick="setAiTab('review')">🔎 مراجعة البيانات</button>
+        <button type="button" id="aiTabAudit" class="ai-tab active" onclick="setAiTab('audit')">🩺 تدقيق PCR</button>
+        <button type="button" id="aiTabBrief" class="ai-tab" onclick="setAiTab('brief')">📝 ملخص عملي</button>
+        <button type="button" id="aiTabCheck" class="ai-tab" onclick="setAiTab('check')">✔ نقاط تحقق</button>
       </div>
       <div id="aiBody" class="ai-body"></div>
       <div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="ai-mini-btn" onclick="speakAiContent()">🔊 قراءة صوتية</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="ai-mini-btn" onclick="copyAiContent()">📋 نسخ</button>
+          <button type="button" class="ai-mini-btn" onclick="speakAiContent()">🔊 قراءة</button>
           <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
         </div>
-        <button type="button" class="ai-mini-btn" onclick="closeAiModal();openRecall();">⚡ فتح التذكير السريع</button>
+        <button type="button" class="ai-mini-btn" onclick="closeAiModal();openRecall();">⚡ تذكير سريع</button>
       </div>
     </div>
   </div>
@@ -1300,7 +1170,7 @@ let currentDrugId = null;
 let currentSkillId = null;
 let activeView = 'home';
 let activeProtocolSection = 'all';
-let aiCurrentTab = 'summary';
+let aiCurrentTab = 'audit';
 let hpiMode = 'pain';
 
 const I18N = {
@@ -1321,7 +1191,7 @@ const I18N = {
     indications:'دواعي الاستخدام',assessment:'التقييم',interventions:'التدخلات',medications:'الأدوية',
     medical_direction:'التوجيه الطبي',notes:'ملاحظات',noSearch:'لا توجد نتائج مطابقة.',protocol:'بروتوكول',skill:'مهارة',drug:'دواء',
     noIntervention:'لا توجد بيانات تدخلات لهذا المستوى في ملف البيانات.',
-    aiSmartBtn:'🤖 المساعد الذكي (تلخيص ومراجعة)',
+    aiSmartBtn:'🤖 المساعد الميداني',
     recallBtn:'تذكير'
   },
   en: {
@@ -1341,7 +1211,7 @@ const I18N = {
     indications:'Indications',assessment:'Assessment',interventions:'Interventions',medications:'Medications',
     medical_direction:'Medical direction',notes:'Notes',noSearch:'No matching results.',protocol:'Protocol',skill:'Skill',drug:'Drug',
     noIntervention:'No intervention data is available for this provider level.',
-    aiSmartBtn:'🤖 Smart Assistant (Summary & Review)',
+    aiSmartBtn:'🤖 Field Assistant',
     recallBtn:'Recall'
   }
 };
@@ -1389,12 +1259,10 @@ function pgText(o){
 }
 function officialPagePill(pageStr){
   if(!pageStr) return '';
-  return `<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pageStr)}</span><button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button></div>`;
+  return `<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pageStr)}</span><button type="button" class="ai-mini-btn" onclick="openAiModal('brief')">${esc(t('aiSmartBtn'))}</button></div>`;
 }
 
-/* =====================================================================
-   المساعد الصوتي (النطق الصوتي TTS والإملاء الصوتي STT)
-   ===================================================================== */
+/* الصوت والإملاء */
 let activeRecognition = null;
 let activeMicFieldId = null;
 
@@ -1461,9 +1329,7 @@ function toggleVoiceDictation(fieldId, langCode){
   rec.start();
 }
 
-/* =====================================================================
-   كتابة PCR حسب PCR Written Descriptions.pdf فقط + 6 سيناريوهات تدريبية
-   ===================================================================== */
+/* PCR Written Descriptions.pdf + 6 سيناريوهات */
 const PCR_SCENARIOS = {
   s1: {
     mode: 'pain',
@@ -1612,7 +1478,7 @@ function clearPcrForm(){
   buildPcrNarrative();
 }
 
-function buildPcrNarrative(){
+function getPcrSnapshot(){
   const v = id => (document.getElementById(id)?.value || '').trim();
   const general = v('fGeneralImp');
   const chief = v('fChiefMoi');
@@ -1631,6 +1497,23 @@ function buildPcrNarrative(){
   const ev = v('fEvent');
   const fieldImp = v('fFieldImp');
 
+  const opqItems = [
+    { key: 'Onset', val: onset },
+    { key: 'Provocation', val: prov },
+    { key: 'Quality', val: qual },
+    { key: 'Region/Radiation', val: reg },
+    { key: 'Severity', val: sev },
+    { key: 'Time', val: time }
+  ];
+  const sampleItems = [
+    { key: 'Signs & Symptoms', val: signs },
+    { key: 'Allergies', val: alg },
+    { key: 'Medications', val: meds },
+    { key: 'Past Medical History', val: pmh },
+    { key: 'Last Oral Intake', val: loi },
+    { key: 'Event', val: ev }
+  ];
+
   const parts = [];
   if(general || chief){
     parts.push(`General Impression: ${general || 'Not specified'}. Chief Complaint / MOI: ${chief || 'Not specified'}.`);
@@ -1638,39 +1521,36 @@ function buildPcrNarrative(){
   if(hpiMode === 'nopain'){
     if(noPain) parts.push(`History of Present Illness (No Pain): ${noPain}`);
   } else {
-    const opq = [
-      onset ? `Onset: ${onset}` : '',
-      prov ? `Provocation: ${prov}` : '',
-      qual ? `Quality: ${qual}` : '',
-      reg ? `Region/Radiation: ${reg}` : '',
-      sev ? `Severity: ${sev}` : '',
-      time ? `Time: ${time}` : ''
-    ].filter(Boolean).join('; ');
-    if(opq) parts.push(`History of Present Illness (OPQRST): ${opq}.`);
+    const filledOpq = opqItems.filter(x => x.val).map(x => `${x.key}: ${x.val}`).join('; ');
+    if(filledOpq) parts.push(`History of Present Illness (OPQRST): ${filledOpq}.`);
   }
-
-  const sample = [
-    signs ? `S: ${signs}` : '',
-    alg ? `A: ${alg}` : '',
-    meds ? `M: ${meds}` : '',
-    pmh ? `P: ${pmh}` : '',
-    loi ? `L: ${loi}` : '',
-    ev ? `E: ${ev}` : ''
-  ].filter(Boolean).join(' | ');
-  if(sample) parts.push(`SAMPLE: ${sample}.`);
-
+  const filledSample = sampleItems.filter(x => x.val).map(x => `${x.key}: ${x.val}`).join(' | ');
+  if(filledSample) parts.push(`SAMPLE: ${filledSample}.`);
   if(fieldImp) parts.push(`Field Impression: ${fieldImp}`);
 
-  const preview = document.getElementById('pcrNarrativePreview');
-  if(preview) preview.textContent = parts.join('\n\n');
+  return {
+    general, chief, noPain, onset, prov, qual, reg, sev, time,
+    signs, alg, meds, pmh, loi, ev, fieldImp,
+    opqItems, sampleItems,
+    narrative: parts.join('\n\n')
+  };
+}
 
-  const hpiReady = hpiMode === 'nopain' ? Boolean(noPain) : Boolean(onset || qual || reg || sev || time);
-  const sampleReady = Boolean(signs || alg || meds || pmh || loi || ev);
+function buildPcrNarrative(){
+  const snap = getPcrSnapshot();
+  const preview = document.getElementById('pcrNarrativePreview');
+  if(preview) preview.textContent = snap.narrative;
+
+  const hpiReady = hpiMode === 'nopain'
+    ? Boolean(snap.noPain)
+    : snap.opqItems.filter(x => x.val).length >= 4;
+  const sampleReady = snap.sampleItems.filter(x => x.val).length >= 4;
+
   const checks = [
-    { label: 'General Impression & Chief Complaint / MOI', ok: Boolean(general && chief) },
+    { label: 'General Impression & Chief Complaint / MOI', ok: Boolean(snap.general && snap.chief) },
     { label: hpiMode === 'nopain' ? 'HPI (Medical / Trauma No Pain)' : 'HPI (Medical Pain — OPQRST)', ok: hpiReady },
     { label: 'SAMPLE History', ok: sampleReady },
-    { label: 'FIELD IMPRESSION', ok: Boolean(fieldImp) }
+    { label: 'FIELD IMPRESSION', ok: Boolean(snap.fieldImp) }
   ];
   const audit = document.getElementById('pcrAuditBox');
   if(audit){
@@ -1689,9 +1569,7 @@ function copyPcrNarrative(){
   });
 }
 
-/* =====================================================================
-   المساعد الذكي: التلخيص ومراجعة المعلومات
-   ===================================================================== */
+/* المساعد الميداني الذكي (تدقيق PCR + ملخص عملي + نقاط تحقق) */
 function getActiveContextRecord(){
   if(activeView === 'protocols' && currentProtocolId && DB.protocols[currentProtocolId]){
     return { kind: 'protocol', item: DB.protocols[currentProtocolId], title: textOf(DB.protocols[currentProtocolId], 'title_ar', 'title_en', currentProtocolId) };
@@ -1705,75 +1583,108 @@ function getActiveContextRecord(){
   return null;
 }
 
-function buildSummaryHTML(){
-  const ctx = getActiveContextRecord();
-  if(!ctx){
-    const pCount = Object.keys(DB.protocols).length;
-    const dCount = Object.keys(DB.drugs).length;
-    const sCount = Object.keys(DB.skills).length;
-    return `
-      <div class="ai-box">
-        <strong>ملخص قاعدة بيانات المرجع (CDAA EMS V6)</strong>
-        <div>• عدد البروتوكولات المحملة: <b>${pCount}</b></div>
-        <div>• عدد الأدوية المحملة: <b>${dCount}</b></div>
-        <div>• عدد المهارات المحملة: <b>${sCount}</b></div>
-        <div>• عدد الخوارزميات السريرية: <b>${ALGS.length}</b></div>
-        <div style="margin-top:6px;color:var(--muted);">افتح أي بروتوكول أو دواء أو مهارة ثم اضغط «المساعد الذكي» للحصول على تلخيص فوري ومراجعة كاملة لحقوله أو قراءته صوتياً.</div>
-      </div>`;
-  }
-  const item = ctx.item;
-  const pg = pgText(item) || 'غير محدد';
-  if(ctx.kind === 'protocol'){
-    const ivText = plainText((item.interventions || {})[currentProvider]) || 'غير متوفر لهذا المستوى';
-    const indText = plainText(item.indications) || 'غير محدد';
-    const medText = plainText(item.medications) || 'غير محدد';
-    return `
-      <div class="ai-box"><strong>العنوان والصفحة</strong><div>${esc(ctx.title)} — <b>ص ${esc(pg)}</b> (${esc(currentProvider)})</div></div>
-      <div class="ai-box"><strong>دواعي الاستخدام</strong><div>${esc(indText.slice(0, 260))}${indText.length>260?'...':''}</div></div>
-      <div class="ai-box"><strong>أبرز التدخلات (${esc(currentProvider)})</strong><div>${esc(ivText.slice(0, 320))}${ivText.length>320?'...':''}</div></div>
-      <div class="ai-box"><strong>الأدوية المرتبطة</strong><div>${esc(medText.slice(0, 220))}${medText.length>220?'...':''}</div></div>`;
-  }
-  const fields = Object.entries(item)
-    .filter(([k]) => !['id','generic_name_ar','generic_name_en','title_ar','title_en'].includes(k))
-    .map(([k,v]) => `<div>• <b>${esc(prettyKey(k))}:</b> ${esc(plainText(v).slice(0, 180))}</div>`).join('');
+function buildAiAuditHTML(){
+  const snap = getPcrSnapshot();
+  const missingOpq = hpiMode === 'pain' ? snap.opqItems.filter(x => !x.val).map(x => x.key) : [];
+  const missingSample = snap.sampleItems.filter(x => !x.val).map(x => x.key);
+
+  const totalChecks = 4 + (hpiMode === 'pain' ? 6 : 1) + 6;
+  const passedChecks =
+    (snap.general ? 1 : 0) +
+    (snap.chief ? 1 : 0) +
+    (hpiMode === 'nopain' ? (snap.noPain ? 1 : 0) : snap.opqItems.filter(x => x.val).length) +
+    snap.sampleItems.filter(x => x.val).length +
+    (snap.fieldImp ? 1 : 0);
+
+  const pct = Math.round((passedChecks / totalChecks) * 100);
   return `
-    <div class="ai-box"><strong>${esc(ctx.title)} — ص ${esc(pg)}</strong>${fields || '<div>لا توجد تفاصيل نصية إضافية.</div>'}</div>`;
+    <div class="ai-box">
+      <strong>نسبة اكتمال التقرير حسب PCR Written Descriptions</strong>
+      <div>المكتمل: <b>${passedChecks}</b> من <b>${totalChecks}</b> عناصر أساسية (<b>${pct}%</b>)</div>
+      <div style="margin-top:4px;">• General Impression: ${snap.general ? '<span class="ai-check-ok">مكتمل</span>' : '<span class="ai-check-warn">ينقص</span>'}</div>
+      <div>• Chief Complaint / MOI: ${snap.chief ? '<span class="ai-check-ok">مكتمل</span>' : '<span class="ai-check-warn">ينقص</span>'}</div>
+      <div>• FIELD IMPRESSION: ${snap.fieldImp ? '<span class="ai-check-ok">مكتمل</span>' : '<span class="ai-check-warn">ينقص</span>'}</div>
+    </div>
+    <div class="ai-box">
+      <strong>النواقص المطلوب استكمالها</strong>
+      <div>• HPI (${hpiMode === 'pain' ? 'OPQRST' : 'No Pain'}): ${
+        hpiMode === 'pain'
+          ? (missingOpq.length ? `<span class="ai-check-warn">${esc(missingOpq.join('، '))}</span>` : '<span class="ai-check-ok">جميع عناصر OPQRST مكتملة</span>')
+          : (snap.noPain ? '<span class="ai-check-ok">وصف الحالة بدون ألم مكتمل</span>' : '<span class="ai-check-warn">ينقص وصف الحالة بدون ألم</span>')
+      }</div>
+      <div style="margin-top:4px;">• SAMPLE: ${
+        missingSample.length ? `<span class="ai-check-warn">${esc(missingSample.join('، '))}</span>` : '<span class="ai-check-ok">جميع عناصر SAMPLE مكتملة</span>'
+      }</div>
+    </div>`;
 }
 
-function buildReviewHTML(){
+function buildAiBriefHTML(){
   const ctx = getActiveContextRecord();
-  if(!ctx){
-    const missingPgProtocols = Object.values(DB.protocols).filter(p => !pgText(p)).length;
-    const missingPgDrugs = Object.values(DB.drugs).filter(d => !pgText(d)).length;
-    const missingPgSkills = Object.values(DB.skills).filter(s => !pgText(s)).length;
-    return `
-      <div class="ai-box">
-        <strong>مراجعة شاملة لجودة بيانات المرجع</strong>
-        <div>• البروتوكولات بدون رقم صفحة: <span class="${missingPgProtocols?'ai-check-warn':'ai-check-ok'}">${missingPgProtocols}</span></div>
-        <div>• الأدوية بدون رقم صفحة: <span class="${missingPgDrugs?'ai-check-warn':'ai-check-ok'}">${missingPgDrugs}</span></div>
-        <div>• المهارات بدون رقم صفحة: <span class="${missingPgSkills?'ai-check-warn':'ai-check-ok'}">${missingPgSkills}</span></div>
-      </div>`;
+  if(ctx){
+    const item = ctx.item;
+    const pg = pgText(item) || 'غير محدد';
+    if(ctx.kind === 'protocol'){
+      const iv = plainText((item.interventions || {})[currentProvider]) || 'غير متوفر لهذا المستوى';
+      const ind = plainText(item.indications) || 'غير محدد';
+      const med = plainText(item.medications) || 'غير محدد';
+      return `
+        <div class="ai-box"><strong>${esc(ctx.title)} (ص ${esc(pg)} · ${esc(currentProvider)})</strong><div><b>دواعي الاستخدام:</b> ${esc(ind)}</div></div>
+        <div class="ai-box"><strong>أبرز التدخلات</strong><div>${esc(iv)}</div></div>
+        <div class="ai-box"><strong>الأدوية المرتبطة</strong><div>${esc(med)}</div></div>`;
+    }
+    const entries = Object.entries(item)
+      .filter(([k]) => !['id','generic_name_ar','generic_name_en','title_ar','title_en'].includes(k))
+      .map(([k,v]) => `<div>• <b>${esc(prettyKey(k))}:</b> ${esc(plainText(v))}</div>`).join('');
+    return `<div class="ai-box"><strong>${esc(ctx.title)} (ص ${esc(pg)})</strong>${entries || '<div>لا توجد تفاصيل إضافية.</div>'}</div>`;
   }
-  const item = ctx.item;
-  const checks = [];
-  checks.push({ label: 'رقم الصفحة (Printed / PDF)', ok: Boolean(pgText(item)), note: pgText(item) || 'ينقص رقم الصفحة' });
-  if(ctx.kind === 'protocol'){
-    checks.push({ label: 'دواعي الاستخدام (Indications)', ok: Boolean(plainText(item.indications)), note: plainText(item.indications) ? 'متوفر' : 'غير مذكور' });
-    checks.push({ label: 'التقييم (Assessment)', ok: Boolean(plainText(item.assessment)), note: plainText(item.assessment) ? 'متوفر' : 'غير مذكور' });
-    checks.push({ label: `التدخلات (${currentProvider})`, ok: Boolean(plainText((item.interventions || {})[currentProvider])), note: plainText((item.interventions || {})[currentProvider]) ? 'متوفر' : 'غير متوفر لهذا المستوى' });
-    checks.push({ label: 'الأدوية (Medications)', ok: Boolean(plainText(item.medications)), note: plainText(item.medications) ? 'متوفر' : 'غير مذكور' });
+
+  const snap = getPcrSnapshot();
+  return `
+    <div class="ai-box">
+      <strong>ملخص حالة PCR الحالية</strong>
+      <div>• <b>الحالة العامة:</b> ${esc(snap.general || 'لم يُدخل بعد')}</div>
+      <div>• <b>الشكوى / الآلية:</b> ${esc(snap.chief || 'لم يُدخل بعد')}</div>
+      <div>• <b>التقييم الميداني:</b> ${esc(snap.fieldImp || 'لم يُدخل بعد')}</div>
+    </div>
+    <div class="ai-box">
+      <strong>النص السردي (Narrative)</strong>
+      <div style="direction:ltr;text-align:left;font-family:Inter,sans-serif;white-space:pre-wrap;">${esc(snap.narrative || 'No narrative generated yet.')}</div>
+    </div>`;
+}
+
+function buildAiCheckHTML(){
+  const snap = getPcrSnapshot();
+  const ctx = getActiveContextRecord();
+  const items = [
+    'التأكد من وضوح حالة المريض (Stable/Unstable و Sick/Not Sick) والعمر والوضعية في General Impression.',
+    'التأكد من تطابق Chief Complaint / MOI مع سبب طلب الإسعاف الفعلي.',
+    hpiMode === 'pain'
+      ? 'مراجعة أرقام Severity (0–10)، الإشعاع (Radiation)، والزمن (Time) في OPQRST.'
+      : 'توضيح سبب غياب الألم ووصف الحالة بدقة في Medical / Trauma No Pain.',
+    'التحقق من الحساسية (Allergies)، الأدوية (Medications)، وآخر طعام/شراب (Last Oral Intake).'
+  ];
+  if(ctx){
+    items.unshift(`تمت مطابقة السياق الحالي مع: ${ctx.title} (ص ${pgText(ctx.item) || 'غير محدد'}).`);
   }
   return `
     <div class="ai-box">
-      <strong>مراجعة سجل: ${esc(ctx.title)}</strong>
-      ${checks.map(c => `<div style="margin-top:6px;">${c.ok ? '<span class="ai-check-ok">✔</span>' : '<span class="ai-check-warn">⚠</span>'} <b>${esc(c.label)}:</b> ${esc(c.note)}</div>`).join('')}
+      <strong>قائمة تحقق عملية سريعة للمسعف</strong>
+      ${items.map(line => `<div style="margin-top:6px;">• ${esc(line)}</div>`).join('')}
     </div>`;
 }
 
 function renderAiContent(){
   const body = document.getElementById('aiBody');
   if(!body) return;
-  body.innerHTML = aiCurrentTab === 'summary' ? buildSummaryHTML() : buildReviewHTML();
+  if(aiCurrentTab === 'audit') body.innerHTML = buildAiAuditHTML();
+  else if(aiCurrentTab === 'brief') body.innerHTML = buildAiBriefHTML();
+  else body.innerHTML = buildAiCheckHTML();
+}
+
+function copyAiContent(){
+  const txt = document.getElementById('aiBody')?.innerText || '';
+  if(!txt.trim()) return;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
 }
 function speakAiContent(){
   const txt = document.getElementById('aiBody')?.innerText || '';
@@ -1781,9 +1692,7 @@ function speakAiContent(){
 }
 function openAiModal(tab){
   if(tab) aiCurrentTab = tab;
-  document.getElementById('aiTabSummary').classList.toggle('active', aiCurrentTab === 'summary');
-  document.getElementById('aiTabReview').classList.toggle('active', aiCurrentTab === 'review');
-  renderAiContent();
+  setAiTab(aiCurrentTab);
   document.getElementById('aiModal').classList.remove('hidden');
   fabShow(false);
 }
@@ -1794,8 +1703,9 @@ function closeAiModal(){
 }
 function setAiTab(tab){
   aiCurrentTab = tab;
-  document.getElementById('aiTabSummary').classList.toggle('active', tab === 'summary');
-  document.getElementById('aiTabReview').classList.toggle('active', tab === 'review');
+  document.getElementById('aiTabAudit').classList.toggle('active', tab === 'audit');
+  document.getElementById('aiTabBrief').classList.toggle('active', tab === 'brief');
+  document.getElementById('aiTabCheck').classList.toggle('active', tab === 'check');
   renderAiContent();
 }
 
@@ -1889,6 +1799,7 @@ function sectionSlug(section){
 
 function renderProtocols(){
   const container=document.getElementById('protocolsList');
+  container.classList.remove('hidden');
   document.getElementById('protocolDetail').innerHTML='';
   if(!DB.sections.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
   const selected=activeProtocolSection==='all'?DB.sections:DB.sections.filter(section=>sectionSlug(section)===activeProtocolSection);
@@ -1917,12 +1828,11 @@ function renderProtocolDetail(id){
   const intervention=(p.interventions || {})[currentProvider];
   const interventionHTML=intervention !== undefined ? displayValue(intervention) : `<p>${esc(t('noIntervention'))}</p>`;
   document.getElementById('protocolDetail').innerHTML=`<div class="detail-panel">
-    <button class="back-btn" onclick="closeProtocolDetail()">← ${esc(t('back'))}</button>
     <h2 class="detail-title">${esc(title)}</h2>
     <div class="meta-row">
       ${p.age_group ? `<span class="meta-pill">${esc(t('age'))}: ${esc(p.age_group)}</span>`:''}
       ${pgText(p) ? `<span class="meta-pill">📄 ${esc(t('page'))}: ${esc(pgText(p))}</span>`:''}
-      <button type="button" class="ai-mini-btn" onclick="openAiModal('summary')">${esc(t('aiSmartBtn'))}</button>
+      <button type="button" class="ai-mini-btn" onclick="openAiModal('brief')">${esc(t('aiSmartBtn'))}</button>
     </div>
     <div class="provider-wrap"><div class="provider-label">${esc(t('provider'))}</div><div class="provider-buttons">
       ${['EMT','AEMT','Paramedic'].map(level=>`<button class="provider-btn ${currentProvider===level?'active':''}" onclick="setProvider('${level}','${esc(id)}')">${esc(providerNames[level])}</button>`).join('')}
@@ -1939,10 +1849,10 @@ function setProvider(level,id){currentProvider=level;renderProtocolDetail(id);}
 
 function renderDrugsList(){
   const container=document.getElementById('drugsList');
+  container.classList.remove('hidden');
   document.getElementById('drugDetail').innerHTML='';
   const drugs=Object.values(DB.drugs);
   if(!drugs.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
-  container.classList.remove('hidden');
   container.innerHTML=`<div class="list-grid">${drugs.map(d=>{
     const name=textOf(d,'generic_name_ar','generic_name_en',d.generic_name || d.name || d.id);
     const pg=pgText(d);
@@ -1959,17 +1869,16 @@ function renderDrugDetail(id){
   const excluded=new Set(['id','generic_name_ar','generic_name_en','generic_name']);
   const fields=Object.entries(d).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined).map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('drugDetail').innerHTML=`<div class="detail-panel">
-    <button class="back-btn" onclick="closeDrugDetail()">← ${esc(t('back'))}</button>
     <h2 class="detail-title">${esc(title)}</h2>${officialPagePill(pgText(d))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 
 function renderSkills(){
   const container=document.getElementById('skillsList');
+  container.classList.remove('hidden');
   document.getElementById('skillDetail').innerHTML='';
   const skills=Object.values(DB.skills);
   if(!skills.length){container.innerHTML=`<div class="empty-state">${esc(t('noData'))}</div>`;return;}
-  container.classList.remove('hidden');
   container.innerHTML=`<div class="list-grid">${skills.map(s=>{
     const title=textOf(s,'title_ar','title_en',s.title || s.name || s.id);
     const pg=pgText(s);
@@ -1985,138 +1894,26 @@ function renderSkillDetail(id){
   const excluded=new Set(['id','title_ar','title_en','title','name']);
   const fields=Object.entries(s).filter(([k,v])=>!excluded.has(k)&&v!==''&&v!==null&&v!==undefined).map(([k,v])=>fieldSection(prettyKey(k),v)).join('');
   document.getElementById('skillDetail').innerHTML=`<div class="detail-panel">
-    <button class="back-btn" onclick="closeSkillDetail()">← ${esc(t('back'))}</button>
     <h2 class="detail-title">${esc(title)}</h2>${officialPagePill(pgText(s))}${fields || `<div class="empty-state">${esc(t('noData'))}</div>`}
   </div>`;
 }
 
 const ALGO_FLOWS = {
-  '123': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 122 · PDF Page 123</span>
-      <div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box critical"><h4>1. Start High-Quality CPR Immediately</h4><ul><li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li><li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li></ul></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box"><h4>2. Rhythm Shockable? (VF / pVT)</h4></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">YES — SHOCKABLE</span><div class="flow-box critical"><h4>Shock &amp; Resume CPR (2 min)</h4><ul><li>Biphasic 120–200J • CPR 2 min • IV/IO access</li><li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li><li><strong>Amiodarone</strong> 300 mg IV/IO (repeat 150 mg)</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">NO — ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR (2 min)</h4><ul><li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li><li>CPR 2 min • IV/IO • Treat H's &amp; T's</li></ul></div></div>
-      </div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box success"><h4>ROSC Achieved</h4><p>Post-Resuscitative Care — Printed Page 137 (PDF 138)</p></div>
-    </div>`,
-  '125': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 124 · PDF Page 125</span>
-      <div class="flow-box start"><h4>PEDIATRIC BLS ALGORITHM (SINGLE RESCUER)</h4><p>Scene Safety • Tap &amp; Shout • Check Breathing &amp; Pulse (≤10 sec)</p></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • Use AED/Defibrillator</li></ul></div></div>
-      </div>
-    </div>`,
-  '127': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 126 · PDF Page 127</span>
-      <div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST ALGORITHM</h4><p>High-Quality CPR • Oxygen • Airway • Monitor/AED</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 J/kg → 4 J/kg → ≥4 J/kg</h4><ul><li>Resume CPR 2 min • <strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Amiodarone</strong> 5 mg/kg IV/IO bolus</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min • Treat H's &amp; T's</li></ul></div></div>
-      </div>
-    </div>`,
-  '129': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 128 · PDF Page 129</span>
-      <div class="flow-box start"><h4>ADULT BRADYCARDIA ALGORITHM</h4><p>Assess ABCs • O2 • ECG Monitor • IV Access</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Immediate Treatment</h4><ul><li><strong>Atropine 1 mg</strong> IV q3–5min (Max 3 mg)</li><li>Or <strong>TCP</strong> / <strong>Epinephrine</strong> 2–10 mcg/min</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals • Consult Medical Direction</li></ul></div></div>
-      </div>
-    </div>`,
-  '131': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 130 · PDF Page 131</span>
-      <div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • Cardiac Monitor</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">HR &lt;60 w/ POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Atropine</strong> 0.02 mg/kg IV/IO if indicated</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation • Monitor</li></ul></div></div>
-      </div>
-    </div>`,
-  '134': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 133 · PDF Page 134</span>
-      <div class="flow-box start"><h4>ADULT TACHYCARDIA WITH A PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Management</h4><ul><li>Narrow regular: Vagal → <strong>Adenosine</strong> 6 mg IV (then 12 mg)</li></ul></div></div>
-      </div>
-    </div>`,
-  '136': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 135 · PDF Page 136</span>
-      <div class="flow-box start"><h4>PEDIATRIC TACHYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • ECG Monitor • IV/IO</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">CARDIOPULMONARY COMPROMISE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>0.5–1 J/kg (increase to 2 J/kg if needed)</li><li>If SVT &amp; IV/IO ready: <strong>Adenosine</strong> 0.1 mg/kg (max 6 mg), 2nd 0.2 mg/kg (max 12 mg)</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">COMPENSATED</span><div class="flow-box success"><h4>Vagal Maneuvers / Adenosine</h4><ul><li>Vagal if regular narrow complex • Consult Medical Direction</li></ul></div></div>
-      </div>
-    </div>`,
-  '138': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 137 · PDF Page 138</span>
-      <div class="flow-box start"><h4>ADULT POST-RESUSCITATIVE CARE (ROSC)</h4><p>Optimize Oxygenation, Ventilation &amp; Perfusion</p></div>
-      <div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Targeted temperature &amp; rapid transport</li></ul></div>
-    </div>`,
-  '140': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 139 · PDF Page 140</span>
-      <div class="flow-box start"><h4>PEDIATRIC POST-RESUSCITATIVE CARE (ROSC)</h4><p>Maintain Airway, Oxygenation &amp; Hemodynamic Stability</p></div>
-      <div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>Titrate O2 (SpO2 94–99%) • Avoid hyperventilation • Check glucose</li><li>Treat hypotension (fluid bolus / vasoactive per protocol) • Transport</li></ul></div>
-    </div>`,
-  '93': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 92 · PDF Page 93</span>
-      <div class="flow-box start"><h4>SHOCK MANAGEMENT OVERVIEW</h4><p>ABCs • High-Flow O2 • Control Bleeding • Vascular Access</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill yes">HYPOVOLEMIC / HEMORRHAGIC</span><div class="flow-box critical"><h4>Volume &amp; Hemorrhage Control</h4><ul><li>Direct pressure / tourniquet / hemostatic dressing</li><li>Cautious crystalloid resuscitation per protocol</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill no">DISTRIBUTIVE / CARDIOGENIC</span><div class="flow-box warning"><h4>Targeted Support</h4><ul><li>Anaphylaxis: <strong>Epinephrine</strong> IM • Sepsis: fluids &amp; monitoring</li><li>Cardiogenic: careful fluid assessment &amp; ECG</li></ul></div></div>
-      </div>
-    </div>`,
-  '101': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 100 · PDF Page 101</span>
-      <div class="flow-box start"><h4>TOURNIQUET &amp; HEMOSTATIC AGENT FLOW</h4><p>Identify Life-Threatening Extremity / Junctional Bleeding</p></div>
-      <div class="flow-box critical"><h4>Step 1: Apply Tourniquet (High &amp; Tight)</h4><ul><li>Place 5–7.5 cm proximal to wound (avoid joints); tighten until bleeding stops</li><li>Note time of application; do not loosen in field</li></ul></div>
-      <div class="flow-arrow"></div>
-      <div class="flow-box warning"><h4>Step 2: Hemostatic Gauze / Wound Packing</h4><ul><li>Use where tourniquet is impractical/ineffective (junctional/deep wounds)</li><li>Pack tightly against source &amp; apply firm direct pressure</li></ul></div>
-    </div>`,
-  '179': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 178 · PDF Page 179</span>
-      <div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Assessment • Control Life-Threatening Hemorrhage</p></div>
-      <div class="flow-box critical"><h4>Simultaneous Trauma Resuscitation</h4><ul><li>Hemorrhage control • Airway &amp; decompression if indicated</li><li>CPR + resuscitation • Expedited transport</li></ul></div>
-    </div>`,
-  '207': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 206 · PDF Page 207</span>
-      <div class="flow-box start"><h4>NATIONAL FIELD TRIAGE GUIDELINE</h4><p>Assess Vital Signs, Anatomy of Injury, Mechanism &amp; Special Considerations</p></div>
-      <div class="flow-box critical"><h4>High-Risk / Trauma Center Criteria</h4><ul><li>GCS ≤13, SBP &lt;90 mmHg, or RR &lt;10 or &gt;29 (&lt;20 in infant)</li><li>Penetrating torso/head/neck, flail chest, open/depressed skull fracture, paralysis</li></ul></div>
-    </div>`,
-  '213': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 212 · PDF Page 213</span>
-      <div class="flow-box start"><h4>MASS CASUALTY TRIAGE — ADULT (START)</h4><p>RPM: Respirations • Perfusion • Mental Status</p></div>
-      <div class="flow-split">
-        <div class="flow-branch"><span class="branch-pill no">IMMEDIATE (RED)</span><div class="flow-box critical"><h4>Life Threat w/ Survival Chance</h4><ul><li>RR &gt;30 (after airway opening), radial pulse absent / capillary refill &gt;2s, or cannot follow simple commands</li></ul></div></div>
-        <div class="flow-branch"><span class="branch-pill yes">DELAYED / MINOR</span><div class="flow-box success"><h4>Stable / Walking Wounded</h4><ul><li>Walking wounded = <strong>GREEN (Minor)</strong></li><li>Non-walking w/ normal RPM = <strong>YELLOW (Delayed)</strong></li></ul></div></div>
-      </div>
-    </div>`,
-  '214': `
-    <div class="flow-container">
-      <span class="flow-header-page">Printed Page 213 · PDF Page 214</span>
-      <div class="flow-box start"><h4>MASS CASUALTY TRIAGE — PEDIATRIC</h4><p>Assess Walking Ability, Breathing, Pulse &amp; Mental Status</p></div>
-      <div class="flow-box critical"><h4>Pediatric Priority Tags</h4><ul><li><strong>RED (Immediate):</strong> Apneic after positioning, RR &lt;15 or &gt;45, absent pulse, or unresponsive/posturing</li><li><strong>YELLOW (Delayed):</strong> Normal breathing &amp; pulse, alert/appropriate, not walking</li><li><strong>GREEN (Minor):</strong> Child able to walk</li></ul></div>
-    </div>`
+  '123': `<div class="flow-container"><span class="flow-header-page">Printed Page 122 · PDF Page 123</span><div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-arrow"></div><div class="flow-box critical"><h4>1. Start High-Quality CPR Immediately</h4><ul><li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li><li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li></ul></div><div class="flow-arrow"></div><div class="flow-box"><h4>2. Rhythm Shockable? (VF / pVT)</h4></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">YES — SHOCKABLE</span><div class="flow-box critical"><h4>Shock &amp; Resume CPR (2 min)</h4><ul><li>Biphasic 120–200J • CPR 2 min • IV/IO access</li><li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li><li><strong>Amiodarone</strong> 300 mg IV/IO (repeat 150 mg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">NO — ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP &amp; CPR (2 min)</h4><ul><li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li><li>CPR 2 min • IV/IO • Treat H's &amp; T's</li></ul></div></div></div><div class="flow-arrow"></div><div class="flow-box success"><h4>ROSC Achieved</h4><p>Post-Resuscitative Care — Printed Page 137 (PDF 138)</p></div></div>`,
+  '125': `<div class="flow-container"><span class="flow-header-page">Printed Page 124 · PDF Page 125</span><div class="flow-box start"><h4>PEDIATRIC BLS ALGORITHM (SINGLE RESCUER)</h4><p>Scene Safety • Tap &amp; Shout • Check Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-arrow"></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">PULSE PRESENT</span><div class="flow-box warning"><h4>Rescue Breaths / CPR if HR &lt;60 w/ Poor Perfusion</h4><ul><li>1 breath every 2–3 sec (20–30/min)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">NO PULSE</span><div class="flow-box critical"><h4>Pediatric CPR</h4><ul><li>30:2 (1 rescuer) / 15:2 (2+ rescuers) • Use AED/Defibrillator</li></ul></div></div></div></div>`,
+  '127': `<div class="flow-container"><span class="flow-header-page">Printed Page 126 · PDF Page 127</span><div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST ALGORITHM</h4><p>High-Quality CPR • Oxygen • Airway • Monitor/AED</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">VF / pVT</span><div class="flow-box critical"><h4>Shock 2 J/kg → 4 J/kg → ≥4 J/kg</h4><ul><li>Resume CPR 2 min • <strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Amiodarone</strong> 5 mg/kg IV/IO bolus</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ASYSTOLE / PEA</span><div class="flow-box warning"><h4>CPR 2 min • Epinephrine ASAP</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min • Treat H's &amp; T's</li></ul></div></div></div></div>`,
+  '129': `<div class="flow-container"><span class="flow-header-page">Printed Page 128 · PDF Page 129</span><div class="flow-box start"><h4>ADULT BRADYCARDIA ALGORITHM</h4><p>Assess ABCs • O2 • ECG Monitor • IV Access</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Immediate Treatment</h4><ul><li><strong>Atropine 1 mg</strong> IV q3–5min (Max 3 mg)</li><li>Or <strong>TCP</strong> / <strong>Epinephrine</strong> 2–10 mcg/min</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Monitor &amp; Transport</h4><ul><li>Continuous ECG &amp; vitals • Consult Medical Direction</li></ul></div></div></div></div>`,
+  '131': `<div class="flow-container"><span class="flow-header-page">Printed Page 130 · PDF Page 131</span><div class="flow-box start"><h4>PEDIATRIC BRADYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • Cardiac Monitor</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">HR &lt;60 w/ POOR PERFUSION</span><div class="flow-box critical"><h4>CPR + Epinephrine</h4><ul><li><strong>Epinephrine</strong> 0.01 mg/kg IV/IO q3–5min</li><li><strong>Atropine</strong> 0.02 mg/kg IV/IO if indicated</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">ADEQUATE PERFUSION</span><div class="flow-box success"><h4>Support &amp; Observe</h4><ul><li>Maintain airway &amp; oxygenation • Monitor</li></ul></div></div></div></div>`,
+  '134': `<div class="flow-container"><span class="flow-header-page">Printed Page 133 · PDF Page 134</span><div class="flow-box start"><h4>ADULT TACHYCARDIA WITH A PULSE</h4><p>Typically HR ≥ 150 bpm • ABCs • O2 • 12-Lead ECG • IV</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">UNSTABLE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>Sedate if conscious • Narrow regular: 50–100J</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">STABLE</span><div class="flow-box success"><h4>Rhythm Management</h4><ul><li>Narrow regular: Vagal → <strong>Adenosine</strong> 6 mg IV (then 12 mg)</li></ul></div></div></div></div>`,
+  '136': `<div class="flow-container"><span class="flow-header-page">Printed Page 135 · PDF Page 136</span><div class="flow-box start"><h4>PEDIATRIC TACHYCARDIA WITH A PULSE</h4><p>Support Airway &amp; Ventilation • O2 • ECG Monitor • IV/IO</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">CARDIOPULMONARY COMPROMISE</span><div class="flow-box critical"><h4>Synchronized Cardioversion</h4><ul><li>0.5–1 J/kg (increase to 2 J/kg if needed)</li><li>If SVT &amp; IV/IO ready: <strong>Adenosine</strong> 0.1 mg/kg (max 6 mg), 2nd 0.2 mg/kg (max 12 mg)</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">COMPENSATED</span><div class="flow-box success"><h4>Vagal Maneuvers / Adenosine</h4><ul><li>Vagal if regular narrow complex • Consult Medical Direction</li></ul></div></div></div></div>`,
+  '138': `<div class="flow-container"><span class="flow-header-page">Printed Page 137 · PDF Page 138</span><div class="flow-box start"><h4>ADULT POST-RESUSCITATIVE CARE (ROSC)</h4><p>Optimize Oxygenation, Ventilation &amp; Perfusion</p></div><div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>SpO2 92–98% • ETCO2 35–40 mmHg • 12-Lead ECG</li><li>Treat hypotension • Targeted temperature &amp; rapid transport</li></ul></div></div>`,
+  '140': `<div class="flow-container"><span class="flow-header-page">Printed Page 139 · PDF Page 140</span><div class="flow-box start"><h4>PEDIATRIC POST-RESUSCITATIVE CARE (ROSC)</h4><p>Maintain Airway, Oxygenation &amp; Hemodynamic Stability</p></div><div class="flow-box success"><h4>Post-ROSC Priorities</h4><ul><li>Titrate O2 (SpO2 94–99%) • Avoid hyperventilation • Check glucose</li><li>Treat hypotension (fluid bolus / vasoactive per protocol) • Transport</li></ul></div></div>`,
+  '93': `<div class="flow-container"><span class="flow-header-page">Printed Page 92 · PDF Page 93</span><div class="flow-box start"><h4>SHOCK MANAGEMENT OVERVIEW</h4><p>ABCs • High-Flow O2 • Control Bleeding • Vascular Access</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">HYPOVOLEMIC / HEMORRHAGIC</span><div class="flow-box critical"><h4>Volume &amp; Hemorrhage Control</h4><ul><li>Direct pressure / tourniquet / hemostatic dressing</li><li>Cautious crystalloid resuscitation per protocol</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">DISTRIBUTIVE / CARDIOGENIC</span><div class="flow-box warning"><h4>Targeted Support</h4><ul><li>Anaphylaxis: <strong>Epinephrine</strong> IM • Sepsis: fluids &amp; monitoring</li><li>Cardiogenic: careful fluid assessment &amp; ECG</li></ul></div></div></div></div>`,
+  '101': `<div class="flow-container"><span class="flow-header-page">Printed Page 100 · PDF Page 101</span><div class="flow-box start"><h4>TOURNIQUET &amp; HEMOSTATIC AGENT FLOW</h4><p>Identify Life-Threatening Extremity / Junctional Bleeding</p></div><div class="flow-box critical"><h4>Step 1: Apply Tourniquet (High &amp; Tight)</h4><ul><li>Place 5–7.5 cm proximal to wound (avoid joints); tighten until bleeding stops</li><li>Note time of application; do not loosen in field</li></ul></div><div class="flow-arrow"></div><div class="flow-box warning"><h4>Step 2: Hemostatic Gauze / Wound Packing</h4><ul><li>Use where tourniquet is impractical/ineffective (junctional/deep wounds)</li><li>Pack tightly against source &amp; apply firm direct pressure</li></ul></div></div>`,
+  '179': `<div class="flow-container"><span class="flow-header-page">Printed Page 178 · PDF Page 179</span><div class="flow-box start"><h4>TRAUMATIC CARDIAC ARREST (TCA)</h4><p>Rapid Assessment • Control Life-Threatening Hemorrhage</p></div><div class="flow-box critical"><h4>Simultaneous Trauma Resuscitation</h4><ul><li>Hemorrhage control • Airway &amp; decompression if indicated</li><li>CPR + resuscitation • Expedited transport</li></ul></div></div>`,
+  '207': `<div class="flow-container"><span class="flow-header-page">Printed Page 206 · PDF Page 207</span><div class="flow-box start"><h4>NATIONAL FIELD TRIAGE GUIDELINE</h4><p>Assess Vital Signs, Anatomy of Injury, Mechanism &amp; Special Considerations</p></div><div class="flow-box critical"><h4>High-Risk / Trauma Center Criteria</h4><ul><li>GCS ≤13, SBP &lt;90 mmHg, or RR &lt;10 or &gt;29 (&lt;20 in infant)</li><li>Penetrating torso/head/neck, flail chest, open/depressed skull fracture, paralysis</li></ul></div></div>`,
+  '213': `<div class="flow-container"><span class="flow-header-page">Printed Page 212 · PDF Page 213</span><div class="flow-box start"><h4>MASS CASUALTY TRIAGE — ADULT (START)</h4><p>RPM: Respirations • Perfusion • Mental Status</p></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill no">IMMEDIATE (RED)</span><div class="flow-box critical"><h4>Life Threat w/ Survival Chance</h4><ul><li>RR &gt;30 (after airway opening), radial pulse absent / capillary refill &gt;2s, or cannot follow simple commands</li></ul></div></div><div class="flow-branch"><span class="branch-pill yes">DELAYED / MINOR</span><div class="flow-box success"><h4>Stable / Walking Wounded</h4><ul><li>Walking wounded = <strong>GREEN (Minor)</strong></li><li>Non-walking w/ normal RPM = <strong>YELLOW (Delayed)</strong></li></ul></div></div></div></div>`,
+  '214': `<div class="flow-container"><span class="flow-header-page">Printed Page 213 · PDF Page 214</span><div class="flow-box start"><h4>MASS CASUALTY TRIAGE — PEDIATRIC</h4><p>Assess Walking Ability, Breathing, Pulse &amp; Mental Status</p></div><div class="flow-box critical"><h4>Pediatric Priority Tags</h4><ul><li><strong>RED (Immediate):</strong> Apneic after positioning, RR &lt;15 or &gt;45, absent pulse, or unresponsive/posturing</li><li><strong>YELLOW (Delayed):</strong> Normal breathing &amp; pulse, alert/appropriate, not walking</li><li><strong>GREEN (Minor):</strong> Child able to walk</li></ul></div></div>`
 };
 
 const ALGS = [
@@ -2275,24 +2072,14 @@ function closeOvButton(){
   if(document.getElementById('aiModal').classList.contains('hidden')) fabShow(true);
 }
 
-/* =====================================================================
-   نافذة «تذكير» السريع (بطاقات الأدوية والمهارات والجرعات السريعة)
-   ===================================================================== */
+/* تذكير سريع */
 const RECALL={tab:'drugs',queue:[],i:0,shown:false};
 const DRUG_FIELDS=[
-  ['class','الفئة','Class'],
-  ['indications','الاستطبابات','Indications'],
-  ['contraindications','موانع الاستعمال','Contraindications'],
-  ['adult_dose','جرعة البالغين','Adult dose'],
-  ['pediatric_dose','جرعة الأطفال','Pediatric dose'],
-  ['max_dose','الجرعة القصوى','Max dose'],
-  ['route','طريقة الإعطاء','Route']
+  ['class','الفئة','Class'],['indications','الاستطبابات','Indications'],['contraindications','موانع الاستعمال','Contraindications'],
+  ['adult_dose','جرعة البالغين','Adult dose'],['pediatric_dose','جرعة الأطفال','Pediatric dose'],['max_dose','الجرعة القصوى','Max dose'],['route','طريقة الإعطاء','Route']
 ];
 const SKILL_FIELDS=[
-  ['provider_level','المستوى','Provider level'],
-  ['indications','الاستطبابات','Indications'],
-  ['objectives','الأهداف','Objectives'],
-  ['complications','المضاعفات','Complications']
+  ['provider_level','المستوى','Provider level'],['indications','الاستطبابات','Indications'],['objectives','الأهداف','Objectives'],['complications','المضاعفات','Complications']
 ];
 function fmtVal(v){
   if(v===undefined||v===null||v==='') return '';
@@ -2445,22 +2232,44 @@ function showView(view){
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
   renderActiveView();
 }
-function switchView(view){ showView(view); window.scrollTo({top:0,behavior:'smooth'}); }
+function switchView(view){
+  currentProtocolId=currentDrugId=currentSkillId=null;
+  showView(view);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 function goBack(){
-  if(currentProtocolId || currentDrugId || currentSkillId){
-    currentProtocolId=currentDrugId=currentSkillId=null;
-    renderActiveView();
-  } else {
-    showView('home');
+  if(activeView==='protocols' && currentProtocolId){
+    currentProtocolId=null;
+    document.getElementById('protocolDetail').innerHTML='';
+    document.getElementById('protocolsList').classList.remove('hidden');
+    renderProtocols();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
   }
+  if(activeView==='drugs' && currentDrugId){
+    currentDrugId=null;
+    document.getElementById('drugDetail').innerHTML='';
+    document.getElementById('drugsList').classList.remove('hidden');
+    renderDrugsList();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  if(activeView==='skills' && currentSkillId){
+    currentSkillId=null;
+    document.getElementById('skillDetail').innerHTML='';
+    document.getElementById('skillsList').classList.remove('hidden');
+    renderSkills();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  currentProtocolId=currentDrugId=currentSkillId=null;
+  showView('home');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function openProtocolSection(slug){ activeProtocolSection=slug; currentProtocolId=null; switchView('protocols'); }
 function openProtocol(id){ currentProtocolId=id; document.getElementById('protocolsList').classList.add('hidden'); renderProtocolDetail(id); window.scrollTo(0,0); }
 function openDrug(id){ currentDrugId=id; document.getElementById('drugsList').classList.add('hidden'); renderDrugDetail(id); window.scrollTo(0,0); }
 function openSkill(id){ currentSkillId=id; document.getElementById('skillsList').classList.add('hidden'); renderSkillDetail(id); window.scrollTo(0,0); }
-function closeProtocolDetail(){ currentProtocolId=null; document.getElementById('protocolsList').classList.remove('hidden'); renderProtocols(); }
-function closeDrugDetail(){ currentDrugId=null; document.getElementById('drugsList').classList.remove('hidden'); renderDrugsList(); }
-function closeSkillDetail(){ currentSkillId=null; document.getElementById('skillsList').classList.remove('hidden'); renderSkills(); }
 
 function renderActiveView(){
   if(activeView==='protocols') currentProtocolId ? renderProtocolDetail(currentProtocolId) : renderProtocols();
@@ -2514,7 +2323,7 @@ function openSearchResult(type,id){
   if(type==='skill'){switchView('skills');openSkill(id);}
 }
 
-document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('summary'));
+document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiModal('audit'));
 document.getElementById('langToggle').addEventListener('click',()=>{
   currentLang=currentLang==='ar'?'en':'ar';
   localStorage.setItem('lang',currentLang);
