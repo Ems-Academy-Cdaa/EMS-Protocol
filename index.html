@@ -78,7 +78,7 @@
       border-bottom: 2px solid rgba(255, 255, 255, 0.18);
     }
     .header-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: auto;
       min-height: 68px;
       padding: 8px 14px;
@@ -126,7 +126,7 @@
       font-weight: 800;
     }
 
-    .page-shell { max-width: 720px; margin: 0 auto; padding: 12px 12px 115px; }
+    .page-shell { max-width: 760px; margin: 0 auto; padding: 12px 12px 115px; }
 
     .reference-hero {
       position: relative;
@@ -245,7 +245,6 @@
     .home-card h3 { font-size: 12.5px; line-height: 1.35; font-weight: 900; margin: 0 0 2px; }
     .home-card p { font: 700 10.5px/1.3 Inter, "Cairo", sans-serif; color: var(--muted); margin: 0; }
 
-    /* أيقونة ECG الملفتة */
     .home-card.ecg-spotlight {
       border: 2px solid #22c55e;
       background: linear-gradient(155deg, #0b1812 0%, #15261e 55%, #232014 100%);
@@ -517,6 +516,7 @@
       padding: 6px;
       background: #fff;
       transition: 0.18s;
+      cursor: pointer;
     }
     .ecg12-cell.active { border-color: #16a34a; background: #f0fdf4; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16); }
     .ecg12-cell.dim { opacity: 0.35; }
@@ -865,7 +865,7 @@
     }
     .algo-flow-canvas { flex: 1; overflow: auto; padding: 18px 14px 40px; background: var(--bg); direction: ltr; text-align: center; }
 
-    .flow-container { max-width: 580px; margin: 0 auto; }
+    .flow-container { max-width: 600px; margin: 0 auto; }
     .flow-header-page {
       display: inline-block;
       margin-bottom: 10px;
@@ -934,7 +934,7 @@
       backdrop-filter: blur(12px);
     }
     [data-theme="dark"] .bottom-nav { background: rgba(34, 32, 25, 0.96); }
-    .nav-inner { max-width: 720px; margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .nav-inner { max-width: 760px; margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .nav-item { border: 0; background: transparent; color: var(--muted); padding: 5px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 800; }
     .nav-item .nav-icon { font-size: 21px; line-height: 1.25; }
     .nav-item.active { background: var(--cdaa-soft); color: var(--cdaa-darker); }
@@ -967,7 +967,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <span class="version">V6</span>
+        <span class="version">V6.1</span>
         <button class="header-btn" id="aiAssistantBtn" type="button">🤖 المساعد</button>
         <button class="header-btn" id="langToggle" type="button">EN</button>
         <button class="header-btn" id="themeToggle" type="button">داكن</button>
@@ -985,7 +985,7 @@
           <div class="hero-brand-copy">
             <div class="hero-title-line">
               <h1>CDAA EMS Protocol</h1>
-              <span class="hero-v6">V6</span>
+              <span class="hero-v6">V6.1</span>
             </div>
             <div class="hero-en">CIVIL DEFENCE AND AMBULANCE AUTHORITY</div>
             <div class="hero-ar" data-i18n="subtitle">هيئة الدفاع المدني والإسعاف — المرجع الطبي الإسعافي</div>
@@ -1045,7 +1045,7 @@
       </div>
 
       <div class="detail-panel">
-        <div class="provider-label">اختر سيناريو تدريبياً (6 سيناريوهات متنوعة) أو اكتب / أملِ صوتياً:</div>
+        <div class="provider-label">اختر سيناريو تدريبياً (8 سيناريوهات متنوعة تشمل حوادث السير وغيرها) أو اكتب / أملِ صوتياً:</div>
         <div class="pcr-toolbar">
           <button type="button" class="pcr-preset-btn active" id="preset-s1" onclick="loadPcrScenario('s1')">1. ألم صدري (OPQRST)</button>
           <button type="button" class="pcr-preset-btn" id="preset-s2" onclick="loadPcrScenario('s2')">2. إغماء / سكر (No Pain)</button>
@@ -1053,6 +1053,8 @@
           <button type="button" class="pcr-preset-btn" id="preset-s4" onclick="loadPcrScenario('s4')">4. ألم بطني حاد (OPQRST)</button>
           <button type="button" class="pcr-preset-btn" id="preset-s5" onclick="loadPcrScenario('s5')">5. ضيق نفس (Medical No Pain)</button>
           <button type="button" class="pcr-preset-btn" id="preset-s6" onclick="loadPcrScenario('s6')">6. كسر/ألم طرف (OPQRST)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s7" onclick="loadPcrScenario('s7')">7. حادث سير وتصادم (RTA Trauma)</button>
+          <button type="button" class="pcr-preset-btn" id="preset-s8" onclick="loadPcrScenario('s8')">8. سكتة دماغية (Stroke No Pain)</button>
           <button type="button" class="pcr-preset-btn" onclick="clearPcrForm()">🧹 تفريغ</button>
         </div>
 
@@ -1239,7 +1241,7 @@
         <button class="back-btn" type="button" onclick="goBack()" data-i18n="back">رجوع</button>
         <div>
           <h1>مختبر تخطيط القلب (3-Lead · 12-Lead · اختبارات)</h1>
-          <p>تحليل كهربائية القلب وفق AHA/ACLS · أمثلة 12-Lead كاملة · تدريب تفاعلي</p>
+          <p>تحليل كهربائية القلب وفق AHA/ACLS · علامات الموجات (P, Q, R, S, T, ST) · خريطة الخلل التشريحية</p>
         </div>
       </div>
 
@@ -1287,7 +1289,12 @@
         <!-- 12-Lead -->
         <div id="ecgPanel12Lead" class="hidden">
           <div class="pcr-field" style="margin-top:0;margin-bottom:10px;">
-            <label for="ecg12CaseSelect">اختر حالة 12-Lead للتدارس</label>
+            <div class="pcr-field-top">
+              <label for="ecg12CaseSelect">اختر حالة 12-Lead للتدارس</label>
+              <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" id="ecg12MarksToggle" checked onchange="render12LeadLab()"> علامات الموجات (P,Q,R,S,T,ST)
+              </label>
+            </div>
             <select id="ecg12CaseSelect" onchange="onEcg12CaseChange()"></select>
           </div>
 
@@ -1298,8 +1305,27 @@
             <button type="button" class="pcr-preset-btn" id="l12-lateral" onclick="highlight12LeadGroup('lateral')">Lateral (LCx)</button>
           </div>
 
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px;">
+            <div id="ecg12Summary" class="ai-box" style="margin:0;"></div>
+            <div class="ai-box" style="margin:0;text-align:center;">
+              <strong>خريطة الخلل التشريحية للقلب</strong>
+              <svg id="ecgHeartMap" viewBox="0 0 230 185" width="210" height="168" style="background:#0f172a;border-radius:12px;margin-top:6px;">
+                <ellipse cx="115" cy="96" rx="68" ry="72" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                <path id="hmap-anterior" d="M74 52 Q115 30 156 52 L136 98 L94 98 Z" fill="#334155"/>
+                <path id="hmap-lateral" d="M156 52 Q188 96 160 146 L130 118 Z" fill="#334155"/>
+                <path id="hmap-inferior" d="M70 142 Q115 174 160 146 L130 118 L94 118 Z" fill="#334155"/>
+                <rect x="92" y="68" width="24" height="46" rx="5" id="hmap-septal" fill="#334155"/>
+                <rect x="118" y="68" width="24" height="46" rx="5" id="hmap-rv" fill="#334155"/>
+                <text x="115" y="45" fill="#fff" font-size="10" text-anchor="middle">Anterior</text>
+                <text x="174" y="102" fill="#fff" font-size="9.5" text-anchor="middle">Lateral</text>
+                <text x="115" y="162" fill="#fff" font-size="10" text-anchor="middle">Inferior</text>
+                <text x="104" y="94" fill="#e2e8f0" font-size="8.5" text-anchor="middle">V1-2</text>
+                <text x="130" y="94" fill="#e2e8f0" font-size="8.5" text-anchor="middle">RV</text>
+              </svg>
+            </div>
+          </div>
+
           <div id="ecg12Sheet" class="ecg12-sheet"></div>
-          <div id="ecg12Summary" class="ai-box" style="margin-top:12px;"></div>
 
           <details class="content-section" style="margin-top:10px;">
             <summary>فحص الأقطاب والانعكاس (Lead Placement &amp; Pitfalls Check)</summary>
@@ -1377,7 +1403,7 @@
         <h2>CDAA EMS Protocol</h2>
         <p data-i18n="aboutText">مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية — هيئة الدفاع المدني والإسعاف.</p>
         <p data-i18n="medicalDisclaimer">يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها.</p>
-        <div class="meta-row"><span class="meta-pill">Version 6</span><span class="meta-pill">2024–2027</span></div>
+        <div class="meta-row"><span class="meta-pill">Version 6.1</span><span class="meta-pill">2024–2027</span></div>
         <div class="author-panel"><strong>إعداد: سمير العويسي</strong><span>Prepared by: Samir Al-Owaisi</span></div>
       </div>
     </section>
@@ -1590,7 +1616,9 @@ const PCR_SCENARIOS = {
   s3:{mode:'nopain',general:'28-year-old male, stable and not sick, sitting on roadside curb.',chief:'Minor slip and fall with no pain, family called EMS for checkup.',nopain:'Trauma without pain: patient reports a minor slip/bump with no pain anywhere and no bleeding.',onset:'',provocation:'',quality:'',region:'',severity:'',time:'',signs:'No pain, no deformity or visible bleeding.',allergies:'None reported.',medications:'None.',past:'Healthy, no chronic medical problems.',intake:'Water 1 hour ago.',event:'Slipped on wet tile floor and regained balance without pain.',fieldImp:'Minor trauma without pain; full assessment completed.'},
   s4:{mode:'pain',general:'36-year-old female, appears sick and uncomfortable, lying on side.',chief:'Sudden severe flank/abdominal pain prompting EMS call.',nopain:'',onset:'Walking indoors when sharp pain started.',provocation:'Restless; no position completely relieves it.',quality:'Sharp, colicky pain.',region:'Right flank radiating toward lower abdomen/groin.',severity:'7/10 currently.',time:'Began 1 hour ago in waves.',signs:'Flank pain and mild nausea.',allergies:'Penicillin allergy.',medications:'None regular.',past:'History of kidney stones.',intake:'Water 2 hours ago.',event:'Sudden onset of right flank pain led to calling EMS.',fieldImp:'Suspected renal colic / acute abdominal-flank pain.'},
   s5:{mode:'nopain',general:'63-year-old male, sick and unstable, sitting leaning forward.',chief:'Shortness of breath causing patient to call EMS.',nopain:'Medical condition without pain: patient experiences difficulty breathing without chest pain.',onset:'',provocation:'',quality:'',region:'',severity:'',time:'',signs:'Shortness of breath, using accessory muscles, no pain.',allergies:'No known allergies.',medications:'Inhaler as needed.',past:'Asthma / COPD.',intake:'Soup 4 hours ago.',event:'Gradual worsening of shortness of breath before calling EMS.',fieldImp:'Acute respiratory distress without pain.'},
-  s6:{mode:'pain',general:'19-year-old male, stable, sitting on bench supporting right forearm.',chief:'Right forearm pain after falling on outstretched hand.',nopain:'',onset:'Playing sports/walking when fall occurred.',provocation:'Any movement of forearm increases pain; splinting/support eases it.',quality:'Aching and throbbing pain.',region:'Right distal forearm, localized to wrist/forearm.',severity:'6/10 at rest.',time:'Started 40 minutes ago and persists when moved.',signs:'Localized swelling and pain on movement.',allergies:'No known allergies.',medications:'None.',past:'No prior medical problems.',intake:'Juice and sandwich 2 hours ago.',event:'Fall onto outstretched hand caused right forearm pain.',fieldImp:'Suspected right forearm musculoskeletal injury / fracture.'}
+  s6:{mode:'pain',general:'19-year-old male, stable, sitting on bench supporting right forearm.',chief:'Right forearm pain after falling on outstretched hand.',nopain:'',onset:'Playing sports/walking when fall occurred.',provocation:'Any movement of forearm increases pain; splinting/support eases it.',quality:'Aching and throbbing pain.',region:'Right distal forearm, localized to wrist/forearm.',severity:'6/10 at rest.',time:'Started 40 minutes ago and persists when moved.',signs:'Localized swelling and pain on movement.',allergies:'No known allergies.',medications:'None.',past:'No prior medical problems.',intake:'Juice and sandwich 2 hours ago.',event:'Fall onto outstretched hand caused right forearm pain.',fieldImp:'Suspected right forearm musculoskeletal injury / fracture.'},
+  s7:{mode:'pain',general:'32-year-old male, unstable trauma patient, extricated and immobilized on backboard with cervical collar.',chief:'High-speed two-vehicle road traffic collision (RTA) with polytrauma.',nopain:'',onset:'Highway collision at approximately 100 km/h.',provocation:'Movement worsens chest/pelvic discomfort; immobilization helps.',quality:'Dull aching and sharp localized pain.',region:'Anterior chest wall, right femur, and forehead abrasion.',severity:'7/10.',time:'20 minutes ago.',signs:'Tachycardia, hypotension trend, forehead laceration, suspected femur fracture.',allergies:'NKDA.',medications:'None.',past:'Unremarkable.',intake:'Coffee 2 hours ago.',event:'Front-end impact with airbag deployment; two IV lines started and hemorrhage controlled.',fieldImp:'Polytrauma / RTA — urgent transport to Trauma Center.'},
+  s8:{mode:'nopain',general:'68-year-old female, sick, alert with right-sided facial droop and slurred speech.',chief:'Sudden neurological deficit (FAST positive) without pain.',nopain:'No pain reported; sudden right arm weakness and expressive aphasia.',onset:'',provocation:'',quality:'',region:'',severity:'',time:'',signs:'Facial droop, right drift, slurred speech, BGL checked.',allergies:'Aspirin (GI upset).',medications:'Apixaban, Lisinopril.',past:'Atrial fibrillation, HTN.',intake:'Breakfast 3 hours ago.',event:'Last known well 35 minutes prior to EMS arrival.',fieldImp:'Suspected acute ischemic stroke — pre-notify Stroke Center.'}
 };
 function setHpiMode(m){ hpiMode=m; document.getElementById('hpiBtnPain').classList.toggle('active',m==='pain'); document.getElementById('hpiBtnNoPain').classList.toggle('active',m==='nopain'); document.getElementById('hpiPainBox').classList.toggle('hidden',m!=='pain'); document.getElementById('hpiNoPainBox').classList.toggle('hidden',m!=='nopain'); buildPcrNarrative(); }
 function loadPcrScenario(k){
@@ -1635,7 +1663,7 @@ function copyPcrNarrative(){
   navigator.clipboard?.writeText(txt).then(()=>{document.getElementById('pcrCopyStatus').textContent='✓ تم نسخ Narrative بنجاح.';}).catch(()=>{document.getElementById('pcrCopyStatus').textContent='✓ النص جاهز للنسخ من مربع Narrative.';});
 }
 
-/* ECG 3-Lead (21 نظماً بمساقات مميزة فعلاً) */
+/* ECG 3-Lead */
 const ECG_RHYTHMS = [
   { id:'sinus_normal', name:'Sinus (Normal)', hr:72, pr:'0.16s', qrs:'0.08s', type:'normal', examples:3, criteria:['Rate: 60–100/min','Rhythm: Regular','P wave upright before every QRS','PR: 0.12–0.20s · QRS: <0.12s'], description:'اندفاع طبيعي من العقدة الجيبية (SA) مع توصيل أذيني-بطيني منتظم.', instructions:'مراقبة الأكسجة والنبض وتقييم الشكوى السريرية.' },
   { id:'asystole', name:'Asystole', hr:0, pr:'—', qrs:'Absent', type:'asystole', examples:2, criteria:['Rate: 0 (Flatline)','No QRS complexes','Verify 2 leads + cables/gain'], description:'غياب كامل للنشاط الكهربائي البطيني (قد يظهر تموّج مجهري خفيف جداً).', instructions:'تأكيد فحص النبض والـ 2 leads، ثم بدء CPR فوري ومتابعة مسار غير القابل للصدم.' },
@@ -1662,10 +1690,10 @@ const ECG_RHYTHMS = [
 
 /* 12-Lead Cases */
 const ECG_12_CASES = [
-  { id:'anterior_stemi', name:'مثال 1: Anterior STEMI (LAD)', stemi:['V1','V2','V3','V4'], recip:['II','III','aVF'], summary:'ارتفاع واضح في قطعة ST بالاشتقاقات الأمامية/الحاجزية (V1–V4) مع تغيرات متبادلة في II, III, aVF. يشير لانسداد الشريان الأمامي النازل الأيسر (LAD) ويتطلب تنشيط مسار PCI عاجلاً.' },
-  { id:'inferior_stemi', name:'مثال 2: Inferior + RV STEMI (RCA)', stemi:['II','III','aVF'], recip:['I','aVL'], summary:'ارتفاع ST في II, III, aVF مع انعكاس في I, aVL. راقب بطء القلب/إحصار AV، سجّل V4R، وتجنّب النترات العشوائية عند هبوط الضغط.' },
-  { id:'lateral_stemi', name:'مثال 3: Lateral STEMI (LCx)', stemi:['I','aVL','V5','V6'], recip:['III','aVF'], summary:'ارتفاع ST في الاشتقاقات الجانبية (I, aVL, V5, V6) مع تغيرات متبادلة سفلية. يرتبط بالشريان المنعطف الأيسر (LCx) أو احتشاء واسع.' },
-  { id:'lbbb_alert', name:'مثال 4: High-Risk / LBBB Evaluation', stemi:['V5','V6'], recip:['V1','V2'], summary:'مركب QRS عريض جداً مع انعكاس في V1–V2. في سياق ألم صدري حاد يجب تطبيق معايير Sgarbossa / Smith-Modified ومقارنة التخطيط السابق.' }
+  { id:'anterior_stemi', name:'مثال 1: Anterior STEMI (LAD)', zones:['anterior','septal'], stemi:['V1','V2','V3','V4'], recip:['II','III','aVF'], summary:'ارتفاع واضح في قطعة ST (ST↑) بالاشتقاقات الأمامية/الحاجزية (V1–V4) مع تغيرات متبادلة (ST↓) في II, III, aVF. يشير لانسداد الشريان الأمامي النازل الأيسر (LAD) ويتطلب تنشيط مسار PCI عاجلاً.' },
+  { id:'inferior_stemi', name:'مثال 2: Inferior + RV STEMI (RCA)', zones:['inferior','rv'], stemi:['II','III','aVF'], recip:['I','aVL'], summary:'ارتفاع ST (ST↑) في II, III, aVF مع انعكاس (ST↓) في I, aVL. راقب بطء القلب/إحصار AV، سجّل V4R، وتجنّب النترات العشوائية عند هبوط الضغط.' },
+  { id:'lateral_stemi', name:'مثال 3: Lateral STEMI (LCx)', zones:['lateral'], stemi:['I','aVL','V5','V6'], recip:['III','aVF'], summary:'ارتفاع ST (ST↑) في الاشتقاقات الجانبية (I, aVL, V5, V6) مع تغيرات متبادلة سفلية. يرتبط بالشريان المنعطف الأيسر (LCx) أو احتشاء واسع.' },
+  { id:'lbbb_alert', name:'مثال 4: High-Risk / LBBB Evaluation', zones:['septal','rv'], stemi:['V5','V6'], recip:['V1','V2'], summary:'مركب QRS عريض جداً مع انعكاس في V1–V2. في سياق ألم صدري حاد يجب تطبيق معايير Sgarbossa / Smith-Modified ومقارنة التخطيط السابق.' }
 ];
 const ECG_12_LEADS = [
   {lead:'I',group:'lateral',role:'High Lateral'},{lead:'aVR',group:'avr',role:'Right Cavity'},{lead:'V1',group:'anterior',role:'Septal'},
@@ -1708,14 +1736,22 @@ function setEcgLabMode(m){
 function onEcg12CaseChange(){ ecg12CaseId=document.getElementById('ecg12CaseSelect').value; render12LeadLab(); }
 function highlight12LeadGroup(g){ ecg12Group=g; ['all','inferior','anterior','lateral'].forEach(k=>document.getElementById('l12-'+k)?.classList.toggle('active',k===g)); render12LeadLab(); }
 
-function leadSvgPath(lead, caseObj){
+function leadSvgPath(lead, caseObj, marks){
   const isStemi = caseObj.stemi.includes(lead);
   const isRecip = caseObj.recip.includes(lead);
   const st = isStemi ? -7 : (isRecip ? 5 : 0);
   const qrs = lead==='aVR' ? 'M38 25 L43 37 L48 16 L53 25' : 'M38 25 L42 29 L46 6 L51 36 L56 25';
-  return `<svg viewBox="0 0 120 44" style="width:100%;height:42px;display:block;margin:2px 0;">
+  const markSvg = marks ? `
+    <text x="19" y="16" fill="#9f1239" font-size="7.5" font-weight="800">P</text>
+    <text x="41" y="42" fill="#9f1239" font-size="7" font-weight="800">Q</text>
+    <text x="46" y="6" fill="#9f1239" font-size="7.5" font-weight="800">R</text>
+    <text x="53" y="42" fill="#9f1239" font-size="7" font-weight="800">S</text>
+    <text x="72" y="${15+st}" fill="${isStemi?'#dc2626':(isRecip?'#b45309':'#9f1239')}" font-size="7.5" font-weight="800">${isStemi?'ST↑':(isRecip?'ST↓':'T')}</text>
+  ` : '';
+  return `<svg viewBox="0 0 120 46" style="width:100%;height:46px;display:block;margin:2px 0;">
     <line x1="0" y1="25" x2="120" y2="25" stroke="#e5e7eb" stroke-width="0.7"/>
     <path d="M0 25 L16 25 L22 20 L28 25 ${qrs.replace('M38 25','L38 25')} L64 ${25+st} L76 ${25+st} L85 ${16+st} L95 25 L120 25" fill="none" stroke="${isStemi?'#dc2626':(isRecip?'#d97706':'#15803d')}" stroke-width="2.2" stroke-linejoin="round"/>
+    ${markSvg}
   </svg>`;
 }
 
@@ -1723,15 +1759,39 @@ function render12LeadLab(){
   const sheet = document.getElementById('ecg12Sheet'), sum = document.getElementById('ecg12Summary');
   if(!sheet || !sum) return;
   const cObj = ECG_12_CASES.find(c=>c.id===ecg12CaseId) || ECG_12_CASES[0];
+  const marks = document.getElementById('ecg12MarksToggle')?.checked ?? true;
+  ['anterior','lateral','inferior','septal','rv'].forEach(z=>{
+    const el=document.getElementById('hmap-'+z);
+    if(el) el.setAttribute('fill', cObj.zones.includes(z) ? '#ef4444' : '#334155');
+  });
   sheet.innerHTML = `<div class="ecg12-sheet-head"><span>12-LEAD · 25 mm/s · 10 mm/mV</span><span>${esc(cObj.name)}</span></div>
     <div class="ecg12-grid">${ECG_12_LEADS.map(item=>{
       const grpMatch = ecg12Group==='all' || item.group===ecg12Group;
       const isStemi = cObj.stemi.includes(item.lead), isRecip = cObj.recip.includes(item.lead);
       const cls = ['ecg12-cell', (isStemi||isRecip)?'active':'', !grpMatch?'dim':''].filter(Boolean).join(' ');
       const tag = isStemi?'<span class="ecg12-tag stemi">ST↑</span>':(isRecip?'<span class="ecg12-tag recip">ST↓</span>':`<span class="ecg12-tag">${esc(item.group.toUpperCase())}</span>`);
-      return `<div class="${cls}"><div class="ecg12-cell-top"><span>${esc(item.lead)}</span>${tag}</div>${leadSvgPath(item.lead,cObj)}<div style="font-size:10px;color:#4b5563;">${esc(item.role)}</div></div>`;
+      return `<div class="${cls}" onclick="open12LeadInspect('${esc(item.lead)}','${esc(cObj.id)}')">
+        <div class="ecg12-cell-top"><span>${esc(item.lead)}</span>${tag}</div>
+        ${leadSvgPath(item.lead,cObj,marks)}
+        <div style="font-size:10px;color:#4b5563;">${esc(item.role)}</div>
+      </div>`;
     }).join('')}</div>`;
-  sum.innerHTML = `<strong>${esc(cObj.name)}</strong><div>${esc(cObj.summary)}</div>`;
+  sum.innerHTML = `<strong>${esc(cObj.name)}</strong><div>${esc(cObj.summary)}</div><div style="margin-top:6px;font-size:12px;color:var(--muted);">اضغط على أي اشتقاق لتكبيره وفحص علامات الموجات.</div>`;
+}
+
+function open12LeadInspect(lead, caseId){
+  const cObj = ECG_12_CASES.find(c=>c.id===caseId) || ECG_12_CASES[0];
+  const isStemi = cObj.stemi.includes(lead), isRecip = cObj.recip.includes(lead);
+  const status = isStemi ? 'ST Elevation (ST↑)' : (isRecip ? 'Reciprocal Change (ST↓)' : 'Baseline / Reference');
+  aiCurrentTab='brief';
+  const modal=document.getElementById('aiModal');
+  document.getElementById('aiModalTitle').textContent=`Lead ${lead} — ${cObj.name}`;
+  document.getElementById('aiBody').innerHTML=`
+    <div class="ai-box" style="background:#fffef9;color:#111827;">${leadSvgPath(lead,cObj,true)}</div>
+    <div class="ai-box"><strong>الحالة في هذا الاشتقاق</strong><div>${esc(status)}</div></div>
+    <div class="ai-box"><strong>التحليل السريري</strong><div>${esc(cObj.summary)}</div></div>
+  `;
+  modal.classList.remove('hidden'); fabShow(false);
 }
 
 function startEcgQuizQuestion(){
@@ -2006,7 +2066,7 @@ function renderSkillDetail(id){
   document.getElementById('skillDetail').innerHTML=`<div class="detail-panel"><h2 class="detail-title">${esc(textOf(s,'title_ar','title_en',s.title||s.name||id))}</h2>${officialPagePill(pgText(s))}${fields||`<div class="empty-state">${esc(t('noData'))}</div>`}</div>`;
 }
 
-/* الخوارزميات التفصيلية الموسّعة (مطابقة لمنهجية AHA/ACLS وCDAA) */
+/* الخوارزميات التفصيلية الموسّعة (HD) */
 const ALGO_FLOWS = {
   '123': `<div class="flow-container"><span class="flow-header-page">Printed Page 122 · PDF Page 123</span><div class="flow-box start"><h4>ADULT CARDIAC ARREST ALGORITHM</h4><p>Scene Safety • Check Responsiveness, Breathing &amp; Pulse (≤10 sec)</p></div><div class="flow-arrow"></div><div class="flow-box critical"><h4>1. Start High-Quality CPR Immediately</h4><ul><li>Chest compressions: 5–6 cm depth, 100–120/min rate, full recoil</li><li>Minimize interruptions (&lt;10 sec) • Oxygen • Attach Defibrillator/AED</li><li>IV/IO access • Consider advanced airway / Capnography (ETCO2)</li></ul></div><div class="flow-arrow"></div><div class="flow-box info"><h4>2. Rhythm Shockable? (VF / pVT)</h4></div><div class="flow-split"><div class="flow-branch"><span class="branch-pill yes">YES — VF / pVT</span><div class="flow-box critical"><h4>Shock → CPR 2 min</h4><ul><li>Biphasic 120–200J (manufacturer spec)</li><li>CPR 2 min • Rhythm check</li><li><strong>Epinephrine 1 mg</strong> IV/IO q3–5min (after 2nd shock)</li><li><strong>Amiodarone 300 mg</strong> IV/IO (repeat 150 mg) or Lidocaine</li></ul></div></div><div class="flow-branch"><span class="branch-pill no">NO — ASYSTOLE / PEA</span><div class="flow-box warning"><h4>Epinephrine ASAP → CPR 2 min</h4><ul><li><strong>Epinephrine 1 mg</strong> IV/IO ASAP, repeat q3–5min</li><li>CPR 2 min • Rhythm check</li><li>Treat reversible <strong>H's &amp; T's</strong></li></ul></div></div></div><div class="flow-arrow"></div><div class="flow-box success"><h4>ROSC Achieved</h4><p>Proceed to Post-ROSC Care — Printed Page 137 (PDF 138)</p></div></div>`,
   '125': `<div class="flow-container"><span class="flow-header-page">Printed Page 124 · PDF Page 125</span><div class="flow-box start"><h4>PEDIATRIC CARDIAC ARREST — BLS</h4><p>Verify scene safety • Check responsiveness &amp; pulse (≤10s)</p></div><div class="flow-arrow"></div><div class="flow-box critical"><h4>CPR Ratio &amp; Depth</h4><ul><li>Single rescuer: <strong>30:2</strong> • Two rescuers: <strong>15:2</strong></li><li>Rate 100–120/min • Depth ~1/3 AP diameter</li><li>Attach AED with pediatric pads/attenuator if available</li></ul></div></div>`,
@@ -2151,7 +2211,7 @@ function updateZoneResult(){
   const {w,l}=zoneFor(kg===''?NaN:parseFloat(kg),cm===''?NaN:parseFloat(cm));
   let h='';
   if(w) h+=`<button type="button" class="zone-chip" style="--zc:${w.c}" onclick="openImage('zone','${w.key}')"><span>${esc(ar?w.ar:w.en)} (${ar?'حسب الوزن':'weight'})</span></button>`;
-  if(l) h+=`<button type="button" class="zone-chip" style="--zc:${l.c}" onclick="openImage('zone','${l.key}')"><span>${esc(ar?l.ar:l.en)} (${ar?'حسب الطول':'length'})</span></button>`;
+  if(l) h+=`<button type="button" class="zone-chip" style="--zc:${l.c}" onclick="openImage('zone','${l.key}')"><span>${esc(ar?l.ar:w.en)} (${ar?'حسب الطول':'length'})</span></button>`;
   box.innerHTML=h;
 }
 
