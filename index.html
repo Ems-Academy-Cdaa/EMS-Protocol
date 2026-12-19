@@ -978,6 +978,55 @@
     .rt-a{margin:0 0 16px}
     .rt-ar{direction:rtl;text-align:right;color:#cfe8d6;margin-top:6px;padding-top:10px;border-top:1px solid #444;font-size:15px}
     .rt-act{color:#e8e800;font-weight:700;margin:6px 0 2px}
+
+    /* ===== Assistant: ECG reader + Data analyzer ===== */
+    .rd-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .rd-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--cdaa-darker,#1b4332);border:1.5px solid var(--cdaa-primary,#2d6a4f);border-radius:12px;padding:9px 13px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+    .rd-btn.primary{background:var(--cdaa-primary,#2d6a4f);color:#fff}
+    .rd-btn.big{width:100%;padding:13px;font-size:16px;margin:6px 0}
+    .rd-btn:disabled{opacity:.45;cursor:not-allowed}
+    [data-theme="dark"] .rd-btn{background:#1f2a24;color:#e8efe9}
+    [data-theme="dark"] .rd-btn.primary{background:var(--cdaa-primary,#2d6a4f);color:#fff}
+    .rd-preview{width:100%;max-height:300px;object-fit:contain;background:#111;border-radius:12px;display:block}
+    .rd-q{margin:8px 0;padding:9px 11px;border-radius:12px;font-size:13px;line-height:1.5}
+    .rd-q.ok{background:#e8f6ee;border:1px solid #86d3a3;color:#14532d}
+    .rd-q.warn{background:#fff4e0;border:1px solid #f1c27a;color:#7a4a05}
+    .rd-tip{margin-top:4px;opacity:.85}
+    .rd-ctx{display:grid;grid-template-columns:90px 110px 1fr;gap:8px;margin:8px 0}
+    .rd-ctx input,.rd-ctx select,.rd-set input,.rd-set select,.da-grid input,.da-grid select{width:100%;padding:9px;border:1.5px solid #cdd5cf;border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:#111;box-sizing:border-box}
+    [data-theme="dark"] .rd-ctx input,[data-theme="dark"] .rd-ctx select,[data-theme="dark"] .rd-set input,[data-theme="dark"] .rd-set select,[data-theme="dark"] .da-grid input,[data-theme="dark"] .da-grid select{background:#16201b;color:#e8efe9;border-color:#35453c}
+    .rd-card{border-radius:14px;padding:12px 14px;margin:10px 0;border:1.5px solid #cdd5cf;background:#f6f8f6}
+    .rd-card.ok{background:#e8f6ee;border-color:#86d3a3;color:#14532d}
+    .rd-card.mid{background:#fff4e0;border-color:#f1c27a;color:#6b3f05}
+    .rd-card.bad{background:#fdeaea;border-color:#ef9a9a;color:#7f1d1d}
+    .rd-card ul{margin:6px 0 0;padding-inline-start:20px}
+    .rd-big{font-size:18px;font-weight:900}
+    .rd-table{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+    .rd-table>div{background:rgba(127,127,127,.1);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+    .rd-table b{font-size:15px}
+    .rd-disc,.rd-note{font-size:12px;opacity:.8;margin:8px 0;line-height:1.5}
+    .rd-fold{margin:12px 0;border:1.5px solid #cdd5cf;border-radius:12px;padding:6px 10px}
+    .rd-fold summary{font-weight:800;cursor:pointer;padding:6px 0}
+    .rd-set{display:flex;flex-direction:column;gap:6px;padding:6px 0 10px}
+    .rd-set label,.da-grid label{font-size:13px;font-weight:700}
+    .da-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .da-grid label{display:flex;flex-direction:column;gap:4px}
+    .da-crit{color:#b91c1c;font-weight:800;margin:3px 0}.da-warn{color:#b45309;font-weight:700;margin:3px 0}
+    .da-row{padding:5px 0;border-bottom:1px dashed #cdd5cf;font-size:13px}.da-row small{display:block;opacity:.75}
+    /* ===== 12-Lead Lab ===== */
+    .l12-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+    .l12-sel{flex:1;min-width:110px;padding:9px;border:1.5px solid #cdd5cf;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:#111}
+    [data-theme="dark"] .l12-sel{background:#16201b;color:#e8efe9;border-color:#35453c}
+    .l12-btn{background:#fff;color:var(--cdaa-darker,#1b4332);border:1.5px solid var(--cdaa-primary,#2d6a4f);border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+    .l12-btn.active{background:var(--cdaa-primary,#2d6a4f);color:#fff}
+    [data-theme="dark"] .l12-btn{background:#1f2a24;color:#e8efe9}
+    [data-theme="dark"] .l12-btn.active{background:var(--cdaa-primary,#2d6a4f);color:#fff}
+    .l12-wrap{overflow-x:auto;border-radius:12px;border:1px solid #e0b4b4;background:#fff7f5;-webkit-overflow-scrolling:touch}
+    .l12-canvas{display:block}
+    .l12-legend{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:8px;flex-wrap:wrap}
+    .l12-legend .lg{width:14px;height:14px;border-radius:4px;display:inline-block}
+    .l12-legend .lg.r{background:rgba(220,38,38,.35);border:1px solid #b91c1c}.l12-legend .lg.a{background:rgba(217,119,6,.35);border:1px solid #b45309;margin-inline-start:10px}
+    .l12-ul{margin:6px 0;padding-inline-start:20px}.l12-act{margin-top:6px}
 </style>
 </head>
 <body dir="rtl">
@@ -1246,15 +1295,35 @@
           <span class="pcr-hint-note">Opinion formed which is outcome of the assessment and management process.</span>
         </div>
 
+        <div class="group-title">Vitals · Treatment · Handover</div>
+        <div class="pcr-field-grid two-col">
+          <div class="pcr-field">
+            <div class="pcr-field-top"><label for="fVitals">Vitals</label><div class="pcr-field-actions"><button type="button" class="mic-mini-btn" id="mic-fVitals" onclick="toggleVoiceDictation('fVitals', 'en-US')">🎤</button></div></div>
+            <input id="fVitals" type="text" oninput="buildPcrNarrative()" placeholder="HR 98, BP 150/90, RR 20, SpO2 96%, GCS 15, BGL 6.2">
+          </div>
+          <div class="pcr-field">
+            <div class="pcr-field-top"><label for="fTreatment">Treatment given</label><div class="pcr-field-actions"><button type="button" class="mic-mini-btn" id="mic-fTreatment" onclick="toggleVoiceDictation('fTreatment', 'en-US')">🎤</button></div></div>
+            <input id="fTreatment" type="text" oninput="buildPcrNarrative()" placeholder="Monitor, IV, O2 per protocol">
+          </div>
+          <div class="pcr-field">
+            <div class="pcr-field-top"><label for="fHospital">Destination hospital</label><div class="pcr-field-actions"><button type="button" class="mic-mini-btn" id="mic-fHospital" onclick="toggleVoiceDictation('fHospital', 'en-US')">🎤</button></div></div>
+            <input id="fHospital" type="text" oninput="buildPcrNarrative()" placeholder="Hospital name">
+          </div>
+          <div class="pcr-field">
+            <div class="pcr-field-top"><label for="fHandover">Handed over to / time</label><div class="pcr-field-actions"><button type="button" class="mic-mini-btn" id="mic-fHandover" onclick="toggleVoiceDictation('fHandover', 'en-US')">🎤</button></div></div>
+            <input id="fHandover" type="text" oninput="buildPcrNarrative()" placeholder="ED physician, 14:20">
+          </div>
+        </div>
+
         <div class="group-title">Narrative</div>
         <div id="pcrNarrativePreview" class="narrative-box"></div>
         <div id="pcrAuditBox" class="ai-box" style="margin-top:10px;"></div>
 
         <div class="pcr-action-bar">
           <button type="button" class="ai-mini-btn" onclick="copyPcrNarrative()">📋 نسخ Narrative</button>
-          <button type="button" class="ai-mini-btn" onclick="speakText(document.getElementById('pcrNarrativePreview').textContent, 'en-US')">🔊 نطق Narrative</button>
+          <button type="button" class="ai-mini-btn" id="pcrModeShort" onclick="setPcrNarrMode('short')">مختصر</button>
+          <button type="button" class="ai-mini-btn" id="pcrModeFull" onclick="setPcrNarrMode('full')">مفصّل</button>
           <button type="button" class="ai-mini-btn" onclick="openAiModal('audit')">🤖 تدقيق المساعد</button>
-          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
         </div>
         <div id="pcrCopyStatus" class="pcr-status-msg"></div>
       </div>
@@ -1309,20 +1378,29 @@
 
         <!-- 12-Lead -->
         <div id="ecgPanel12Lead" class="hidden">
-          <div class="pcr-field" style="margin-top:0;margin-bottom:10px;">
-            <label for="ecg12CaseSelect">اختر حالة 12-Lead للتدارس</label>
-            <select id="ecg12CaseSelect" onchange="onEcg12CaseChange()"></select>
+          <div class="l12-bar">
+            <select id="ecg12CaseSelect" class="l12-sel" onchange="onEcg12CaseChange()" aria-label="الحالة"></select>
+            <button type="button" class="l12-btn" id="l12Rand" onclick="l12Random()">🎲 عشوائي</button>
           </div>
-
+          <div class="l12-bar">
+            <select id="l12Layout" class="l12-sel" onchange="l12Set('layout',this.value)" aria-label="العرض"><option value="stack">عرض الهاتف (12×1)</option><option value="std">قياسي (3×4)</option></select>
+            <select id="l12Gain" class="l12-sel" onchange="l12Set('gain',+this.value)" aria-label="Gain"><option value="5">5 mm/mV</option><option value="10" selected>10 mm/mV</option><option value="20">20 mm/mV</option></select>
+            <select id="l12Speed" class="l12-sel" onchange="l12Set('speed',+this.value)" aria-label="Speed"><option value="25" selected>25 mm/s</option><option value="50">50 mm/s</option></select>
+          </div>
+          <div class="l12-bar">
+            <button type="button" class="l12-btn" id="l12Play" onclick="l12TogglePlay()">❚❚</button>
+            <button type="button" class="l12-btn" id="l12Grid" onclick="l12ToggleGrid()">▦ الشبكة</button>
+            <button type="button" class="l12-btn" id="l12Test" onclick="l12ToggleTest()">🧪 اختبر نفسك</button>
+          </div>
           <div class="pcr-toolbar">
-            <button type="button" class="pcr-preset-btn active" id="l12-all" onclick="highlight12LeadGroup('all')">الكل (12-Lead)</button>
+            <button type="button" class="pcr-preset-btn active" id="l12-all" onclick="highlight12LeadGroup('all')">الكل</button>
             <button type="button" class="pcr-preset-btn" id="l12-inferior" onclick="highlight12LeadGroup('inferior')">Inferior (RCA)</button>
             <button type="button" class="pcr-preset-btn" id="l12-anterior" onclick="highlight12LeadGroup('anterior')">Anterior (LAD)</button>
             <button type="button" class="pcr-preset-btn" id="l12-lateral" onclick="highlight12LeadGroup('lateral')">Lateral (LCx)</button>
           </div>
-
-          <div id="ecg12Sheet" class="ecg12-sheet"></div>
-          <div id="ecg12Summary" class="ai-box" style="margin-top:12px;"></div>
+          <div class="l12-wrap"><canvas id="ecg12Canvas" class="l12-canvas"></canvas></div>
+          <div class="l12-legend"><span class="lg r"></span><span id="l12LgR">ST↑ / مميّز</span><span class="lg a"></span><span id="l12LgA">متبادل / مرتبط</span></div>
+          <div id="ecg12Summary" class="ai-box" style="margin-top:10px;"></div>
 
           <details class="content-section" style="margin-top:10px;">
             <summary>فحص الأقطاب والانعكاس (Lead Placement &amp; Pitfalls Check)</summary>
@@ -1356,10 +1434,8 @@
         </div>
 
         <div class="pcr-action-bar">
-          <button type="button" class="ai-mini-btn" onclick="speakEcgInfo()">🔊 قراءة</button>
-          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
           <button type="button" class="ai-mini-btn" onclick="switchView('algorithms')">🔀 الخوارزميات</button>
-          <button type="button" class="ai-mini-btn" onclick="openAiModal('check')">✔ نقاط تحقق</button>
+          <button type="button" class="ai-mini-btn" onclick="openAiModal('ecg')">🫀 قارئ التخطيط</button>
         </div>
       </div>
     </section>
@@ -1414,27 +1490,90 @@
   <div id="aiModal" class="ai-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="ai-sheet">
       <div class="ai-head">
-        <h3 id="aiModalTitle">🤖 المساعد الميداني الذكي</h3>
+        <h3 id="aiModalTitle">🤖 المساعد السريري</h3>
         <button type="button" class="ai-close" onclick="closeAiModal()">✕</button>
       </div>
       <div class="ai-tabs">
-        <button type="button" id="aiTabAudit" class="ai-tab active" onclick="setAiTab('audit')">🩺 تدقيق PCR</button>
-        <button type="button" id="aiTabBrief" class="ai-tab" onclick="setAiTab('brief')">📝 ملخص عملي</button>
-        <button type="button" id="aiTabCheck" class="ai-tab" onclick="setAiTab('check')">✔ نقاط تحقق</button>
+        <button type="button" id="aiTabEcg" class="ai-tab active" onclick="setAiTab('ecg')">🫀 قارئ التخطيط</button>
+        <button type="button" id="aiTabData" class="ai-tab" onclick="setAiTab('data')">📊 محلل البيانات</button>
+        <button type="button" id="aiTabAudit" class="ai-tab" onclick="setAiTab('audit')">🩺 تدقيق PCR</button>
       </div>
-      <div id="aiBody" class="ai-body"></div>
-      <div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="ai-mini-btn" onclick="copyAiContent()">📋 نسخ</button>
-          <button type="button" class="ai-mini-btn" onclick="speakAiContent()">🔊 قراءة</button>
-          <button type="button" class="ai-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button>
+      <div class="ai-body">
+        <div id="aiPane-ecg">
+          <div class="ai-box"><strong>قارئ تخطيط القلب بالصورة</strong><div>صوّر التخطيط (12-Lead أو شريط الإيقاع) بوضوح، ثم اضغط تحليل. التحليل مساعد للقرار وليس تشخيصاً نهائياً.</div></div>
+          <div class="rd-actions">
+            <label class="rd-btn primary">📷 التقاط صورة<input id="rdCam" type="file" accept="image/*" capture="environment" hidden onchange="rdLoadFile(this)"></label>
+            <label class="rd-btn">🖼 رفع صورة<input id="rdFile" type="file" accept="image/*" hidden onchange="rdLoadFile(this)"></label>
+            <button type="button" class="rd-btn" id="rdRotBtn" onclick="rdRotate()" disabled>⟳ تدوير</button>
+          </div>
+          <div id="rdPreviewWrap" class="hidden">
+            <canvas id="rdPreview" class="rd-preview"></canvas>
+            <div id="rdQuality"></div>
+          </div>
+          <div class="rd-ctx">
+            <input id="rdAge" type="number" inputmode="numeric" placeholder="العمر" aria-label="العمر">
+            <select id="rdSex" aria-label="الجنس"><option value="">الجنس</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
+            <input id="rdComplaint" type="text" placeholder="الشكوى (اختياري)" aria-label="الشكوى">
+          </div>
+          <button type="button" id="rdAnalyzeBtn" class="rd-btn primary big" onclick="rdAnalyze()" disabled>🔍 تحليل التخطيط</button>
+          <div id="rdResult"></div>
+          <details class="rd-fold"><summary>⚙ إعداد خدمة التحليل</summary>
+            <div class="rd-set">
+              <label>رابط الخدمة (Endpoint)</label><input id="rdEndpoint" type="url" placeholder="https://your-worker.workers.dev" oninput="rdSaveCfg()">
+              <label>رمز الوصول (Token)</label><input id="rdToken" type="password" placeholder="App token" oninput="rdSaveCfg()">
+              <div class="rd-note">لا يوجد مفتاح داخل التطبيق. الصور تُرسل إلى خدمتك الخاصة فقط.</div>
+            </div>
+          </details>
+          <details class="rd-fold" open><summary>🧭 محدد الإيقاع الإرشادي (بدون إنترنت)</summary>
+            <div class="rd-set">
+              <label>معدل القلب (نبضة/د)</label><input id="gdRate" type="number" inputmode="numeric" placeholder="مثال: 80">
+              <label>انتظام R-R</label><select id="gdReg"><option value="reg">منتظم</option><option value="regirr">منتظم بشكل غير منتظم (مجموعات)</option><option value="irr">غير منتظم تماماً</option></select>
+              <label>مركب QRS</label><select id="gdQrs"><option value="n">ضيق (&lt; 0.12 ث)</option><option value="w">عريض (≥ 0.12 ث)</option></select>
+              <label>موجات P</label><select id="gdP"><option value="pre">موجودة قبل كل QRS</option><option value="none">غير موجودة</option><option value="inv">مقلوبة / قصيرة PR / غير طبيعية</option><option value="saw">منشارية (Flutter)</option><option value="more">P أكثر من QRS</option></select>
+              <label>العلاقة P–QRS / PR</label><select id="gdPr"><option value="norm">PR طبيعي ثابت</option><option value="long">PR طويل ثابت (&gt; 0.20)</option><option value="prog">PR يطول تدريجياً ثم سقوط</option><option value="const">PR ثابت مع سقوط مفاجئ</option><option value="none">لا علاقة (انفصال)</option></select>
+              <label>نبضة مبكرة؟</label><select id="gdEarly"><option value="0">لا</option><option value="1">نعم</option></select>
+              <button type="button" class="rd-btn primary" onclick="gdRun()">تحديد الإيقاع</button>
+              <div id="gdOut"></div>
+            </div>
+          </details>
         </div>
+
+        <div id="aiPane-data" class="hidden">
+          <div class="ai-box"><strong>محلل العلامات الحيوية</strong><div>أدخل القياسات: تُحسب المؤشرات وتُرتب الأولوية فوراً. المرجع الرسمي هو الأساس.</div></div>
+          <div class="da-grid">
+            <label>العمر (سنة)<input id="daAge" type="number" inputmode="decimal" oninput="daRun()"></label>
+            <label>النبض<input id="daHr" type="number" inputmode="numeric" oninput="daRun()"></label>
+            <label>الضغط الانقباضي<input id="daSbp" type="number" inputmode="numeric" oninput="daRun()"></label>
+            <label>الضغط الانبساطي<input id="daDbp" type="number" inputmode="numeric" oninput="daRun()"></label>
+            <label>التنفس<input id="daRr" type="number" inputmode="numeric" oninput="daRun()"></label>
+            <label>SpO₂ %<input id="daSpo2" type="number" inputmode="numeric" oninput="daRun()"></label>
+            <label>الحرارة °C<input id="daTemp" type="number" step="0.1" inputmode="decimal" oninput="daRun()"></label>
+            <label>سكر الدم (mmol/L)<input id="daBgl" type="number" step="0.1" inputmode="decimal" oninput="daRun()"></label>
+            <label>أكسجين مساعد<select id="daO2" onchange="daRun()"><option value="0">هواء الغرفة</option><option value="1">أكسجين</option></select></label>
+            <label>الوعي (AVPU)<select id="daAvpu" onchange="daRun()"><option value="A">متيقظ A</option><option value="C">تشوش جديد C</option><option value="V">يستجيب للصوت V</option><option value="P">يستجيب للألم P</option><option value="U">لا يستجيب U</option></select></label>
+            <label>GCS – العين<select id="daE" onchange="daRun()"><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+            <label>GCS – الكلام<select id="daV" onchange="daRun()"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+            <label>GCS – الحركة<select id="daM" onchange="daRun()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+          </div>
+          <div id="daOut"></div>
+          <div class="rd-actions">
+            <button type="button" class="rd-btn" onclick="daSave()">💾 حفظ القراءة</button>
+            <button type="button" class="rd-btn" onclick="daToPcr()">➕ إلى PCR</button>
+            <button type="button" class="rd-btn" onclick="daClear()">↺ مسح</button>
+          </div>
+          <div id="daHist"></div>
+        </div>
+
+        <div id="aiPane-audit" class="hidden"><div id="aiAuditBody"></div></div>
+      </div>
+      <div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+        <button type="button" class="ai-mini-btn" onclick="copyAiContent()">📋 نسخ</button>
         <button type="button" class="ai-mini-btn" onclick="closeAiModal();openRecall();">⚡ تذكير سريع</button>
       </div>
     </div>
   </div>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
+<nav class="bottom-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
       <button class="nav-item" data-view="algorithms" onclick="switchView('algorithms')"><span class="nav-icon">🔀</span><span>الخوارزميات</span></button>
@@ -1564,25 +1703,10 @@ function displayValue(v){
 function prettyKey(k){ return I18N[currentLang][k] || String(k).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); }
 function fieldSection(title,v){ return (v===undefined||v===null||v==='')?'':`<details class="content-section" open><summary>${esc(title)}</summary><div class="section-content">${displayValue(v)}</div></details>`; }
 function pgText(o){ const p=o.source_page??o.page_ref??o.page; return (p===undefined||p===null||p==='')?'':(o.pdf_page?`${p} (PDF ${o.pdf_page})`:String(p)); }
-function officialPagePill(p){ return !p?'':`<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(p)}</span><button type="button" class="ai-mini-btn" onclick="openAiModal('brief')">${esc(t('aiSmartBtn'))}</button></div>`; }
+function officialPagePill(p){ return !p?'':`<div class="meta-row"><span class="meta-pill">📄 ${esc(t('page'))}: ${esc(p)}</span></div>`; }
 
 let activeRecognition = null, activeMicFieldId = null;
-function speakText(text,lang){
-  if(!('speechSynthesis' in window)){
-    alert(currentLang==='ar'?'المتصفح الحالي لا يدعم النطق الصوتي.':'Speech synthesis is not supported on this browser.');
-    return;
-  }
-  const c=String(text||'').trim(); if(!c) return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(c);
-  u.lang=lang||(currentLang==='ar'?'ar-SA':'en-US');
-  u.rate=0.96;
-  window.speechSynthesis.speak(u);
-}
-function stopSpeech(){
-  if('speechSynthesis' in window) window.speechSynthesis.cancel();
-  if(activeRecognition){ try{activeRecognition.stop();}catch(e){} }
-}
+function stopSpeech(){ if(activeRecognition){ try{activeRecognition.stop();}catch(e){} } }
 function toggleVoiceDictation(fieldId,langCode){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){
@@ -1621,42 +1745,71 @@ function loadPcrScenario(k){
   const s=PCR_SCENARIOS[k]; if(!s) return;
   document.querySelectorAll('.pcr-toolbar .pcr-preset-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('preset-'+k)?.classList.add('active');
-  const map={fGeneralImp:s.general,fChiefMoi:s.chief,fNoPainDesc:s.nopain,fOnset:s.onset,fProvocation:s.provocation,fQuality:s.quality,fRegionRadiation:s.region,fSeverity:s.severity,fTime:s.time,fSignsSymptoms:s.signs,fAllergies:s.allergies,fMedications:s.medications,fPastMedical:s.past,fLastOralIntake:s.intake,fEvent:s.event,fFieldImp:s.fieldImp};
+  const map={fGeneralImp:s.general,fChiefMoi:s.chief,fNoPainDesc:s.nopain,fOnset:s.onset,fProvocation:s.provocation,fQuality:s.quality,fRegionRadiation:s.region,fSeverity:s.severity,fTime:s.time,fSignsSymptoms:s.signs,fAllergies:s.allergies,fMedications:s.medications,fPastMedical:s.past,fLastOralIntake:s.intake,fEvent:s.event,fFieldImp:s.fieldImp,fVitals:s.vitals||'',fTreatment:s.tx||'',fHospital:s.hosp||'',fHandover:s.ho||''};
   Object.entries(map).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.value=val;});
   setHpiMode(s.mode);
 }
 function clearPcrForm(){
   document.querySelectorAll('.pcr-toolbar .pcr-preset-btn').forEach(b=>b.classList.remove('active'));
-  ['fGeneralImp','fChiefMoi','fNoPainDesc','fOnset','fProvocation','fQuality','fRegionRadiation','fSeverity','fTime','fSignsSymptoms','fAllergies','fMedications','fPastMedical','fLastOralIntake','fEvent','fFieldImp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['fGeneralImp','fChiefMoi','fNoPainDesc','fOnset','fProvocation','fQuality','fRegionRadiation','fSeverity','fTime','fSignsSymptoms','fAllergies','fMedications','fPastMedical','fLastOralIntake','fEvent','fFieldImp','fVitals','fTreatment','fHospital','fHandover'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('pcrCopyStatus').textContent='';
   buildPcrNarrative();
 }
+/* ===== PCR: سرد مختصر + تسليم المريض ===== */
+Object.assign(PCR_SCENARIOS.s1,{vitals:'HR 98, BP 150/90, RR 20, SpO2 96%, GCS 15',tx:'Monitor, 12-lead ECG, IV access, O2 per protocol',hosp:'Nearest PCI-capable hospital',ho:'ED physician, 14:20'});
+Object.assign(PCR_SCENARIOS.s2,{vitals:'HR 104, BP 108/68, RR 18, SpO2 98%, GCS 15, BGL 2.8',tx:'BGL check, glucose per protocol, IV access',hosp:'Nearest ED',ho:'ED nurse in charge, 09:45'});
+Object.assign(PCR_SCENARIOS.s3,{vitals:'HR 78, BP 122/76, RR 16, SpO2 99%, GCS 15',tx:'Full assessment, C-spine precautions as indicated',hosp:'Nearest ED (check-up)',ho:'Triage nurse, 16:30'});
+Object.assign(PCR_SCENARIOS.s4,{vitals:'HR 96, BP 134/84, RR 20, SpO2 98%, GCS 15, Temp 37.4',tx:'Position of comfort, IV access, analgesia per protocol',hosp:'Hospital with urology / surgical cover',ho:'ED physician, 11:10'});
+Object.assign(PCR_SCENARIOS.s5,{vitals:'HR 118, BP 142/88, RR 28, SpO2 89% on air, GCS 15',tx:'Seated position, O2, nebulised bronchodilator per protocol, monitor',hosp:'Nearest ED',ho:'Resuscitation team leader, 20:05'});
+Object.assign(PCR_SCENARIOS.s6,{vitals:'HR 88, BP 128/80, RR 16, SpO2 99%, GCS 15',tx:'Splint, ice, neurovascular checks, analgesia per protocol',hosp:'Nearest ED (orthopaedics)',ho:'ED nurse, 17:40'});
+
+let pcrNarrMode='short';
+function setPcrNarrMode(m){ pcrNarrMode=m; buildPcrNarrative(); }
+function _c(s){ return String(s||'').replace(/\s+/g,' ').trim().replace(/[\s.;,]+$/,''); }
 function getPcrSnapshot(){
   const v=id=>(document.getElementById(id)?.value||'').trim();
-  const general=v('fGeneralImp'),chief=v('fChiefMoi'),noPain=v('fNoPainDesc'),onset=v('fOnset'),prov=v('fProvocation'),qual=v('fQuality'),reg=v('fRegionRadiation'),sev=v('fSeverity'),time=v('fTime'),signs=v('fSignsSymptoms'),alg=v('fAllergies'),meds=v('fMedications'),pmh=v('fPastMedical'),loi=v('fLastOralIntake'),ev=v('fEvent'),fieldImp=v('fFieldImp');
+  const general=v('fGeneralImp'),chief=v('fChiefMoi'),noPain=v('fNoPainDesc'),onset=v('fOnset'),prov=v('fProvocation'),qual=v('fQuality'),reg=v('fRegionRadiation'),sev=v('fSeverity'),time=v('fTime'),signs=v('fSignsSymptoms'),alg=v('fAllergies'),meds=v('fMedications'),pmh=v('fPastMedical'),loi=v('fLastOralIntake'),ev=v('fEvent'),fieldImp=v('fFieldImp'),vitals=v('fVitals'),tx=v('fTreatment'),hosp=v('fHospital'),ho=v('fHandover');
   const opqItems=[{key:'Onset',val:onset},{key:'Provocation',val:prov},{key:'Quality',val:qual},{key:'Region/Radiation',val:reg},{key:'Severity',val:sev},{key:'Time',val:time}];
   const sampleItems=[{key:'Signs & Symptoms',val:signs},{key:'Allergies',val:alg},{key:'Medications',val:meds},{key:'Past Medical History',val:pmh},{key:'Last Oral Intake',val:loi},{key:'Event',val:ev}];
-  const parts=[];
-  if(general||chief) parts.push(`General Impression: ${general||'Not specified'}. Chief Complaint / MOI: ${chief||'Not specified'}.`);
-  if(hpiMode==='nopain'){if(noPain)parts.push(`History of Present Illness (No Pain): ${noPain}`);}
-  else{const f=opqItems.filter(x=>x.val).map(x=>`${x.key}: ${x.val}`).join('; ');if(f)parts.push(`History of Present Illness (OPQRST): ${f}.`);}
-  const fs=sampleItems.filter(x=>x.val).map(x=>`${x.key}: ${x.val}`).join(' | ');
-  if(fs) parts.push(`SAMPLE: ${fs}.`);
-  if(fieldImp) parts.push(`Field Impression: ${fieldImp}`);
-  return {general,chief,noPain,onset,prov,qual,reg,sev,time,signs,alg,meds,pmh,loi,ev,fieldImp,opqItems,sampleItems,narrative:parts.join('\n\n')};
+  const s={general,chief,noPain,onset,prov,qual,reg,sev,time,signs,alg,meds,pmh,loi,ev,fieldImp,vitals,tx,hosp,ho,opqItems,sampleItems};
+  s.narrative=pcrCompose(s,pcrNarrMode);
+  return s;
+}
+function pcrCompose(s,mode){
+  const out=[];
+  const head=[_c(s.general),s.chief?'CC/MOI: '+_c(s.chief):''].filter(Boolean).join('. ');
+  if(head) out.push(head+'.');
+  if(mode==='short'){
+    if(hpiMode==='nopain'){ if(s.noPain) out.push('HPI: '+_c(s.noPain)+'.'); }
+    else { const h=[s.onset,s.qual,s.reg,s.sev,s.time].map(_c).filter(Boolean).join('; '); if(h) out.push('HPI: '+h+'.'); }
+    const hx=[s.signs&&'S/S: '+_c(s.signs),s.alg&&'Allergy: '+_c(s.alg),s.meds&&'Meds: '+_c(s.meds),s.pmh&&'PMH: '+_c(s.pmh)].filter(Boolean).join('. ');
+    if(hx) out.push(hx+'.');
+  } else {
+    if(hpiMode==='nopain'){ if(s.noPain) out.push('HPI (no pain): '+_c(s.noPain)+'.'); }
+    else { const f=s.opqItems.filter(x=>x.val).map(x=>x.key+': '+_c(x.val)).join('; '); if(f) out.push('HPI (OPQRST): '+f+'.'); }
+    const fs=s.sampleItems.filter(x=>x.val).map(x=>x.key+': '+_c(x.val)).join(' | '); if(fs) out.push('SAMPLE: '+fs+'.');
+  }
+  const mid=[s.vitals&&'Vitals: '+_c(s.vitals),s.tx&&'Tx: '+_c(s.tx),s.fieldImp&&'Impression: '+_c(s.fieldImp)].filter(Boolean).join('. ');
+  if(mid) out.push(mid+'.');
+  if(s.hosp||s.ho){ out.push('Transported to '+(_c(s.hosp)||'hospital')+(s.ho?'; care handed over to '+_c(s.ho):'')+'.'); }
+  return out.join('\n');
 }
 function buildPcrNarrative(){
   const snap=getPcrSnapshot();
   const preview=document.getElementById('pcrNarrativePreview'); if(preview) preview.textContent=snap.narrative;
+  document.getElementById('pcrModeShort')?.classList.toggle('active',pcrNarrMode==='short');
+  document.getElementById('pcrModeFull')?.classList.toggle('active',pcrNarrMode==='full');
   const hpiReady=hpiMode==='nopain'?Boolean(snap.noPain):snap.opqItems.filter(x=>x.val).length>=4;
   const sampleReady=snap.sampleItems.filter(x=>x.val).length>=4;
-  const checks=[{label:'General Impression & Chief Complaint / MOI',ok:Boolean(snap.general&&snap.chief)},{label:hpiMode==='nopain'?'HPI (Medical / Trauma No Pain)':'HPI (Medical Pain — OPQRST)',ok:hpiReady},{label:'SAMPLE History',ok:sampleReady},{label:'FIELD IMPRESSION',ok:Boolean(snap.fieldImp)}];
+  const checks=[{label:'General Impression & Chief Complaint / MOI',ok:Boolean(snap.general&&snap.chief)},{label:hpiMode==='nopain'?'HPI (Medical / Trauma No Pain)':'HPI (Medical Pain — OPQRST)',ok:hpiReady},{label:'SAMPLE History',ok:sampleReady},{label:'Vitals',ok:Boolean(snap.vitals)},{label:'FIELD IMPRESSION',ok:Boolean(snap.fieldImp)},{label:'Destination & Handover',ok:Boolean(snap.hosp&&snap.ho)}];
+  const words=snap.narrative.trim()?snap.narrative.trim().split(/\s+/).length:0;
   const audit=document.getElementById('pcrAuditBox');
-  if(audit) audit.innerHTML='<strong>مراجعة الحقول الكتابية المعتمدة:</strong>'+checks.map(c=>`<div style="margin-top:4px;">${c.ok?'<span class="ai-check-ok">✔</span>':'<span class="ai-check-warn">⚠</span>'} ${esc(c.label)}</div>`).join('');
+  if(audit) audit.innerHTML='<strong>'+L('مراجعة الحقول الكتابية المعتمدة','Required fields check')+' · '+words+' '+L('كلمة','words')+'</strong>'+checks.map(c=>`<div style="margin-top:4px;">${c.ok?'<span class="ai-check-ok">✔</span>':'<span class="ai-check-warn">⚠</span>'} ${esc(c.label)}</div>`).join('');
 }
 function copyPcrNarrative(){
   const txt=document.getElementById('pcrNarrativePreview')?.textContent||''; if(!txt.trim()) return;
-  navigator.clipboard?.writeText(txt).then(()=>{document.getElementById('pcrCopyStatus').textContent='✓ تم نسخ Narrative بنجاح.';}).catch(()=>{document.getElementById('pcrCopyStatus').textContent='✓ النص جاهز للنسخ من مربع Narrative.';});
+  const st=document.getElementById('pcrCopyStatus');
+  navigator.clipboard?.writeText(txt).then(()=>{st.textContent=L('✓ تم نسخ Narrative بنجاح.','✓ Narrative copied.');}).catch(()=>{st.textContent=L('✓ النص جاهز للنسخ من مربع Narrative.','✓ Text is ready to copy from the Narrative box.');});
 }
 
 /* ECG 3-Lead (21 نظماً بمساقات مميزة فعلاً) */
@@ -1712,24 +1865,175 @@ wide_unk:{c:['Rate is above 100/min (here about 150) and usually regular.','QRS 
 };
 ECG_RHYTHMS.forEach(r=>{const h=ECG_HRS[r.type]||[r.hr], t=ECG_TXT[r.type]; r.hrs=h; r.examples=h.length; r.hr=h[0]; if(t){r.crit=t.c; r.desc_en=t.d;}});
 ECG_RHYTHMS.sort((a,b)=>a.name.localeCompare(b.name));
+const ECG_ACT_EN={"normal": "Monitor oxygenation and pulse; assess the clinical complaint.", "asystole": "Confirm no pulse and check two leads, cables and gain; start CPR immediately and follow the non-shockable pathway.", "afib": "Assess hemodynamic stability and SpO2; obtain a 12-lead ECG.", "flutter": "Assess stability and coordinate with medical direction for rate/rhythm control.", "atach": "Check vital signs, obtain a 12-lead ECG and follow the tachycardia protocol.", "av1": "Observe and review nodal-blocking drugs (beta-blockers, calcium-channel blockers).", "av2_t1": "Monitor perfusion; give drug or pacing therapy only if unstable.", "av2_t2": "Prepare transcutaneous pacing early and transport urgently.", "av3": "High-risk emergency: oxygen, IV/IO access, prepare transcutaneous pacing and avoid nodal-blocking drugs.", "idio": "Check pulse and perfusion immediately and prepare resuscitation/pacing.", "junctional": "Correlate clinically and watch for hypotension or worsening bradycardia.", "pac": "Look for triggers: stimulants, electrolytes, hypoxia and ischemia.", "pjc": "Review vital signs and triggers.", "pvc": "Assess oxygenation, electrolytes and signs of ACS.", "arr": "Usually benign; exclude ischemia or symptoms.", "brady": "If unstable (hypotension, altered mental status, shock) follow the Bradycardia protocol.", "tachy": "Treat the underlying cause first (oxygen, fluids, analgesia).", "tdp": "If pulseless: CPR and immediate shock; magnesium per medical direction.", "vf": "Start CPR immediately, attach the AED/defibrillator and shock as soon as ready.", "vt": "Check the pulse at once: pulseless = cardiac arrest (shock); with a pulse = ACLS Tachycardia.", "wide_unk": "Assess stability, obtain a 12-lead ECG and seek medical direction."};
+ECG_RHYTHMS.forEach(r=>{r.instructions_en=ECG_ACT_EN[r.type]||'';});
 const ECG_QS=['What is the heart rate and is it regular?','Is the QRS complex wide or narrow?','Are P waves present and upright?','What is the relationship between the P waves and QRS complexes?'];
 
 /* 12-Lead Cases */
-const ECG_12_CASES = [
-  { id:'anterior_stemi', name:'مثال 1: Anterior STEMI (LAD)', stemi:['V1','V2','V3','V4'], recip:['II','III','aVF'], summary:'ارتفاع واضح في قطعة ST بالاشتقاقات الأمامية/الحاجزية (V1–V4) مع تغيرات متبادلة في II, III, aVF. يشير لانسداد الشريان الأمامي النازل الأيسر (LAD) ويتطلب تنشيط مسار PCI عاجلاً.' },
-  { id:'inferior_stemi', name:'مثال 2: Inferior + RV STEMI (RCA)', stemi:['II','III','aVF'], recip:['I','aVL'], summary:'ارتفاع ST في II, III, aVF مع انعكاس في I, aVL. راقب بطء القلب/إحصار AV، سجّل V4R، وتجنّب النترات العشوائية عند هبوط الضغط.' },
-  { id:'lateral_stemi', name:'مثال 3: Lateral STEMI (LCx)', stemi:['I','aVL','V5','V6'], recip:['III','aVF'], summary:'ارتفاع ST في الاشتقاقات الجانبية (I, aVL, V5, V6) مع تغيرات متبادلة سفلية. يرتبط بالشريان المنعطف الأيسر (LCx) أو احتشاء واسع.' },
-  { id:'lbbb_alert', name:'مثال 4: High-Risk / LBBB Evaluation', stemi:['V5','V6'], recip:['V1','V2'], summary:'مركب QRS عريض جداً مع انعكاس في V1–V2. في سياق ألم صدري حاد يجب تطبيق معايير Sgarbossa / Smith-Modified ومقارنة التخطيط السابق.' }
+/* ===== 12-Lead Lab v2: حالات متعددة + رسم متحرك على ورق ECG ===== */
+const N12={I:{p:.10,q:-.04,r:.70,s:-.10,t:.25},II:{p:.15,q:-.04,r:1.0,s:-.10,t:.35},III:{p:.08,q:-.03,r:.45,s:-.15,t:.12},aVR:{p:-.12,q:0,r:.08,s:-.75,t:-.25},aVL:{p:.05,q:-.03,r:.40,s:-.12,t:.08},aVF:{p:.10,q:-.03,r:.75,s:-.12,t:.22},V1:{p:.08,q:0,r:.20,s:-.90,t:.05},V2:{p:.08,q:0,r:.45,s:-1.15,t:.40},V3:{p:.08,q:0,r:.75,s:-.75,t:.40},V4:{p:.09,q:-.03,r:1.15,s:-.35,t:.40},V5:{p:.09,q:-.04,r:1.10,s:-.15,t:.35},V6:{p:.09,q:-.04,r:.90,s:-.08,t:.30}};
+const L12_ORDER=['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
+const L12_GRP={inferior:['II','III','aVF'],anterior:['V1','V2','V3','V4'],lateral:['I','aVL','V5','V6']};
+const L12_GROUPS={normal:['طبيعي','Normal'],ischemia:['الإقفار / الاحتشاء','Ischemia / MI'],conduction:['التوصيل','Conduction'],rhythm:['الإيقاع','Rhythm'],other:['أنماط أخرى','Other patterns']};
+const ECG_12_CASES=[
+{id:'normal',grp:'normal',hr:75,pr:.16,m:{},red:[],amb:[],
+ en:{name:'Normal sinus rhythm',find:['Regular rhythm 60–100/min with a P wave before every QRS','Narrow QRS; upright in I and II, negative in aVR','No ST elevation or depression; T waves upright in I, II, V3–V6'],act:['No ECG-driven intervention; treat according to the clinical picture.']},
+ ar:{name:'تخطيط طبيعي (إيقاع جيبي)',find:['إيقاع منتظم 60–100 مع موجة P قبل كل QRS','QRS ضيق؛ إيجابي في I وII وسلبي في aVR','لا ارتفاع أو هبوط في ST؛ T إيجابية في I وII وV3–V6'],act:['لا تدخل مبني على التخطيط؛ عالج حسب الصورة السريرية.']}},
+{id:'ant',grp:'ischemia',hr:88,pr:.16,m:{V1:{st:.18,t:.7},V2:{st:.40,t:1.0},V3:{st:.45,t:1.0},V4:{st:.30,t:.8},I:{st:.08},aVL:{st:.10},II:{st:-.08},III:{st:-.12},aVF:{st:-.10},V5:{st:.10}},red:['V1','V2','V3','V4'],amb:['II','III','aVF'],
+ en:{name:'Anterior STEMI (LAD)',find:['ST elevation in V1–V4 with hyperacute T waves (V2–V3 thresholds are higher)','Reciprocal ST depression in II, III, aVF','Meets STEMI criteria: ST elevation in two contiguous leads'],act:['Activate the STEMI pathway and pre-alert the PCI hospital per CDAA protocol.','Continuous monitoring with defibrillator pads ready, IV access, repeat 12-lead; aspirin/analgesia only per protocol.']},
+ ar:{name:'احتشاء أمامي مع ارتفاع ST (LAD)',find:['ارتفاع ST في V1–V4 مع موجات T فائقة الحدّة (عتبة V2–V3 أعلى)','هبوط متبادل في ST بالاشتقاقات II وIII وaVF','يحقق معيار STEMI: ارتفاع ST في اشتقاقين متجاورين'],act:['فعّل مسار STEMI وأبلغ مستشفى القسطرة مسبقاً وفق بروتوكول الهيئة.','مراقبة مستمرة مع جاهزية الصدمات وتأمين وريدي وتكرار التخطيط؛ الأسبرين/المسكنات حسب البروتوكول فقط.']}},
+{id:'inf',grp:'ischemia',hr:56,pr:.22,m:{II:{st:.25,t:.5},III:{st:.38,t:.6,q:-.2},aVF:{st:.30,t:.5,q:-.15},I:{st:-.12,t:-.10},aVL:{st:-.25,t:-.20},V1:{st:.10}},red:['II','III','aVF','V1'],amb:['I','aVL'],
+ en:{name:'Inferior STEMI (RCA) with RV involvement',find:['ST elevation in II, III, aVF with III > II (suggests RCA)','Reciprocal ST depression in I and aVL; first-degree AV block (PR 0.22 s)','ST elevation in V1 suggests right ventricular involvement'],act:['Record V4R; with RV infarction avoid nitrates and treat hypotension with cautious fluids (per protocol).','Watch for bradycardia/AV block and prepare atropine or pacing per protocol; activate the STEMI pathway.']},
+ ar:{name:'احتشاء سفلي (RCA) مع احتمال إصابة البطين الأيمن',find:['ارتفاع ST في II وIII وaVF مع III > II (يرجّح RCA)','هبوط متبادل في I وaVL مع إحصار AV من الدرجة الأولى (PR 0.22 ث)','ارتفاع ST في V1 يشير لإصابة البطين الأيمن'],act:['سجّل V4R؛ عند احتشاء البطين الأيمن تجنّب النترات وعالج الهبوط بسوائل حذرة (حسب البروتوكول).','راقب بطء القلب وإحصار AV وجهّز الأتروبين/الناظم حسب البروتوكول؛ فعّل مسار STEMI.']}},
+{id:'lat',grp:'ischemia',hr:82,pr:.16,m:{I:{st:.20,t:.35},aVL:{st:.25,t:.2},V5:{st:.25,t:.5},V6:{st:.22,t:.45},III:{st:-.12},aVF:{st:-.08}},red:['I','aVL','V5','V6'],amb:['III','aVF'],
+ en:{name:'Lateral STEMI (LCx / diagonal)',find:['ST elevation in I, aVL, V5, V6','Reciprocal ST depression in III and aVF','May be subtle; compare with a prior ECG if available'],act:['Activate the STEMI pathway and pre-alert the PCI hospital.','Continuous monitoring, IV access, repeat the 12-lead every 10–15 min if symptoms persist.']},
+ ar:{name:'احتشاء جانبي (LCx / الفرع القطري)',find:['ارتفاع ST في I وaVL وV5 وV6','هبوط متبادل في ST بالاشتقاقين III وaVF','قد يكون خفيفاً؛ قارن بتخطيط سابق إن توفر'],act:['فعّل مسار STEMI وأبلغ مستشفى القسطرة مسبقاً.','مراقبة مستمرة وتأمين وريدي وتكرار التخطيط كل 10–15 دقيقة إذا استمرت الأعراض.']}},
+{id:'post',grp:'ischemia',hr:78,pr:.16,m:{V1:{r:.7,s:-.4,st:-.25,t:.5},V2:{r:.9,s:-.5,st:-.30,t:.6},V3:{st:-.15,r:.9}},red:[],amb:['V1','V2','V3'],
+ en:{name:'Posterior MI (STEMI equivalent)',find:['Horizontal ST depression in V1–V3 with tall R waves and upright T waves','This is the mirror image of posterior-wall ST elevation','Confirm with posterior leads V7–V9'],act:['Record V7–V9; treat as STEMI when confirmed.','Activate the STEMI pathway and pre-alert the PCI hospital.']},
+ ar:{name:'احتشاء خلفي (مكافئ STEMI)',find:['هبوط أفقي في ST بالاشتقاقات V1–V3 مع R عالية وT إيجابية','صورة مرآة لارتفاع ST في الجدار الخلفي','يُؤكَّد بالاشتقاقات الخلفية V7–V9'],act:['سجّل V7–V9؛ يُعامل كـ STEMI عند التأكيد.','فعّل مسار STEMI وأبلغ مستشفى القسطرة مسبقاً.']}},
+{id:'wellens',grp:'ischemia',hr:70,pr:.16,m:{V2:{t:-.7,tw:1.3},V3:{t:-.9,tw:1.3},V4:{t:-.45,tw:1.2}},red:['V2','V3'],amb:['V4'],
+ en:{name:'Wellens pattern (critical LAD stenosis)',find:['Deeply inverted or biphasic T waves in V2–V3 (sometimes V1–V4)','No significant ST elevation; usually recorded when the patient is pain-free','Indicates critical proximal LAD stenosis with high risk of anterior MI'],act:['Treat as high-risk ACS; avoid exertion; early transport and pre-alert.','Repeat the 12-lead often and be ready for STEMI evolution.']},
+ ar:{name:'نمط ويلنز (تضيّق حرج في LAD)',find:['موجات T مقلوبة بعمق أو ثنائية الطور في V2–V3 (أحياناً V1–V4)','لا ارتفاع ST مهم؛ يُسجَّل غالباً عندما يكون المريض بلا ألم','يدل على تضيّق حرج قريب في LAD مع خطر عالٍ لاحتشاء أمامي'],act:['عامله كمتلازمة إكليلية عالية الخطورة؛ تجنّب الجهد؛ نقل مبكر وإبلاغ مسبق.','كرّر التخطيط باستمرار وكن مستعداً لتطور STEMI.']}},
+{id:'lbbb',grp:'conduction',hr:72,pr:.16,qw:2.3,m:{I:{r:.9,s:0,q:0,st:-.12,t:-.30},aVL:{r:.8,s:0,q:0,st:-.12,t:-.35},II:{r:.9,s:-.1,st:-.05,t:-.20},III:{r:.3,s:-.3,st:.05,t:-.05},aVF:{r:.6,s:-.2,st:0,t:-.10},aVR:{r:0,s:-1.0,st:.08,t:.2},V1:{r:0,s:-1.4,st:.30,t:.5},V2:{r:0,s:-1.8,st:.40,t:.7},V3:{r:.2,s:-1.3,st:.30,t:.5},V4:{r:.6,s:-.9,st:.10,t:.2},V5:{r:1.2,s:0,q:0,st:-.15,t:-.40},V6:{r:1.1,s:0,q:0,st:-.12,t:-.35}},red:['V1','V2','V3'],amb:['I','aVL','V5','V6'],
+ en:{name:'Left bundle branch block (LBBB)',find:['QRS ≥ 0.12 s: broad notched R in I, aVL, V5–V6 and deep S/QS in V1–V3','Expected discordant ST–T (opposite the QRS direction)','Use Sgarbossa / Smith-modified criteria and compare with a prior ECG'],act:['New LBBB with ischemic symptoms, or Sgarbossa-positive, is treated as a STEMI equivalent.','Pre-alert the hospital and describe or transmit the 12-lead.']},
+ ar:{name:'إحصار الحزمة اليسرى (LBBB)',find:['QRS ≥ 0.12 ث: R عريضة مسننة في I وaVL وV5–V6 وS عميقة في V1–V3','ST–T معاكسة لاتجاه QRS (متوقعة)','استخدم معايير Sgarbossa / Smith المعدلة وقارن بتخطيط سابق'],act:['LBBB جديد مع أعراض إقفارية أو معايير Sgarbossa إيجابية يُعامل كمكافئ STEMI.','أبلغ المستشفى مسبقاً وأرسل/صف التخطيط.']}},
+{id:'rbbb',grp:'conduction',hr:72,pr:.16,qw:1.9,m:{V1:{r:.25,s:-.30,rp:.9,t:-.35,st:-.05},V2:{r:.5,s:-.6,rp:.8,t:-.2},V3:{rp:.3},I:{s:-.5},aVL:{s:-.4},V5:{s:-.5},V6:{s:-.5}},red:['V1','V2'],amb:['I','V5','V6'],
+ en:{name:'Right bundle branch block (RBBB)',find:['QRS ≥ 0.12 s with rSR′ ("M" pattern) in V1–V2','Wide slurred S wave in I, V5–V6','T-wave inversion in V1–V2 is expected (secondary change)'],act:['ST elevation can still be assessed in RBBB; evaluate for STEMI as usual.','New RBBB with chest pain or dyspnea: consider ACS or pulmonary embolism.']},
+ ar:{name:'إحصار الحزمة اليمنى (RBBB)',find:['QRS ≥ 0.12 ث مع نمط rSR′ (شكل M) في V1–V2','موجة S عريضة في I وV5–V6','قلب T في V1–V2 متوقع (تغيّر ثانوي)'],act:['يمكن تقييم ارتفاع ST مع RBBB؛ قيّم STEMI كالمعتاد.','RBBB جديد مع ألم صدري أو ضيق نفس: ضع في الحسبان احتشاءً أو انصماماً رئوياً.']}},
+{id:'wpw',grp:'conduction',hr:70,pr:.10,qw:1.35,delta:.35,m:{V1:{t:-.1},V2:{t:.1}},red:[],amb:['II','V4','V5','V6'],
+ en:{name:'Pre-excitation (WPW pattern)',find:['Short PR (< 0.12 s) with a slurred upstroke (delta wave) at the start of the QRS','Widened QRS from fusion with secondary ST–T changes','Danger: very rapid conduction if atrial fibrillation occurs (irregular wide tachycardia)'],act:['If pre-excited AF is suspected, avoid AV-nodal blockers (adenosine, verapamil, diltiazem, digoxin).','Unstable tachycardia: synchronized cardioversion per protocol; otherwise transport and monitor.']},
+ ar:{name:'تهيّج مسبق (نمط WPW)',find:['PR قصير (< 0.12 ث) مع صعود متدرّج (موجة دلتا) في بداية QRS','QRS متسع بسبب الاندماج مع تغيرات ST–T ثانوية','الخطر: توصيل سريع جداً إذا حدثت رجفان أذيني (تسرع عريض غير منتظم)'],act:['عند الاشتباه برجفان أذيني مع تهيّج مسبق تجنّب مثبطات العقدة (أدينوزين، فيراباميل، ديلتيازيم، ديجوكسين).','تسرع غير مستقر: تقويم نظم متزامن حسب البروتوكول؛ وإلا انقل وراقب.']}},
+{id:'afib',grp:'rhythm',hr:135,pr:.16,pam:0,irr:true,m:{},red:[],amb:[],
+ en:{name:'Atrial fibrillation with rapid ventricular response',find:['Irregularly irregular R–R intervals; no distinct P waves; fibrillatory baseline','Narrow QRS at about 130/min (rapid ventricular response)','Check for ischemic ST changes and hemodynamic stability'],act:['Unstable (hypotension, altered mental status, shock, ischemic pain, acute HF): synchronized cardioversion per the Tachycardia algorithm.','Stable: 12-lead, IV access; rate control only per medical direction.']},
+ ar:{name:'رجفان أذيني مع استجابة بطينية سريعة',find:['فواصل R–R غير منتظمة تماماً؛ لا موجات P واضحة؛ خط أساس مرتجف','QRS ضيق بمعدل نحو 130/د (استجابة بطينية سريعة)','ابحث عن تغيرات ST إقفارية وقيّم الاستقرار'],act:['غير مستقر (هبوط ضغط، تغيّر وعي، صدمة، ألم إقفاري، فشل قلب حاد): تقويم نظم متزامن حسب خوارزمية تسرع القلب.','مستقر: تخطيط 12-Lead وتأمين وريدي؛ التحكم بالمعدل فقط بتوجيه طبي.']}},
+{id:'peric',grp:'other',hr:95,pr:.16,prd:.07,m:{I:{st:.12},II:{st:.18},III:{st:.08},aVF:{st:.15},aVL:{st:.02},aVR:{st:-.15},V1:{st:-.03},V2:{st:.15},V3:{st:.20},V4:{st:.22},V5:{st:.22},V6:{st:.18}},red:['I','II','aVF','V2','V3','V4','V5','V6'],amb:['aVR'],
+ en:{name:'Acute pericarditis',find:['Diffuse concave ST elevation (I, II, aVF, V2–V6) that does not follow one coronary territory','PR depression in II, V5–V6 and PR elevation with ST depression in aVR','No reciprocal ST depression (except aVR and V1)'],act:['Do not activate a STEMI pathway on this pattern alone; correlate with history (pleuritic, positional pain) and obtain medical direction.','Transport and monitor; if uncertain, manage as possible STEMI per protocol.']},
+ ar:{name:'التهاب التامور الحاد',find:['ارتفاع ST مقعّر منتشر (I وII وaVF وV2–V6) لا يتبع منطقة إكليلية واحدة','هبوط PR في II وV5–V6 وارتفاع PR مع هبوط ST في aVR','لا هبوط متبادل في ST (عدا aVR وV1)'],act:['لا تفعّل مسار STEMI بهذا النمط وحده؛ اربطه بالقصة (ألم يتغير بالتنفس والوضعية) واطلب توجيهاً طبياً.','انقل وراقب؛ وعند الشك تعامل كاحتمال STEMI حسب البروتوكول.']}},
+{id:'hyperk',grp:'other',hr:68,pr:.20,qw:1.2,pam:.45,tw:.65,m:{V2:{t:1.2},V3:{t:1.5},V4:{t:1.3},V5:{t:1.0},V6:{t:.7},II:{t:.8},III:{t:.4},aVF:{t:.5},I:{t:.45}},red:['V2','V3','V4','V5'],amb:[],
+ en:{name:'Hyperkalemia (peaked T waves)',find:['Tall, narrow, symmetric "tented" T waves, best seen in V2–V4','Flattened P waves, PR prolongation and QRS widening as potassium rises','Suspect with renal failure, missed dialysis, crush injury or certain drugs'],act:['Continuous monitoring and IV access; calcium and other therapy only per protocol or medical direction.','Prepare for deterioration to a sine-wave pattern, VF or asystole.']},
+ ar:{name:'فرط بوتاسيوم الدم (T مدببة)',find:['موجات T عالية وضيقة ومتناظرة (على شكل خيمة) أوضحها في V2–V4','P مسطحة وإطالة PR واتساع QRS مع ارتفاع البوتاسيوم','يُشتبه به في الفشل الكلوي أو فوات غسيل الكلى أو الهرس أو بعض الأدوية'],act:['مراقبة مستمرة وتأمين وريدي؛ الكالسيوم وغيره فقط حسب البروتوكول أو بتوجيه طبي.','استعد لتدهور إلى نمط الموجة الجيبية أو رجفان بطيني أو توقف انقباض.']}},
+{id:'pe',grp:'other',hr:112,pr:.14,m:{I:{s:-.5},III:{q:-.3,t:-.35,r:.5},aVF:{t:-.10},V1:{t:-.30,r:.35,rp:.25},V2:{t:-.25},V3:{t:-.20}},red:['III','V1','V2','V3'],amb:['I'],
+ en:{name:'Pulmonary embolism pattern (S1Q3T3)',find:['Sinus tachycardia (about 110/min)','S wave in I, Q wave and inverted T in III (S1Q3T3)','T-wave inversion in V1–V3 (right-heart strain); incomplete RBBB may appear'],act:['Oxygen if hypoxic, IV access, urgent transport.','The ECG is neither sensitive nor specific; correlate with the clinical picture.']},
+ ar:{name:'نمط انصمام رئوي (S1Q3T3)',find:['تسرع جيبي (نحو 110/د)','موجة S في I وموجة Q وT مقلوبة في III (S1Q3T3)','قلب T في V1–V3 (إجهاد قلب أيمن)؛ وقد يظهر إحصار يمين غير كامل'],act:['أكسجين عند نقص الأكسجة، تأمين وريدي، نقل عاجل.','التخطيط ليس حساساً ولا نوعياً؛ اربطه بالصورة السريرية.']}},
+{id:'lvh',grp:'other',hr:70,pr:.17,m:{I:{r:1.1},aVL:{r:1.3,st:-.08,t:-.2},V1:{s:-1.9},V2:{s:-2.3},V5:{r:2.6,st:-.12,t:-.45},V6:{r:2.2,st:-.12,t:-.40}},red:['V1','V2','V5','V6'],amb:['aVL'],
+ en:{name:'Left ventricular hypertrophy with strain',find:['Tall R in V5–V6/aVL and deep S in V1–V2 (Sokolow–Lyon: S V1 + R V5/V6 > 35 mm)','ST depression with asymmetric T inversion in lateral leads (strain)','May mimic ischemia: compare with a prior ECG'],act:['Do not label as ischemia without symptoms or serial changes; compare with an old ECG.','Treat according to the presentation.']},
+ ar:{name:'تضخم البطين الأيسر مع إجهاد',find:['R عالية في V5–V6 وaVL وS عميقة في V1–V2 (Sokolow–Lyon: S في V1 + R في V5/V6 > 35 مم)','هبوط ST مع قلب T غير متناظر في الاشتقاقات الجانبية (إجهاد)','قد يحاكي الإقفار: قارن بتخطيط سابق'],act:['لا تعتبره إقفاراً دون أعراض أو تغيرات متسلسلة؛ قارن بتخطيط قديم.','عالج حسب الصورة السريرية.']}}
 ];
-const ECG_12_LEADS = [
-  {lead:'I',group:'lateral',role:'High Lateral'},{lead:'aVR',group:'avr',role:'Right Cavity'},{lead:'V1',group:'anterior',role:'Septal'},
-  {lead:'II',group:'inferior',role:'Inferior'},{lead:'aVL',group:'lateral',role:'High Lateral'},{lead:'V2',group:'anterior',role:'Septal'},
-  {lead:'III',group:'inferior',role:'Inferior'},{lead:'aVF',group:'inferior',role:'Inferior'},{lead:'V3',group:'anterior',role:'Anterior'},
-  {lead:'V4',group:'anterior',role:'Anterior'},{lead:'V5',group:'lateral',role:'Low Lateral'},{lead:'V6',group:'lateral',role:'Low Lateral'}
-];
+const L12={layout:'stack',gain:10,speed:25,playing:true,grid:true,test:false,revealed:false,phase:0,cfg:null,gridCv:null};
+function l12Case(){ return ECG_12_CASES.find(c=>c.id===ecg12CaseId)||ECG_12_CASES[0]; }
+function l12Txt(c){ return currentLang==='ar'?c.ar:c.en; }
+function l12Prep(c){
+  if(c._b) return;
+  const base=60/c.hr; let s=1234+c.hr*7+c.id.length*31; const rnd=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; };
+  c._b=[]; for(let t=0.4;t<400;){ c._b.push(t); t+= c.irr?base*(0.5+rnd()):base; }
+  c._par={}; L12_ORDER.forEach(l=>{ c._par[l]=Object.assign({lead:l,st:0,rp:0,tw:1},N12[l],c.m[l]||{}); });
+}
+function l12Beat(c,p,u,rr){
+  const g=(m,w,a)=>a*Math.exp(-((u-m)*(u-m))/(2*w*w)), qw=c.qw||1; let y=0;
+  const pam=(c.pam===undefined?1:c.pam);
+  if(pam) y+=g(-(c.pr||.16)+.02,.034,p.p*pam);
+  if(c.prd) y+=g(-.075,.04,-c.prd*Math.sign(N12[p.lead].p||1));
+  if(c.delta){ const b=Math.abs(p.r)>=Math.abs(p.s)?p.r:p.s; y+=g(-.04,.03,c.delta*b); }
+  y+=g(-.022*qw,.010*qw,p.q)+g(0,.013*qw,p.r)+g(.024*qw,.013*qw,p.s);
+  if(p.rp) y+=g(.052*qw,.017*qw,p.rp);
+  const tc=Math.min(.27+.03*(qw-1),rr*.45);
+  if(p.st){ y+=p.st*.5*(Math.tanh((u-.045*qw)/.012)-Math.tanh((u-(tc+.03))/.05)); }
+  y+=g(tc,.06*(p.tw||1)*(c.tw||1),p.t);
+  return y;
+}
+function l12Val(c,lead,t){
+  const B=c._b, p=c._par[lead]; if(t<0) t+=300;
+  let lo=0,hi=B.length; const tt=t-.55; while(lo<hi){ const m=(lo+hi)>>1; if(B[m]<tt) lo=m+1; else hi=m; }
+  let y=0; for(let i=lo;i<B.length&&B[i]<=t+.32;i++){ const rr=i>0?B[i]-B[i-1]:60/c.hr; y+=l12Beat(c,p,t-B[i],rr); }
+  if(c.irr){ const k=(lead==='V1'||lead==='II')?1.5:.8; y+=k*(.03*Math.sin(2*Math.PI*6.1*t+lead.length)+.022*Math.sin(2*Math.PI*9.3*t+1)); }
+  return y;
+}
+function l12Cells(cfg){
+  const cells=[], std=L12.layout==='std';
+  if(!std){ L12_ORDER.forEach((l,i)=>cells.push({lead:l,x:cfg.lab,y:i*cfg.rowH,w:cfg.cw,h:cfg.rowH,k:0,win:cfg.win})); }
+  else { const cols=[['I','II','III'],['aVR','aVL','aVF'],['V1','V2','V3'],['V4','V5','V6']], cw=cfg.cw/4;
+    cols.forEach((col,ci)=>col.forEach((l,ri)=>cells.push({lead:l,x:cfg.lab+ci*cw,y:ri*cfg.rowH,w:cw,h:cfg.rowH,k:ci,win:cfg.win/4})));
+    cells.push({lead:'II',x:cfg.lab,y:3*cfg.rowH,w:cfg.cw,h:cfg.rowH,k:0,win:cfg.win,strip:true}); }
+  return cells;
+}
+function l12Setup(){
+  const cv=document.getElementById('ecg12Canvas'); if(!cv) return null;
+  const wrap=cv.parentElement, std=L12.layout==='std', dpr=Math.min(2,window.devicePixelRatio||1);
+  const cssW=Math.max(std?900:300,wrap.clientWidth||360), lab=30, mmW=std?250:125, ppm=(cssW-lab-4)/mmW, rowH=Math.round(ppm*(std?24:21)), rowsN=std?4:12, cssH=rowsN*rowH+4;
+  const key=[cssW,cssH,dpr,L12.layout,L12.grid].join('|');
+  if(L12.cfg&&L12.cfg.key===key) return L12.cfg;
+  cv.style.width=cssW+'px'; cv.style.height=cssH+'px'; cv.width=Math.round(cssW*dpr); cv.height=Math.round(cssH*dpr);
+  const g=document.createElement('canvas'); g.width=cv.width; g.height=cv.height; const x=g.getContext('2d'); x.scale(dpr,dpr);
+  x.fillStyle='#fff7f5'; x.fillRect(0,0,cssW,cssH);
+  if(L12.grid){ x.lineWidth=.5; x.strokeStyle='#f1c4c4'; x.beginPath(); for(let m=0;m*ppm<cssW-lab;m++){ const px=lab+m*ppm; x.moveTo(px,0); x.lineTo(px,cssH); } for(let m=0;m*ppm<cssH;m++){ x.moveTo(lab,m*ppm); x.lineTo(cssW,m*ppm); } x.stroke();
+    x.lineWidth=1; x.strokeStyle='#e08f8f'; x.beginPath(); for(let m=0;m*ppm<cssW-lab;m+=5){ const px=lab+m*ppm; x.moveTo(px,0); x.lineTo(px,cssH); } for(let m=0;m*ppm<cssH;m+=5){ x.moveTo(lab,m*ppm); x.lineTo(cssW,m*ppm); } x.stroke(); }
+  L12.cfg={key,cssW,cssH,dpr,lab,ppm,rowH,cw:cssW-lab-4,win:(cssW-lab-4)/ppm/L12.speed,gridCv:g};
+  return L12.cfg;
+}
+function l12Draw(dt){
+  const cv=document.getElementById('ecg12Canvas'); if(!cv) return;
+  const cfg=l12Setup(); if(!cfg) return;
+  const c=l12Case(); l12Prep(c);
+  if(L12.playing) L12.phase=(L12.phase+dt)%290;
+  const ctx=cv.getContext('2d'); ctx.setTransform(cfg.dpr,0,0,cfg.dpr,0,0);
+  ctx.drawImage(cfg.gridCv,0,0,cfg.cssW,cfg.cssH);
+  const hide=L12.test&&!L12.revealed, grp=ecg12Group||'all', scale=cfg.ppm*L12.gain;
+  ctx.font='bold 11px Helvetica,Arial,sans-serif'; ctx.textBaseline='top';
+  const cells=l12Cells(cfg);
+  cells.forEach(cell=>{
+    const isRed=!hide&&c.red.includes(cell.lead), isAmb=!hide&&c.amb.includes(cell.lead);
+    const dim=grp!=='all'&&!(L12_GRP[grp]||[]).includes(cell.lead)&&!cell.strip;
+    ctx.globalAlpha=dim?.22:1;
+    if(isRed){ ctx.fillStyle='rgba(220,38,38,.09)'; ctx.fillRect(cell.x-(cell.strip?0:0),cell.y,cell.w,cell.h); }
+    else if(isAmb){ ctx.fillStyle='rgba(217,119,6,.10)'; ctx.fillRect(cell.x,cell.y,cell.w,cell.h); }
+    ctx.fillStyle=isRed?'#b91c1c':(isAmb?'#b45309':'#222'); ctx.fillText(cell.lead,(cell.x<=cfg.lab+1)?(cell.y<2?17:3):cell.x+3,cell.y+3);
+    const base=cell.y+cell.h*.56, f=((L12.phase%cell.win)/cell.win), ws=Math.floor(L12.phase/cell.win)*cell.win, gap=.025;
+    ctx.strokeStyle='#111'; ctx.lineWidth=1.25; ctx.lineJoin='round'; ctx.beginPath(); let pen=false;
+    const x0=cell.x+(L12.layout==='std'&&cell.x>cfg.lab?0:0), step=1/1;
+    for(let px=0;px<cell.w;px+=step){
+      const u=px/cell.w; if(u>f&&u<f+gap){ pen=false; continue; }
+      const t=(u<=f?ws+u*cell.win:ws-cell.win+u*cell.win)+(cell.strip?0:cell.k*cell.win);
+      let y=base-l12Val(c,cell.lead,t)*scale; const lim=cell.h*.75; y=Math.max(cell.y-lim*.2,Math.min(cell.y+cell.h+lim*.2,y));
+      if(!pen){ ctx.moveTo(x0+px,y); pen=true; } else ctx.lineTo(x0+px,y);
+    }
+    ctx.stroke();
+    if(L12.playing){ ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cell.x+f*cell.w,cell.y+2); ctx.lineTo(cell.x+f*cell.w,cell.y+cell.h-2); ctx.stroke(); }
+    ctx.globalAlpha=1;
+  });
+  // calibration pulse (1 mV) at the first row
+  ctx.strokeStyle='#111'; ctx.lineWidth=1.25; const cy=cfg.rowH*.56; ctx.beginPath(); ctx.moveTo(2,cy); ctx.lineTo(5,cy); ctx.lineTo(5,cy-scale); ctx.lineTo(10,cy-scale); ctx.lineTo(10,cy); ctx.lineTo(14,cy); ctx.stroke();
+}
+function build12Select(){
+  const s=document.getElementById('ecg12CaseSelect'); if(!s) return;
+  const ar=currentLang==='ar', groups={};
+  ECG_12_CASES.forEach((c,i)=>{ (groups[c.grp]=groups[c.grp]||[]).push([c,i]); });
+  s.innerHTML=Object.keys(L12_GROUPS).filter(g=>groups[g]).map(g=>`<optgroup label="${esc(L12_GROUPS[g][ar?0:1])}">${groups[g].map(([c,i])=>`<option value="${c.id}">${esc(L12.test?(ar?'حالة ':'Case ')+(i+1):l12Txt(c).name)}</option>`).join('')}</optgroup>`).join('');
+  s.value=ecg12CaseId;
+}
+function render12LeadLab(){
+  const sum=document.getElementById('ecg12Summary'); if(!sum) return;
+  build12Select(); const c=l12Case(), t=l12Txt(c), ar=currentLang==='ar';
+  document.getElementById('l12LgR').textContent=ar?'العلامة الأساسية':'Key finding';
+  document.getElementById('l12LgA').textContent=ar?'متبادل / مرتبط':'Reciprocal / related';
+  const hide=L12.test&&!L12.revealed;
+  sum.innerHTML=hide?`<strong>🧪 ${ar?'اختبر نفسك':'Self-test'}</strong><div>${ar?'حلّل التخطيط: النظم، المحور، ST/T، ثم اضغط «كشف».':'Analyze the tracing: rhythm, axis, ST/T changes, then tap Reveal.'}</div><div class="rd-actions"><button type="button" class="l12-btn" onclick="l12Reveal()">${ar?'👁 كشف الإجابة':'👁 Reveal answer'}</button></div>`
+  :`<strong>${esc(t.name)}</strong><ul class="l12-ul">${t.find.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="l12-act"><b>EMS:</b> ${t.act.map(x=>esc(x)).join(' ')}</div><div class="rd-disc">${ar?'أمثلة تعليمية مُولَّدة؛ ليست بديلاً عن تخطيطات حقيقية.':'Generated teaching examples; not a substitute for real tracings.'}</div>`;
+  document.getElementById('l12Test')?.classList.toggle('active',L12.test);
+  document.getElementById('l12Grid')?.classList.toggle('active',L12.grid);
+  document.getElementById('l12Play').textContent=L12.playing?'❚❚':'▶';
+  L12.cfg=null;
+}
+function onEcg12CaseChange(){ ecg12CaseId=document.getElementById('ecg12CaseSelect').value; L12.revealed=false; render12LeadLab(); }
+function highlight12LeadGroup(g){ ecg12Group=g; ['all','inferior','anterior','lateral'].forEach(k=>document.getElementById('l12-'+k)?.classList.toggle('active',k===g)); }
+function l12Set(k,v){ L12[k]=v; L12.cfg=null; if(k==='speed') L12.phase=0; }
+function l12TogglePlay(){ L12.playing=!L12.playing; document.getElementById('l12Play').textContent=L12.playing?'❚❚':'▶'; }
+function l12ToggleGrid(){ L12.grid=!L12.grid; L12.cfg=null; document.getElementById('l12Grid').classList.toggle('active',L12.grid); }
+function l12ToggleTest(){ L12.test=!L12.test; L12.revealed=false; render12LeadLab(); }
+function l12Reveal(){ L12.revealed=true; render12LeadLab(); }
+function l12Random(){ const pool=ECG_12_CASES.filter(c=>c.id!==ecg12CaseId); ecg12CaseId=pool[Math.floor(Math.random()*pool.length)].id; L12.test=true; L12.revealed=false; render12LeadLab(); }
 
 let ecgState = { rhythmId:'sinus_normal', exampleIdx:0, tab:'instructions', playing:true, speed:1, phase:0, raf:null };
-let ecgLabMode = '3lead', ecg12Group = 'all', ecg12CaseId = 'anterior_stemi';
+let ecgLabMode = '3lead', ecg12Group = 'all', ecg12CaseId = 'normal';
 let quizState = { targetId:null, options:[], answered:false, score:0, total:0, phase:0 };
 
 function initEcgTutor(){
@@ -1738,11 +2042,7 @@ function initEcgTutor(){
     sel.innerHTML = ECG_RHYTHMS.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
     sel.value = ecgState.rhythmId;
   }
-  const cSel = document.getElementById('ecg12CaseSelect');
-  if(cSel && !cSel.options.length){
-    cSel.innerHTML = ECG_12_CASES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-    cSel.value = ecg12CaseId;
-  }
+  build12Select();
   renderEcgMeta();
   if(ecgLabMode==='12lead') render12LeadLab();
   if(ecgLabMode==='quiz' && !quizState.targetId) startEcgQuizQuestion();
@@ -1759,35 +2059,6 @@ function setEcgLabMode(m){
   if(m==='12lead') render12LeadLab();
   if(m==='quiz' && !quizState.targetId) startEcgQuizQuestion();
 }
-function onEcg12CaseChange(){ ecg12CaseId=document.getElementById('ecg12CaseSelect').value; render12LeadLab(); }
-function highlight12LeadGroup(g){ ecg12Group=g; ['all','inferior','anterior','lateral'].forEach(k=>document.getElementById('l12-'+k)?.classList.toggle('active',k===g)); render12LeadLab(); }
-
-function leadSvgPath(lead, caseObj){
-  const isStemi = caseObj.stemi.includes(lead);
-  const isRecip = caseObj.recip.includes(lead);
-  const st = isStemi ? -7 : (isRecip ? 5 : 0);
-  const qrs = lead==='aVR' ? 'M38 25 L43 37 L48 16 L53 25' : 'M38 25 L42 29 L46 6 L51 36 L56 25';
-  return `<svg viewBox="0 0 120 44" style="width:100%;height:42px;display:block;margin:2px 0;">
-    <line x1="0" y1="25" x2="120" y2="25" stroke="#e5e7eb" stroke-width="0.7"/>
-    <path d="M0 25 L16 25 L22 20 L28 25 ${qrs.replace('M38 25','L38 25')} L64 ${25+st} L76 ${25+st} L85 ${16+st} L95 25 L120 25" fill="none" stroke="${isStemi?'#dc2626':(isRecip?'#d97706':'#15803d')}" stroke-width="2.2" stroke-linejoin="round"/>
-  </svg>`;
-}
-
-function render12LeadLab(){
-  const sheet = document.getElementById('ecg12Sheet'), sum = document.getElementById('ecg12Summary');
-  if(!sheet || !sum) return;
-  const cObj = ECG_12_CASES.find(c=>c.id===ecg12CaseId) || ECG_12_CASES[0];
-  sheet.innerHTML = `<div class="ecg12-sheet-head"><span>12-LEAD · 25 mm/s · 10 mm/mV</span><span>${esc(cObj.name)}</span></div>
-    <div class="ecg12-grid">${ECG_12_LEADS.map(item=>{
-      const grpMatch = ecg12Group==='all' || item.group===ecg12Group;
-      const isStemi = cObj.stemi.includes(item.lead), isRecip = cObj.recip.includes(item.lead);
-      const cls = ['ecg12-cell', (isStemi||isRecip)?'active':'', !grpMatch?'dim':''].filter(Boolean).join(' ');
-      const tag = isStemi?'<span class="ecg12-tag stemi">ST↑</span>':(isRecip?'<span class="ecg12-tag recip">ST↓</span>':`<span class="ecg12-tag">${esc(item.group.toUpperCase())}</span>`);
-      return `<div class="${cls}"><div class="ecg12-cell-top"><span>${esc(item.lead)}</span>${tag}</div>${leadSvgPath(item.lead,cObj)}<div style="font-size:10px;color:#4b5563;">${esc(item.role)}</div></div>`;
-    }).join('')}</div>`;
-  sum.innerHTML = `<strong>${esc(cObj.name)}</strong><div>${esc(cObj.summary)}</div>`;
-}
-
 function startEcgQuizQuestion(){
   const pool = ECG_RHYTHMS.slice();
   const target = pool[Math.floor(Math.random()*pool.length)];
@@ -1818,12 +2089,12 @@ function answerEcgQuiz(chosenId){
   });
   const fb = document.getElementById('ecgQuizFeedback');
   fb.classList.remove('hidden');
-  fb.innerHTML = `<strong>${ok?'✅ إجابة صحيحة!':'❌ إجابة غير صحيحة'} — ${esc(target.name)}</strong><div>${esc(target.description)}</div><div style="margin-top:4px;"><b>EMS Action:</b> ${esc(target.instructions)}</div>`;
+  fb.innerHTML = `<strong>${ok?L('✅ إجابة صحيحة!','✅ Correct!'):L('❌ إجابة غير صحيحة','❌ Incorrect')} — ${esc(target.name)}</strong><div>${esc(rDesc(target))}</div><div style="margin-top:4px;"><b>EMS Action:</b> ${esc(rAct(target))}</div>`;
   updateQuizScore();
 }
 function updateQuizScore(){
   const el = document.getElementById('ecgQuizScore');
-  if(el) el.textContent = `النقاط: ${quizState.score} / ${quizState.total}`;
+  if(el) el.textContent = `${L('النقاط','Score')}: ${quizState.score} / ${quizState.total}`;
 }
 
 function currentEcgRhythm(){ return ECG_RHYTHMS.find(r=>r.id===ecgState.rhythmId) || ECG_RHYTHMS[0]; }
@@ -1841,16 +2112,11 @@ function renderEcgMeta(){
   if(ecgState.tab==='criteria'){
     box.innerHTML=ECG_QS.map((q,i)=>`<p class="rt-q">${q}</p><p class="rt-a">${esc((r.crit||r.criteria)[i]||'')}</p>`).join('');
   } else if(ecgState.tab==='description'){
-    box.innerHTML=`<p>${esc(r.desc_en||'')}</p><div class="rt-ar">${esc(r.description)}</div>`;
+    box.innerHTML=`<p>${esc(r.desc_en||'')}</p>${currentLang==='ar'?`<div class="rt-ar">${esc(r.description)}</div>`:''}`;
   } else {
-    box.innerHTML=`<p>This tutor teaches an organized, four-criteria approach to recognizing ECG rhythms as they move across a monitor — a different skill from reading a static strip.</p><p>Choose a rhythm, watch several examples with <b>Next Example</b>, use <b>❚❚</b> to freeze the strip and <b>+</b> to change the sweep speed. Then review the four <b>Criteria</b> and read the <b>Description</b> to understand the electrophysiology. Repeat for every rhythm, then test yourself in the quiz tab.</p><p class="rt-act">EMS Action — ${esc(r.name)}</p><p>${esc(r.instructions)}</p>`;
+    box.innerHTML=`<p>This tutor teaches an organized, four-criteria approach to recognizing ECG rhythms as they move across a monitor — a different skill from reading a static strip.</p><p>Choose a rhythm, watch several examples with <b>Next Example</b>, use <b>❚❚</b> to freeze the strip and <b>+</b> to change the sweep speed. Then review the four <b>Criteria</b> and read the <b>Description</b> to understand the electrophysiology. Repeat for every rhythm, then test yourself in the quiz tab.</p><p class="rt-act">EMS Action — ${esc(r.name)}</p><p>${esc(rAct(r))}</p>`;
   }
 }
-function speakEcgInfo(){
-  const txt = ecgLabMode==='12lead' ? (document.getElementById('ecg12Summary')?.innerText||'') : (ecgLabMode==='quiz' ? (document.getElementById('ecgQuizFeedback')?.innerText||'') : (document.getElementById('ecgInfoBox')?.innerText||''));
-  speakText(txt, ecgLabMode==='3lead'?'en-US':'ar-SA');
-}
-
 /* ===== محرك الرسم v2: بالثواني، ومعدل القلب مطابق للمعروض ===== */
 const _ecgModelCache={};
 function ecgRng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
@@ -1926,6 +2192,8 @@ function startEcgLoop(){
         quizState.phase+=dt;
         const qt=ECG_RHYTHMS.find(r=>r.id===quizState.targetId);
         if(qt) drawMonitor(quizCanvas, qt.type, quizState.phase, (quizState.ex||0)%qt.examples);
+      } else if(ecgLabMode==='12lead'){
+        l12Draw(dt);
       }
     }
     ecgState.raf=requestAnimationFrame(step);
@@ -1940,48 +2208,260 @@ function getActiveContextRecord(){
   if(activeView==='skills'&&currentSkillId&&DB.skills[currentSkillId]) return {kind:'skill',item:DB.skills[currentSkillId],title:textOf(DB.skills[currentSkillId],'title_ar','title_en',DB.skills[currentSkillId].title||currentSkillId)};
   return null;
 }
-function buildAiAuditHTML(){
-  const snap=getPcrSnapshot();
-  const mOpq=hpiMode==='pain'?snap.opqItems.filter(x=>!x.val).map(x=>x.key):[];
-  const mSam=snap.sampleItems.filter(x=>!x.val).map(x=>x.key);
-  const tot=4+(hpiMode==='pain'?6:1)+6;
-  const ok=(snap.general?1:0)+(snap.chief?1:0)+(hpiMode==='nopain'?(snap.noPain?1:0):snap.opqItems.filter(x=>x.val).length)+snap.sampleItems.filter(x=>x.val).length+(snap.fieldImp?1:0);
-  return `<div class="ai-box"><strong>نسبة اكتمال PCR حسب الحقول المعتمدة</strong><div>المكتمل: <b>${ok}</b> / <b>${tot}</b> (<b>${Math.round(ok/tot*100)}%</b>)</div></div><div class="ai-box"><strong>النواقص المطلوب استكمالها</strong><div>• HPI: ${hpiMode==='pain'?(mOpq.length?`<span class="ai-check-warn">${esc(mOpq.join('، '))}</span>`:'<span class="ai-check-ok">مكتمل</span>'):(snap.noPain?'<span class="ai-check-ok">مكتمل</span>':'<span class="ai-check-warn">ينقص</span>')}</div><div>• SAMPLE: ${mSam.length?`<span class="ai-check-warn">${esc(mSam.join('، '))}</span>`:'<span class="ai-check-ok">مكتمل</span>'}</div></div>`;
+/* ===== المساعد السريري: قارئ ECG + محلل البيانات + تدقيق PCR ===== */
+function L(ar,en){ return currentLang==='ar'?ar:en; }
+function rAct(r){ return currentLang==='ar'?r.instructions:(r.instructions_en||r.instructions); }
+function rDesc(r){ return currentLang==='ar'?(r.description):(r.desc_en||r.description); }
+function openAiModal(tab){ if(tab==='check'||tab==='brief') tab='data'; setAiTab(tab||aiCurrentTab||'ecg'); document.getElementById('aiModal').classList.remove('hidden'); fabShow(false); }
+function closeAiModal(){ document.getElementById('aiModal').classList.add('hidden'); if(!currentOv) fabShow(true); }
+function setAiTab(tab){
+  aiCurrentTab=tab;
+  ['ecg','data','audit'].forEach(k=>{ document.getElementById('aiTab'+k[0].toUpperCase()+k.slice(1))?.classList.toggle('active',k===tab); document.getElementById('aiPane-'+k)?.classList.toggle('hidden',k!==tab); });
+  if(tab==='audit') renderAiAudit();
+  if(tab==='data') daPrefill();
+  if(tab==='ecg') rdInitCfg();
 }
-function buildAiBriefHTML(){
-  const ctx=getActiveContextRecord();
-  if(ctx){
-    const item=ctx.item,pg=pgText(item)||'—';
-    if(ctx.kind==='protocol'){
-      const iv=plainText((item.interventions||{})[currentProvider])||'غير متوفر لهذا المستوى';
-      return `<div class="ai-box"><strong>${esc(ctx.title)} (ص ${esc(pg)} · ${esc(currentProvider)})</strong><div><b>دواعي الاستخدام:</b> ${esc(plainText(item.indications)||'—')}</div></div><div class="ai-box"><strong>أبرز التدخلات</strong><div>${esc(iv)}</div></div>`;
-    }
-    return `<div class="ai-box"><strong>${esc(ctx.title)} (ص ${esc(pg)})</strong><div>${esc(plainText(item))}</div></div>`;
+function copyAiContent(){ const p=document.getElementById('aiPane-'+aiCurrentTab); navigator.clipboard?.writeText(p?.innerText||'').catch(()=>{}); }
+function aiGoAlg(key){ closeAiModal(); openImage('alg',String(key)); }
+
+/* ---------- تدقيق PCR ---------- */
+function renderAiAudit(){
+  const s=getPcrSnapshot(), b=document.getElementById('aiAuditBody'); if(!b) return;
+  const mOpq=hpiMode==='pain'?s.opqItems.filter(x=>!x.val).map(x=>x.key):[], mSam=s.sampleItems.filter(x=>!x.val).map(x=>x.key);
+  const req=[['General Impression',s.general],['Chief Complaint / MOI',s.chief],['Vitals',s.vitals],['Treatment',s.tx],['Field Impression',s.fieldImp],['Destination hospital',s.hosp],['Handover (to / time)',s.ho]];
+  const missReq=req.filter(x=>!x[1]).map(x=>x[0]);
+  const tot=req.length+(hpiMode==='pain'?6:1)+6, ok=(req.length-missReq.length)+(hpiMode==='nopain'?(s.noPain?1:0):s.opqItems.filter(x=>x.val).length)+s.sampleItems.filter(x=>x.val).length;
+  const pct=Math.round(ok/tot*100), cls=pct>=85?'ok':(pct>=60?'mid':'bad');
+  const list=(a)=>a.length?`<span class="ai-check-warn">${esc(a.join(', '))}</span>`:`<span class="ai-check-ok">${L('مكتمل','Complete')}</span>`;
+  const hints=[];
+  const all=[s.general,s.chief,s.signs,s.fieldImp].join(' ').toLowerCase();
+  if(/chest|cardiac|substernal|crushing/.test(all)&&!/ecg|12-lead|12 lead/.test((s.tx+' '+s.vitals).toLowerCase())) hints.push(L('ألم صدري بدون توثيق تخطيط قلب 12-Lead في العلاج.','Chest pain without a documented 12-lead ECG in treatment.'));
+  if(s.vitals&&!/gcs/i.test(s.vitals)) hints.push(L('لم يُسجَّل GCS ضمن العلامات الحيوية.','GCS is not recorded in the vitals.'));
+  if(s.vitals&&!/spo2|sat/i.test(s.vitals)) hints.push(L('لم تُسجَّل SpO₂.','SpO₂ is not recorded.'));
+  if(s.ho&&!/\d{1,2}[:.]\d{2}/.test(s.ho)) hints.push(L('وقت التسليم غير مكتوب.','Handover time is not written.'));
+  if(!s.alg) hints.push(L('الحساسية غير موثّقة.','Allergies are not documented.'));
+  b.innerHTML=`<div class="rd-card ${cls}"><strong>${L('اكتمال PCR','PCR completeness')}: ${ok} / ${tot} (${pct}%)</strong></div>
+  <div class="ai-box"><strong>${L('الحقول الأساسية الناقصة','Missing core fields')}</strong><div>${list(missReq)}</div></div>
+  <div class="ai-box"><strong>HPI / SAMPLE</strong><div>HPI: ${hpiMode==='pain'?list(mOpq):(s.noPain?list([]):list(['HPI']))}</div><div>SAMPLE: ${list(mSam)}</div></div>
+  ${hints.length?`<div class="ai-box"><strong>${L('ملاحظات جودة','Quality notes')}</strong>${hints.map(h=>`<div>• ${esc(h)}</div>`).join('')}</div>`:''}`;
+}
+
+/* ---------- قارئ ECG بالصورة ---------- */
+const RD={img:null,canvas:null,rot:0,quality:null,last:null};
+function rdCfg(){ try{return JSON.parse(localStorage.getItem('rdCfg')||'{}');}catch(e){return {};} }
+function rdSaveCfg(){ try{localStorage.setItem('rdCfg',JSON.stringify({ep:document.getElementById('rdEndpoint').value.trim(),tk:document.getElementById('rdToken').value}));}catch(e){} }
+function rdInitCfg(){ const c=rdCfg(), e=document.getElementById('rdEndpoint'), t=document.getElementById('rdToken'); if(e&&!e.value) e.value=c.ep||''; if(t&&!t.value) t.value=c.tk||''; }
+function rdLoadFile(inp){
+  const f=inp.files&&inp.files[0]; if(!f) return;
+  const url=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ RD.img=im; RD.rot=0; rdDraw(); URL.revokeObjectURL(url); };
+  im.onerror=()=>{ alert(L('تعذّر فتح الصورة.','Could not open the image.')); };
+  im.src=url; inp.value='';
+}
+function rdRotate(){ RD.rot=(RD.rot+90)%360; rdDraw(); }
+function rdDraw(){
+  const im=RD.img; if(!im) return;
+  const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)), w=Math.round(im.naturalWidth*sc), h=Math.round(im.naturalHeight*sc), rot=RD.rot, sw=(rot%180)?h:w, sh=(rot%180)?w:h;
+  const cv=document.createElement('canvas'); cv.width=sw; cv.height=sh; const c=cv.getContext('2d');
+  c.translate(sw/2,sh/2); c.rotate(rot*Math.PI/180); c.drawImage(im,-w/2,-h/2,w,h);
+  RD.canvas=cv;
+  const pv=document.getElementById('rdPreview'); pv.width=sw; pv.height=sh; pv.getContext('2d').drawImage(cv,0,0);
+  document.getElementById('rdPreviewWrap').classList.remove('hidden');
+  document.getElementById('rdAnalyzeBtn').disabled=false; document.getElementById('rdRotBtn').disabled=false;
+  rdQuality(cv); document.getElementById('rdResult').innerHTML='';
+}
+function rdQuality(cv){
+  const tw=400, th=Math.max(2,Math.round(cv.height*tw/cv.width)), t=document.createElement('canvas'); t.width=tw; t.height=th;
+  const c=t.getContext('2d'); c.drawImage(cv,0,0,tw,th);
+  const d=c.getImageData(0,0,tw,th).data, g=new Float32Array(tw*th); let sum=0,sat=0;
+  for(let i=0;i<g.length;i++){ const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]; g[i]=v; sum+=v; if(v>250) sat++; }
+  const mean=sum/g.length; let vs=0; for(let i=0;i<g.length;i++){ const e=g[i]-mean; vs+=e*e; } const sd=Math.sqrt(vs/g.length);
+  let lv=0,n=0; for(let y=1;y<th-1;y++) for(let x=1;x<tw-1;x++){ const i=y*tw+x, l=4*g[i]-g[i-1]-g[i+1]-g[i-tw]-g[i+tw]; lv+=l*l; n++; } lv/=Math.max(1,n);
+  const issues=[];
+  if(lv<45) issues.push(L('الصورة غير حادة (اهتزاز أو تركيز). ثبّت الهاتف وأعد الالتقاط.','Image looks blurry. Hold the phone steady and refocus.'));
+  if(mean<80) issues.push(L('الإضاءة ضعيفة.','Lighting is too dark.'));
+  if(mean>228||sat/g.length>0.35) issues.push(L('إضاءة زائدة أو لمعان. غيّر الزاوية.','Overexposed or glare. Change the angle.'));
+  if(sd<26) issues.push(L('التباين منخفض وقد لا تُقرأ الخطوط.','Low contrast; traces may not be readable.'));
+  if(cv.height>cv.width*1.25) issues.push(L('الصورة عمودية؛ التخطيط يُقرأ أفضل أفقياً (استخدم تدوير).','Portrait image; ECGs read best in landscape (use Rotate).'));
+  RD.quality={lv:Math.round(lv),mean:Math.round(mean),sd:Math.round(sd),issues};
+  document.getElementById('rdQuality').innerHTML=`<div class="rd-q ${issues.length?'warn':'ok'}"><b>${issues.length?L('جودة الصورة: تحتاج تحسيناً','Image quality: needs improvement'):L('جودة الصورة: جيدة','Image quality: good')}</b>${issues.map(x=>`<div>• ${esc(x)}</div>`).join('')}<div class="rd-tip">${L('اجعل التخطيط كاملاً داخل الإطار، يظهر فيه أسماء الاشتقاقات ونبضة المعايرة، والهاتف موازياً للورقة.','Keep the whole tracing in frame with lead labels and the calibration pulse; hold the phone parallel to the paper.')}</div></div>`;
+}
+function rdSex(){ return document.getElementById('rdSex').value; }
+async function rdAnalyze(){
+  const cfg=rdCfg(), out=document.getElementById('rdResult'), btn=document.getElementById('rdAnalyzeBtn');
+  if(!RD.canvas) return;
+  if(!cfg.ep){ out.innerHTML=`<div class="rd-card bad"><strong>${L('خدمة التحليل غير مُعدّة','Analysis service is not configured')}</strong><div>${L('افتح «إعداد خدمة التحليل» أدناه وأدخل رابط الخدمة. حتى ذلك الحين استخدم «محدد الإيقاع الإرشادي».','Open “Analysis service setup” below and enter your service URL. Until then use the Guided rhythm identifier.')}</div></div>`; const f=document.querySelector('#aiPane-ecg .rd-fold'); if(f) f.open=true; return; }
+  btn.disabled=true; out.innerHTML=`<div class="rd-card"><strong>⏳ ${L('جارٍ التحليل (قراءتان مستقلتان ثم مطابقة)…','Analyzing (two independent reads, then cross-check)…')}</strong></div>`;
+  try{
+    const ctrl=new AbortController(), to=setTimeout(()=>ctrl.abort(),90000);
+    const body={image:RD.canvas.toDataURL('image/jpeg',0.9).split(',')[1],mime:'image/jpeg',lang:currentLang,context:{age:document.getElementById('rdAge').value||null,sex:rdSex()||null,complaint:document.getElementById('rdComplaint').value||null},quality:RD.quality};
+    const r=await fetch(cfg.ep,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':cfg.tk||''},body:JSON.stringify(body),signal:ctrl.signal});
+    clearTimeout(to);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    RD.last=await r.json(); out.innerHTML=rdRender(RD.last);
+  }catch(e){ out.innerHTML=`<div class="rd-card bad"><strong>${L('تعذّر التحليل','Analysis failed')}</strong><div>${esc(e.name==='AbortError'?L('انتهت المهلة','Timed out'):(e.message||e))}</div></div>`; }
+  btn.disabled=false;
+}
+function rdRender(j){
+  const A=x=>Array.isArray(x)?x:(x?[x]:[]), li=a=>A(a).map(x=>`<li>${esc(x)}</li>`).join('');
+  const conf=String(j.confidence||'low').toLowerCase(), cc=conf==='high'?'ok':(conf==='moderate'?'mid':'bad');
+  const confTxt={high:L('عالية','High'),moderate:L('متوسطة','Moderate'),low:L('منخفضة','Low')}[conf]||conf;
+  if(j.interpretable===false) return `<div class="rd-card bad"><strong>${L('التخطيط غير قابل للتفسير بأمان','Not safely interpretable')}</strong><div>${esc(j.reason||'')}</div><ul>${li(j.quality_issues)}</ul><div>${L('أعد التصوير أو اقرأ التخطيط مباشرة من الجهاز.','Retake the photo or read the tracing directly on the monitor.')}</div></div>`;
+  const agree=j.reads_agree===false?`<div class="rd-card bad"><strong>⚠ ${L('القراءتان المستقلتان غير متطابقتين: يلزم مراجعة سريرية قبل أي قرار.','The two independent reads disagree: clinician review is required before any decision.')}</strong></div>`:'';
+  const st=j.stemi||{};
+  const rows=[[L('الإيقاع','Rhythm'),j.rhythm],[L('المعدل','Rate'),j.rate_bpm!=null?j.rate_bpm+' /min':null],[L('الانتظام','Regularity'),j.regularity],[L('موجات P','P waves'),j.p_waves],['PR',j.pr_ms!=null?j.pr_ms+' ms':null],['QRS',j.qrs_ms!=null?j.qrs_ms+' ms':null],['QT/QTc',j.qt_ms!=null?j.qt_ms+(j.qtc_ms?' / '+j.qtc_ms:'')+' ms':null],[L('المحور','Axis'),j.axis]].filter(r=>r[1]);
+  return `${agree}<div class="rd-card ${cc}"><div class="rd-big">${esc(j.rhythm||'—')}</div><div>${L('درجة الثقة','Confidence')}: <b>${esc(confTxt)}</b></div></div>
+  ${A(j.critical_alerts).length?`<div class="rd-card bad"><strong>🚨 ${L('تنبيهات حرجة','Critical alerts')}</strong><ul>${li(j.critical_alerts)}</ul></div>`:''}
+  ${st.present?`<div class="rd-card bad"><strong>${L('معايير STEMI متحققة','STEMI criteria met')}</strong><div>${esc(st.territory||'')} ${A(st.leads).length?'· '+esc(A(st.leads).join(', ')):''}</div></div>`:''}
+  <div class="rd-table">${rows.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
+  ${A(j.st_t_findings).length?`<div class="ai-box"><strong>ST / T / QRS</strong><ul>${li(j.st_t_findings)}</ul></div>`:''}
+  ${A(j.differential).length?`<div class="ai-box"><strong>${L('تشخيصات تفريقية','Differential')}</strong><ul>${li(j.differential)}</ul></div>`:''}
+  ${A(j.recommended_actions).length?`<div class="ai-box"><strong>${L('إجراءات مقترحة (حسب البروتوكول)','Suggested actions (per protocol)')}</strong><ul>${li(j.recommended_actions)}</ul></div>`:''}
+  ${j.reasoning_summary?`<div class="ai-box"><strong>${L('مبررات القراءة','Reasoning')}</strong><div>${esc(j.reasoning_summary)}</div></div>`:''}
+  ${A(j.limitations).length?`<div class="ai-box"><strong>${L('حدود القراءة','Limitations')}</strong><ul>${li(j.limitations)}</ul></div>`:''}
+  <div class="rd-actions"><button type="button" class="rd-btn" onclick="rdToPcr()">➕ ${L('إضافة للـ PCR','Add to PCR')}</button></div>
+  <div class="rd-disc">${L('قراءة مساندة للقرار وليست تشخيصاً. تُؤكَّد دائماً سريرياً ومع التوجيه الطبي.','Decision support only, not a diagnosis. Always confirm clinically and with medical direction.')}</div>`;
+}
+function rdToPcr(){
+  const j=RD.last; if(!j) return;
+  const txt='ECG: '+[j.rhythm,j.rate_bpm!=null?j.rate_bpm+'/min':'',(j.stemi&&j.stemi.present)?('STEMI '+(j.stemi.territory||'')):''].filter(Boolean).join(', ');
+  const el=document.getElementById('fTreatment'); if(el){ el.value=(el.value?el.value+'; ':'')+txt; buildPcrNarrative(); }
+}
+/* محدد الإيقاع الإرشادي (قواعد، بدون إنترنت) */
+function gdRun(){
+  const g=id=>document.getElementById(id).value, rate=Number(g('gdRate'))||0, reg=g('gdReg'), qrs=g('gdQrs'), p=g('gdP'), pr=g('gdPr'), early=g('gdEarly')==='1';
+  let id=null, note='';
+  if(p==='more'){ id=pr==='none'?'av3':(pr==='prog'?'av2_t1':'av2_t2'); }
+  else if(p==='saw') id='aflutter';
+  else if(reg==='irr'&&p==='none'){ id='afib'; if(qrs==='w') note=L('QRS عريض مع عدم انتظام: رجّح رجفاناً مع تعدد التوصيل/إحصار فرعي أو متلازمة WPW؛ تجنّب مثبطات العقدة وراجع التوجيه الطبي.','Wide QRS with irregularity: consider AF with aberrancy/BBB or pre-excited AF (WPW); avoid AV-nodal blockers and seek medical direction.'); }
+  else if(qrs==='w'){ if(p==='none'||p==='inv') id=early?'pvc':(rate&&rate<=40?'idio':(rate>100?'vt':'wide_unk')); else id=early?'pvc':'wide_unk'; if(id==='wide_unk'&&p==='pre') note=L('P موجودة مع QRS عريض: إحصار فرعي أو توصيل شاذ.','P waves with wide QRS: bundle-branch block or aberrant conduction.'); }
+  else { if(early) id=(p==='none'||p==='inv')?'pjc':'pac';
+    else if(p==='none'||p==='inv') id=rate>100?'atach':'junctional';
+    else if(p==='pre'){ if(pr==='long') id='av1'; else if(reg==='regirr') id='sinus_arr'; else if(rate&&rate<60) id='sinus_brady'; else if(rate>=150) id='atach'; else if(rate>100) id='sinus_tachy'; else id='sinus_normal'; } else id='sinus_normal'; }
+  const r=ECG_RHYTHMS.find(x=>x.id===id); const out=document.getElementById('gdOut');
+  if(!r){ out.innerHTML=''; return; }
+  out.innerHTML=`<div class="rd-card mid"><div class="rd-big">${esc(r.name)}</div><ul>${(r.crit||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${note?`<div>${esc(note)}</div>`:''}<div><b>EMS:</b> ${esc(rAct(r))}</div></div><div class="rd-actions"><button type="button" class="rd-btn" onclick="gdOpenTutor('${r.id}')">🎓 ${L('افتح في المدرّب','Open in tutor')}</button></div><div class="rd-disc">${L('خلاصة إرشادية من مدخلاتك. فحص النبض والحالة السريرية أولاً؛ الخط المسطح أو الفوضوي = افحص النبض (Asystole/VF).','Guidance from your inputs. Check pulse and clinical status first; flat or chaotic trace = check pulse (asystole/VF).')}</div>`;
+}
+function gdOpenTutor(id){ closeAiModal(); ecgState.rhythmId=id; ecgState.exampleIdx=0; ecgLabMode='3lead'; switchView('ecg'); setEcgLabMode('3lead'); const s=document.getElementById('ecgRhythmSelect'); if(s) s.value=id; renderEcgMeta(); }
+
+/* ---------- محلل البيانات (علامات حيوية) ---------- */
+const DA_HIST=[];
+function daNum(id){ const v=document.getElementById(id)?.value; return (v===''||v==null)?null:Number(v); }
+function daPeds(a){ if(a<1) return {hr:[110,160],rr:[30,40],sbp:70}; if(a<2) return {hr:[100,150],rr:[25,35],sbp:70+2*a}; if(a<5) return {hr:[95,140],rr:[25,30],sbp:70+2*a}; if(a<12) return {hr:[80,120],rr:[20,25],sbp:70+2*a}; return {hr:[60,100],rr:[12,20],sbp:90}; }
+function daScore(){
+  const age=daNum('daAge'),hr=daNum('daHr'),sbp=daNum('daSbp'),dbp=daNum('daDbp'),rr=daNum('daRr'),sp=daNum('daSpo2'),tp=daNum('daTemp'),bg=daNum('daBgl');
+  const o2=document.getElementById('daO2').value==='1', avpu=document.getElementById('daAvpu').value, gcs=(+document.getElementById('daE').value)+(+document.getElementById('daV').value)+(+document.getElementById('daM').value);
+  return {age,hr,sbp,dbp,rr,sp,tp,bg,o2,avpu,gcs};
+}
+function daRun(){
+  const d=daScore(), flags=[], calc=[], btns=[], peds=d.age!==null&&d.age<16;
+  const F=(lvl,t)=>flags.push([lvl,t]);
+  let news=null, newsMiss=[], single3=false;
+  if(d.sbp!=null&&d.dbp!=null){ const map=Math.round((d.sbp+2*d.dbp)/3); calc.push(['MAP',map+' mmHg']); calc.push([L('ضغط النبض','Pulse pressure'),(d.sbp-d.dbp)+' mmHg']); if(map<65) F('crit',L('MAP أقل من 65 (نقص تروية الأعضاء).','MAP below 65 (organ hypoperfusion).')); }
+  if(!peds&&d.hr!=null&&d.sbp){ const si=d.hr/d.sbp; calc.push([L('مؤشر الصدمة','Shock index'),si.toFixed(2)]); if(si>=1) F('crit',L('مؤشر الصدمة ≥ 1.0: ارتفاع احتمال الصدمة.','Shock index ≥ 1.0: shock likely.')); else if(si>=0.9) F('warn',L('مؤشر الصدمة 0.9–1.0: حدّي.','Shock index 0.9–1.0: borderline.')); }
+  if(peds){
+    const r=daPeds(d.age);
+    if(d.hr!=null&&(d.hr<r.hr[0]||d.hr>r.hr[1])) F('warn',L(`النبض خارج المدى للعمر (${r.hr[0]}–${r.hr[1]}).`,`Heart rate outside the age range (${r.hr[0]}–${r.hr[1]}).`));
+    if(d.rr!=null&&(d.rr<r.rr[0]||d.rr>r.rr[1])) F('warn',L(`التنفس خارج المدى للعمر (${r.rr[0]}–${r.rr[1]}).`,`Respiratory rate outside the age range (${r.rr[0]}–${r.rr[1]}).`));
+    if(d.sbp!=null&&d.sbp<r.sbp) F('crit',L(`الضغط الانقباضي أقل من الحد الأدنى للعمر (${r.sbp}).`,`Systolic BP below the age minimum (${r.sbp}).`));
+    calc.push([L('الحد الأدنى للانقباضي','Min SBP for age'),r.sbp+' mmHg']);
+  } else {
+    const sc=[], add=(v,fn,name)=>{ if(v==null) newsMiss.push(name); else { const s=fn(v); sc.push(s); if(s===3) single3=true; } };
+    add(d.rr,v=>v<=8?3:v<=11?1:v<=20?0:v<=24?2:3,'RR');
+    add(d.sp,v=>v<=91?3:v<=93?2:v<=95?1:0,'SpO2');
+    sc.push(d.o2?2:0);
+    add(d.sbp,v=>v<=90?3:v<=100?2:v<=110?1:v<=219?0:3,'SBP');
+    add(d.hr,v=>v<=40?3:v<=50?1:v<=90?0:v<=110?1:v<=130?2:3,'HR');
+    sc.push(d.avpu==='A'?0:3); if(d.avpu!=='A') single3=true;
+    add(d.tp,v=>v<=35?3:v<=36?1:v<=38?0:v<=39?1:2,'Temp');
+    news=sc.reduce((a,b)=>a+b,0);
   }
-  const snap=getPcrSnapshot();
-  return `<div class="ai-box"><strong>ملخص حالة PCR الحالية</strong><div>• الحالة العامة: ${esc(snap.general||'—')}</div><div>• الشكوى / الآلية: ${esc(snap.chief||'—')}</div><div>• التقييم الميداني: ${esc(snap.fieldImp||'—')}</div></div>`;
+  if(d.sp!=null){ if(d.sp<90) F('crit',L('SpO₂ أقل من 90%.','SpO₂ below 90%.')); else if(d.sp<94) F('warn',L('SpO₂ أقل من 94%.','SpO₂ below 94%.')); }
+  if(d.sbp!=null&&!peds){ if(d.sbp<90) F('crit',L('ضغط انقباضي أقل من 90.','Systolic BP below 90.')); else if(d.sbp>=180) F('warn',L('ضغط مرتفع جداً (≥180).','Severe hypertension (≥180).')); }
+  if(d.hr!=null&&!peds){ if(d.hr>=150) F('crit',L('نبض ≥150: راجع خوارزمية تسرع القلب.','HR ≥150: see the tachycardia algorithm.')); if(d.hr<50) F('warn',L('نبض أقل من 50: قيّم الأعراض والتروية.','HR below 50: assess symptoms and perfusion.')); }
+  if(d.rr!=null&&!peds){ if(d.rr<=8||d.rr>=30) F('crit',L('معدل تنفس حرج.','Critical respiratory rate.')); }
+  if(d.tp!=null){ if(d.tp>=39) F('warn',L('حمى مرتفعة (≥39).','High fever (≥39 °C).')); else if(d.tp<=35) F('warn',L('انخفاض حرارة (≤35).','Hypothermia (≤35 °C).')); }
+  if(d.bg!=null){ if(d.bg<3) F('crit',L('هبوط سكر شديد (<3 mmol/L).','Severe hypoglycemia (<3 mmol/L).')); else if(d.bg<4) F('warn',L('هبوط سكر (<4 mmol/L).','Hypoglycemia (<4 mmol/L).')); else if(d.bg>=11) F('warn',L('ارتفاع سكر (≥11 mmol/L).','Hyperglycemia (≥11 mmol/L).')); }
+  calc.push(['GCS',d.gcs+' / 15']);
+  if(d.gcs<=8) F('crit',L('GCS ≤ 8: خطر على مجرى الهواء.','GCS ≤ 8: airway at risk.')); else if(d.gcs<=12) F('warn',L('GCS 9–12: اضطراب وعي متوسط.','GCS 9–12: moderate impairment.'));
+  if(!peds&&d.rr!=null&&d.sbp!=null){ const q=(d.rr>=22?1:0)+(d.sbp<=100?1:0)+(d.gcs<15||d.avpu!=='A'?1:0); calc.push(['qSOFA',q+' / 3']); if(q>=2) F('crit',L('qSOFA ≥ 2: خطر إنتان مرتفع.','qSOFA ≥ 2: high sepsis risk.')); }
+  if(news!==null){ calc.push(['NEWS2',news+(newsMiss.length?' ('+L('ناقص','incomplete')+': '+newsMiss.join(', ')+')':'')]); if(news>=7) F('crit',L('NEWS2 ≥ 7: استجابة طارئة.','NEWS2 ≥ 7: emergency response.')); else if(news>=5) F('warn',L('NEWS2 5–6: استجابة عاجلة.','NEWS2 5–6: urgent response.')); else if(single3) F('warn',L('درجة 3 في معيار واحد: تقييم عاجل.','A single parameter scores 3: urgent review.')); }
+  const crit=flags.some(f=>f[0]==='crit')||(news!==null&&news>=7), warn=flags.some(f=>f[0]==='warn')||(news!==null&&news>=5);
+  const pri=crit?'bad':(warn?'mid':'ok'), priTxt=crit?L('حرجة','CRITICAL'):(warn?L('عاجلة','URGENT'):L('مستقرة — استمر بالمراقبة','STABLE — keep monitoring'));
+  if(d.sbp!=null&&(d.sbp<90||(d.hr&&d.sbp&&d.hr/d.sbp>=1))) btns.push(['93',L('إدارة الصدمة','Shock management')]);
+  if(d.hr!=null&&!peds&&d.hr<50) btns.push(['129',L('بطء القلب','Bradycardia')]);
+  if(d.hr!=null&&!peds&&d.hr>=150) btns.push(['134',L('تسرع القلب','Tachycardia')]);
+  const filled=[d.hr,d.sbp,d.rr,d.sp,d.tp].filter(v=>v!=null).length;
+  const ctx=daContext(d);
+  document.getElementById('daOut').innerHTML= filled<2&&d.bg==null?`<div class="rd-note">${L('أدخل قياسين على الأقل.','Enter at least two measurements.')}</div>`:
+   `<div class="rd-card ${pri}"><div class="rd-big">${L('الأولوية','Priority')}: ${priTxt}</div></div>
+   ${flags.length?`<div class="ai-box"><strong>${L('تنبيهات','Alerts')}</strong>${flags.map(f=>`<div class="${f[0]==='crit'?'da-crit':'da-warn'}">${f[0]==='crit'?'🔴':'🟠'} ${esc(f[1])}</div>`).join('')}</div>`:''}
+   <div class="rd-table">${calc.map(c=>`<div><span>${esc(c[0])}</span><b>${esc(c[1])}</b></div>`).join('')}</div>
+   ${ctx.length?`<div class="ai-box"><strong>${L('من سياق PCR','From PCR context')}</strong>${ctx.map(x=>`<div>• ${esc(x)}</div>`).join('')}</div>`:''}
+   ${btns.length?`<div class="rd-actions">${btns.map(b=>`<button type="button" class="rd-btn" onclick="aiGoAlg('${b[0]}')">🔀 ${esc(b[1])}</button>`).join('')}</div>`:''}
+   <div class="rd-disc">${L('أدوات مساندة؛ تحقق من الجداول والحدود في المرجع الرسمي.','Support tools only; verify ranges against the official reference.')}</div>`;
 }
-function buildAiCheckHTML(){
-  return `<div class="ai-box"><strong>نقاط تحقق ميدانية</strong><div>• تأكد من ABCs والعلامات الحيوية والتوقيت.</div><div>• طابق الجرعة والتركيز مع المرجع الرسمي.</div><div>• تحقّق من الحقول الكتابية في PCR (OPQRST / SAMPLE / Field Impression).</div></div>`;
+function daContext(d){
+  const s=getPcrSnapshot(), t=[s.general,s.chief,s.signs,s.fieldImp,s.pmh].join(' ').toLowerCase(), r=[];
+  if(/chest|cardiac|substernal|crushing/.test(t)&&(d.age==null||d.age>=30)) r.push(L('ألم صدري: سجّل 12-Lead مبكراً وراقب النظم.','Chest pain: obtain an early 12-lead and monitor rhythm.'));
+  if(/diabet|insulin|hypoglyc/.test(t)&&d.bg==null) r.push(L('مريض سكري: افحص سكر الدم.','Diabetic patient: check blood glucose.'));
+  if(/short(ness)? of breath|dyspnea|asthma|copd/.test(t)&&d.sp==null) r.push(L('ضيق نفس: سجّل SpO₂ ومعدل التنفس.','Dyspnea: record SpO₂ and respiratory rate.'));
+  if(/unconscious|syncope|faint|dizz/.test(t)&&d.bg==null) r.push(L('تغيّر الوعي أو إغماء: افحص السكر وسجّل GCS.','Altered consciousness/syncope: check glucose and record GCS.'));
+  return r;
 }
-function renderAiContent(){ const b=document.getElementById('aiBody'); if(!b) return; b.innerHTML=aiCurrentTab==='audit'?buildAiAuditHTML():(aiCurrentTab==='brief'?buildAiBriefHTML():buildAiCheckHTML()); }
-function copyAiContent(){ navigator.clipboard?.writeText(document.getElementById('aiBody')?.innerText||'').catch(()=>{}); }
-function speakAiContent(){ speakText(document.getElementById('aiBody')?.innerText||'', currentLang==='ar'?'ar-SA':'en-US'); }
-function openAiModal(tab){ if(tab) aiCurrentTab=tab; setAiTab(aiCurrentTab); document.getElementById('aiModal').classList.remove('hidden'); fabShow(false); }
-function closeAiModal(){ stopSpeech(); document.getElementById('aiModal').classList.add('hidden'); if(!currentOv) fabShow(true); }
-function setAiTab(tab){ aiCurrentTab=tab; ['audit','brief','check'].forEach(k=>document.getElementById('aiTab'+(k==='audit'?'Audit':k==='brief'?'Brief':'Check')).classList.toggle('active',k===tab)); renderAiContent(); }
+function daPrefill(){
+  const a=document.getElementById('daAge'); if(a&&a.value==='') { const m=(document.getElementById('fGeneralImp')?.value||'').match(/(\d{1,3})\s*[- ]?\s*(?:year|yr|y\/o|yo)/i); if(m) a.value=m[1]; }
+  daRun(); daRenderHist();
+}
+function daStr(){ const d=daScore(), p=[]; if(d.hr!=null)p.push('HR '+d.hr); if(d.sbp!=null)p.push('BP '+d.sbp+(d.dbp!=null?'/'+d.dbp:'')); if(d.rr!=null)p.push('RR '+d.rr); if(d.sp!=null)p.push('SpO2 '+d.sp+'%'+(d.o2?' on O2':'')); if(d.tp!=null)p.push('T '+d.tp); p.push('GCS '+d.gcs); if(d.bg!=null)p.push('BGL '+d.bg); return p.join(', '); }
+function daToPcr(){ const el=document.getElementById('fVitals'); if(!el) return; el.value=daStr(); buildPcrNarrative(); const o=document.getElementById('daOut'); o.insertAdjacentHTML('beforeend',`<div class="rd-note">✓ ${L('أُضيفت إلى PCR','Added to PCR')}</div>`); }
+function daSave(){ const d=daScore(), n=new Date(); DA_HIST.unshift({t:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),s:daStr(),d}); if(DA_HIST.length>8) DA_HIST.pop(); daRenderHist(); }
+function daRenderHist(){ const h=document.getElementById('daHist'); if(!h) return; h.innerHTML=DA_HIST.length?`<div class="ai-box"><strong>${L('القراءات المحفوظة','Saved sets')}</strong>${DA_HIST.map((x,i)=>{const p=DA_HIST[i+1]; const arrow=(a,b)=>(a==null||b==null)?'':(a>b?' ↑':(a<b?' ↓':'')); return `<div class="da-row"><b>${x.t}</b> ${esc(x.s)}${p?`<small>${arrow(x.d.hr,p.d.hr)?'HR'+arrow(x.d.hr,p.d.hr):''} ${arrow(x.d.sbp,p.d.sbp)?'SBP'+arrow(x.d.sbp,p.d.sbp):''} ${arrow(x.d.sp,p.d.sp)?'SpO₂'+arrow(x.d.sp,p.d.sp):''}</small>`:''}</div>`;}).join('')}</div>`:''; }
+function daClear(){ ['daAge','daHr','daSbp','daDbp','daRr','daSpo2','daTemp','daBgl'].forEach(i=>document.getElementById(i).value=''); document.getElementById('daO2').value='0'; document.getElementById('daAvpu').value='A'; document.getElementById('daE').value='4'; document.getElementById('daV').value='5'; document.getElementById('daM').value='6'; daRun(); }
 
 function updateFabLabel(){ const f=document.getElementById('recallFab'); if(f) f.innerHTML=`<span>⚡</span><small>${esc(t('recallBtn'))}</small>`; }
 function fabShow(on){ document.getElementById('recallFab')?.classList.toggle('hidden',!on); }
+
+
+/* ===== ترجمة كاملة للواجهة عند اختيار EN ===== */
+const TR={"شعار هيئة الدفاع المدني والإسعاف": "Civil Defence and Ambulance Authority logo", "هيئة الدفاع المدني والإسعاف — سلطنة عُمان": "Civil Defence and Ambulance Authority — Sultanate of Oman", "🤖 المساعد": "🤖 Assistant", "داكن": "Dark", "هيئة الدفاع المدني والإسعاف — المرجع الطبي الإسعافي": "Civil Defence and Ambulance Authority — EMS Medical Reference", "الوصول السريع إلى البروتوكولات الطبية، الخوارزميات العلاجية، الأدوية والمهارات الإسعافية.": "Quick access to medical protocols, treatment algorithms, drugs and EMS skills.", "ابحث عن حالة أو دواء أو مهارة...": "Search a condition, drug or skill...", "الأقسام الرئيسية": "Main sections", "اختر القسم المطلوب": "Choose a section", "القلب والطوارئ": "Cardiac & Emergencies", "الحالات الطبية": "Medical Conditions", "الإصابات": "Trauma", "مجرى الهواء": "Airway", "الخوارزميات": "Algorithms", "الأدوية": "Drugs", "المهارات": "Skills", "الفرز": "Triage", "المواد الخطرة": "Hazardous Materials", "ذوو الاحتياجات الخاصة": "Special Needs", "الملاحق": "Appendices", "كتابة PCR": "Write PCR", "تعلّم قراءة ECG": "Learn ECG reading", "رجوع": "Back", "كتابة التقرير PCR (Written Descriptions)": "PCR Writing (Written Descriptions)", "اختر سيناريو تدريبياً (6 سيناريوهات متنوعة) أو اكتب / أملِ صوتياً:": "Choose a training scenario (6 scenarios) or type / dictate:", "1. ألم صدري (OPQRST)": "1. Chest pain (OPQRST)", "2. إغماء / سكر (No Pain)": "2. Syncope / diabetic (No Pain)", "3. رضوض بدون ألم (Trauma No Pain)": "3. Trauma without pain (Trauma No Pain)", "4. ألم بطني حاد (OPQRST)": "4. Acute abdominal pain (OPQRST)", "5. ضيق نفس (Medical No Pain)": "5. Shortness of breath (Medical No Pain)", "6. كسر/ألم طرف (OPQRST)": "6. Limb fracture / pain (OPQRST)", "🧹 تفريغ": "🧹 Clear", "📋 نسخ Narrative": "📋 Copy Narrative", "مختصر": "Short", "مفصّل": "Detailed", "🤖 تدقيق المساعد": "🤖 Assistant audit", "مختبر تخطيط القلب (3-Lead · 12-Lead · اختبارات)": "ECG Lab (3-Lead · 12-Lead · Quizzes)", "تحليل كهربائية القلب وفق AHA/ACLS · أمثلة 12-Lead كاملة · تدريب تفاعلي": "Cardiac electrophysiology per AHA/ACLS · full 12-lead examples · interactive training", "🧪 اختبار تفاعلي": "🧪 Interactive quiz", "الحالة": "Case", "🎲 عشوائي": "🎲 Random", "العرض": "View", "عرض الهاتف (12×1)": "Phone view (12×1)", "قياسي (3×4)": "Standard (3×4)", "▦ الشبكة": "▦ Grid", "🧪 اختبر نفسك": "🧪 Self-test", "الكل": "All", "ST↑ / مميّز": "ST↑ / key", "متبادل / مرتبط": "Reciprocal / related", "فحص الأقطاب والانعكاس (Lead Placement & Pitfalls Check)": "Lead placement & pitfalls check", "تأكد من عدم عكس أقطاب الذراعين لتجنب انقلاب I وaVR.": "Make sure the arm electrodes are not reversed, to avoid inverted I and aVR.", "V1 (الرابع الأيمن)، V2 (الرابع الأيسر)، V4 (الخامس خط منتصف الترقوة)، V3 بينهما، V5 وV6 في مستوى V4 أفقياً.": "V1 (4th intercostal space, right), V2 (4th space, left), V4 (5th space, mid-clavicular line), V3 between them, V5 and V6 level with V4 horizontally.", "اطلب تسجيل": "Record", "(بطين أيمن) وتحقّق من": "(right ventricle) and check", "(خلفي) عند وجود هبوط ST في V1–V3.": "(posterior) when there is ST depression in V1–V3.", "النقاط: 0 / 0": "Score: 0 / 0", "🔄 سؤال جديد": "🔄 New question", "ما هو النظم القلبي الظاهر على شاشة المراقبة؟": "Which rhythm is shown on the monitor?", "🔀 الخوارزميات": "🔀 Algorithms", "🫀 قارئ التخطيط": "🫀 ECG Reader", "البروتوكولات": "Protocols", "اختر البروتوكول المطلوب.": "Choose a protocol.", "جارٍ تحميل البيانات...": "Loading data...", "معلومات الأدوية والجرعات المعتمدة.": "Approved drug information and doses.", "المهارات والإجراءات الإسعافية.": "EMS skills and procedures.", "مخططات اتخاذ القرار السريري عالية الدقة مع أرقام الصفحات.": "High-clarity clinical decision flowcharts with page numbers.", "تعذر تحميل البيانات. تحقق من ملفات البيانات.": "Unable to load data. Check the data files.", "الترميز اللوني للأطفال — ص 343–347 مطبوعة (PDF 344–348)": "Pediatric Color Coding — printed pp. 343–347 (PDF 344–348)", "حول التطبيق": "About the app", "مرجع إلكتروني للبروتوكولات الطبية والأدوية والمهارات والخوارزميات الإسعافية — هيئة الدفاع المدني والإسعاف.": "Electronic reference for EMS medical protocols, drugs, skills and algorithms — Civil Defence and Ambulance Authority.", "يجب الرجوع دائماً إلى النسخة الرسمية المعتمدة من البروتوكولات واتباع السياسات والتوجيهات الطبية المعمول بها.": "Always refer to the official approved protocols and follow the applicable policies and medical direction.", "إعداد: سمير العويسي": "Prepared by: Samir Al-Owaisi", "المفضلة": "Favorites", "لا توجد عناصر محفوظة حالياً.": "No saved items yet.", "آخر العناصر": "Recent items", "ستظهر هنا العناصر التي تمت زيارتها.": "Visited items will appear here.", "الإعدادات": "Settings", "🌐 اللغة / Language": "🌐 Language", "تغيير ›": "Change ›", "◐ المظهر الليلي": "◐ Dark mode", "🔤 حجم الخط": "🔤 Font size", "حجم الخط": "Font size", "عادي": "Normal", "كبير": "Large", "كبير جداً": "Extra large", "ℹ️ حول التطبيق": "ℹ️ About the app", "إعداد هذا المرجع": "Prepared by", "سمير العويسي": "Samir Al-Owaisi", "🤖 المساعد السريري": "🤖 Clinical Assistant", "📊 محلل البيانات": "📊 Data Analyzer", "🩺 تدقيق PCR": "🩺 PCR Audit", "قارئ تخطيط القلب بالصورة": "ECG photo reader", "صوّر التخطيط (12-Lead أو شريط الإيقاع) بوضوح، ثم اضغط تحليل. التحليل مساعد للقرار وليس تشخيصاً نهائياً.": "Take a clear photo of the tracing (12-lead or rhythm strip), then tap Analyze. The result supports decisions and is not a final diagnosis.", "📷 التقاط صورة": "📷 Capture photo", "🖼 رفع صورة": "🖼 Upload photo", "⟳ تدوير": "⟳ Rotate", "العمر": "Age", "الجنس": "Sex", "ذكر": "Male", "أنثى": "Female", "الشكوى (اختياري)": "Complaint (optional)", "الشكوى": "Complaint", "🔍 تحليل التخطيط": "🔍 Analyze ECG", "⚙ إعداد خدمة التحليل": "⚙ Analysis service setup", "رابط الخدمة (Endpoint)": "Service URL (Endpoint)", "رمز الوصول (Token)": "Access token", "لا يوجد مفتاح داخل التطبيق. الصور تُرسل إلى خدمتك الخاصة فقط.": "No API key is stored in the app. Images are sent only to your own service.", "🧭 محدد الإيقاع الإرشادي (بدون إنترنت)": "🧭 Guided rhythm identifier (offline)", "معدل القلب (نبضة/د)": "Heart rate (beats/min)", "مثال: 80": "e.g. 80", "انتظام R-R": "R-R regularity", "منتظم": "Regular", "منتظم بشكل غير منتظم (مجموعات)": "Regularly irregular (grouped)", "غير منتظم تماماً": "Irregularly irregular", "مركب QRS": "QRS complex", "ضيق (< 0.12 ث)": "Narrow (< 0.12 s)", "عريض (≥ 0.12 ث)": "Wide (≥ 0.12 s)", "موجات P": "P waves", "موجودة قبل كل QRS": "Present before every QRS", "غير موجودة": "Absent", "مقلوبة / قصيرة PR / غير طبيعية": "Inverted / short PR / abnormal", "منشارية (Flutter)": "Sawtooth (flutter)", "P أكثر من QRS": "More P waves than QRS", "العلاقة P–QRS / PR": "P–QRS relationship / PR", "PR طبيعي ثابت": "Normal constant PR", "PR طويل ثابت (> 0.20)": "Prolonged constant PR (> 0.20)", "PR يطول تدريجياً ثم سقوط": "PR lengthens progressively then a beat drops", "PR ثابت مع سقوط مفاجئ": "Constant PR with sudden dropped beat", "لا علاقة (انفصال)": "No relationship (dissociation)", "نبضة مبكرة؟": "Early beat?", "لا": "No", "نعم": "Yes", "تحديد الإيقاع": "Identify rhythm", "محلل العلامات الحيوية": "Vital signs analyzer", "أدخل القياسات: تُحسب المؤشرات وتُرتب الأولوية فوراً. المرجع الرسمي هو الأساس.": "Enter the measurements: indices and priority are calculated instantly. The official reference remains the standard.", "العمر (سنة)": "Age (years)", "النبض": "Pulse", "الضغط الانقباضي": "Systolic BP", "الضغط الانبساطي": "Diastolic BP", "التنفس": "Respiratory rate", "الحرارة °C": "Temperature °C", "سكر الدم (mmol/L)": "Blood glucose (mmol/L)", "أكسجين مساعد": "Supplemental oxygen", "هواء الغرفة": "Room air", "أكسجين": "Oxygen", "الوعي (AVPU)": "Consciousness (AVPU)", "متيقظ A": "Alert A", "تشوش جديد C": "New confusion C", "يستجيب للصوت V": "Responds to voice V", "يستجيب للألم P": "Responds to pain P", "لا يستجيب U": "Unresponsive U", "GCS – العين": "GCS – Eye", "GCS – الكلام": "GCS – Verbal", "GCS – الحركة": "GCS – Motor", "💾 حفظ القراءة": "💾 Save reading", "➕ إلى PCR": "➕ To PCR", "↺ مسح": "↺ Reset", "📋 نسخ": "📋 Copy", "⚡ تذكير سريع": "⚡ Quick recall", "الرئيسية": "Home", "تذكير": "Recall"};
+const _trO=new WeakMap(), AR_RE=/[\u0600-\u06FF]/;
+function _trText(n){
+  const v=n.nodeValue; if(!v) return;
+  if(currentLang==='en'){ if(!AR_RE.test(v)) return; const k=v.trim(), en=TR[k]; if(en!==undefined){ if(!_trO.has(n)) _trO.set(n,v); n.nodeValue=v.replace(k,en); } }
+  else if(_trO.has(n)){ n.nodeValue=_trO.get(n); _trO.delete(n); }
+}
+function _trAttrs(el){
+  ['placeholder','aria-label','alt','title'].forEach(a=>{
+    const v=el.getAttribute(a), key='ar'+a.replace(/-./g,m=>m[1].toUpperCase());
+    if(currentLang==='en'){ if(v&&AR_RE.test(v)&&TR[v.trim()]!==undefined){ if(el.dataset[key]===undefined) el.dataset[key]=v; el.setAttribute(a,TR[v.trim()]); } }
+    else if(el.dataset[key]!==undefined){ el.setAttribute(a,el.dataset[key]); delete el.dataset[key]; }
+  });
+}
+function trWalk(root){
+  if(!root) return;
+  if(root.nodeType===3){ _trText(root); return; }
+  if(root.nodeType!==1) return;
+  if(root.tagName==='SCRIPT'||root.tagName==='STYLE') return;
+  _trAttrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>(n.nodeType===1&&(n.tagName==='SCRIPT'||n.tagName==='STYLE'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while((n=w.nextNode())){ if(n.nodeType===3) _trText(n); else _trAttrs(n); }
+}
+function trApply(){ trWalk(document.body); document.title=currentLang==='en'?'CDAA EMS Protocol | Emergency Medical Reference':'CDAA EMS Protocol | المرجع الطبي الإسعافي'; }
+function trObserve(){
+  if(window._trObs) return;
+  window._trObs=new MutationObserver(ms=>{ if(currentLang!=='en') return; ms.forEach(m=>{ if(m.type==='childList') m.addedNodes.forEach(trWalk); else if(m.type==='characterData') _trText(m.target); else if(m.type==='attributes') _trAttrs(m.target); }); });
+  window._trObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
 
 function applyLanguage(){
   document.documentElement.lang=currentLang; document.documentElement.dir=isRTL()?'rtl':'ltr'; document.body.dir=isRTL()?'rtl':'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(I18N[currentLang][k])el.textContent=t(k);});
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=t(el.getAttribute('data-i18n-placeholder'));});
-  document.getElementById('aiAssistantBtn').textContent=currentLang==='ar'?'🤖 المساعد':'🤖 AI';
+  document.getElementById('aiAssistantBtn').textContent=currentLang==='ar'?'🤖 المساعد':'🤖 Assistant';
   document.getElementById('langToggle').textContent=currentLang==='ar'?'EN':'عربي';
   document.getElementById('themeToggle').textContent=currentTheme==='dark'?(currentLang==='ar'?'فاتح':'Light'):(currentLang==='ar'?'داكن':'Dark');
-  updateFabLabel(); renderActiveView();
+  updateFabLabel(); renderActiveView(); try{buildPcrNarrative();}catch(e){} trApply();
 }
 function applyTheme(){ document.documentElement.dataset.theme=currentTheme; localStorage.setItem('theme',currentTheme); document.getElementById('themeToggle').textContent=currentTheme==='dark'?(currentLang==='ar'?'فاتح':'Light'):(currentLang==='ar'?'داكن':'Dark'); }
 
@@ -2216,7 +2696,7 @@ document.getElementById('aiAssistantBtn').addEventListener('click',()=>openAiMod
 document.getElementById('langToggle').addEventListener('click',()=>{currentLang=currentLang==='ar'?'en':'ar';localStorage.setItem('lang',currentLang);applyLanguage();});
 document.getElementById('themeToggle').addEventListener('click',()=>{currentTheme=currentTheme==='dark'?'light':'dark';applyTheme();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(currentOv)closeOvButton();else if(!document.getElementById('aiModal').classList.contains('hidden'))closeAiModal();}});
-document.addEventListener('DOMContentLoaded',async()=>{ensureFab();applyTheme();setupSearch();loadPcrScenario('s1');await loadData();applyLanguage();});
+document.addEventListener('DOMContentLoaded',async()=>{trObserve();try{if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}ensureFab();applyTheme();setupSearch();loadPcrScenario('s1');await loadData();applyLanguage();});
 </script>
 </body>
 </html>
